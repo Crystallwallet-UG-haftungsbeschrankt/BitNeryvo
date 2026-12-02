@@ -1,23 +1,23 @@
-# Beiträge
+# Contributing
 
-Beiträge sind auch über persönliche GitHub-Accounts willkommen. Ein Organisationsaccount oder Arbeitsverhältnis ist dafür keine Voraussetzung. Die rechtliche Einordnung einer Zusammenarbeit richtet sich nach den tatsächlichen Umständen.
+Contributions from personal GitHub accounts are welcome. An organization account or employment relationship is not required. The legal classification of a collaboration depends on the actual circumstances.
 
 ## Pull Requests
 
-Arbeite auf einem eigenen Branch. Beschreibe Problem, Änderung, Prüfschritte, tatsächliche Ergebnisse und Grenzen. Füge nur Inhalte hinzu, die du unter der jeweils geltenden Lizenz einreichen darfst; bewahre fremde Hinweise und dokumentiere Quellen und Änderungen. Siehe [Lizenzzuordnung](docs/LICENSING.md).
+Work on your own branch. Describe the problem, change, checks performed, actual results, and limitations. Add only content that you are permitted to contribute under the applicable license; preserve third-party notices and document sources and changes. See [License Attribution](docs/LICENSING.md).
 
-Prüfungen: `python tools/check_repository.py` und `python -m unittest discover -s tests -p "test_*.py"`. Diese prüfen Dokumente und Veröffentlichungsgrenzen, nicht die Sicherheit einer Firmware. Neue Software benötigt eigene passende Tests und eine überprüfbare Buildanleitung.
+Checks: `python tools/check_repository.py` and `python -m unittest discover -s tests -p "test_*.py"`. These check documents and publication boundaries, not firmware security. New software requires its own appropriate tests and a verifiable build guide.
 
-Keine Geheimnisse, Wallet-Exporte, Speicherabbilder oder privaten Signierunterlagen einreichen. Sicherheitslücken über [SECURITY.md](SECURITY.md) melden.
+Do not submit secrets, wallet exports, memory dumps, or private signing materials. Report security vulnerabilities through [SECURITY.md](SECURITY.md).
 
 ## DCO 1.1
 
-Für künftige Beiträge wird der unveränderte [Developer Certificate of Origin 1.1](DCO.txt) als Herkunftserklärung vorbereitet. Wer diese Erklärung wahrheitsgemäß abgeben kann, ergänzt seinen eigenen Commit mit `git commit -s`. `Signed-off-by` enthält Namen und eine geeignete Kontakt- oder GitHub-Noreply-Adresse und wird öffentlich.
+For future contributions, the unmodified [Developer Certificate of Origin 1.1](DCO.txt) is being prepared as a statement of origin. Anyone who can truthfully make this declaration adds a sign-off to their own commit with `git commit -s`. `Signed-off-by` contains a name and a suitable contact or GitHub noreply address, and becomes public.
 
-Ein Sign-off ist keine kryptografische Commit-Signatur, Sicherheitsgarantie oder vollständige Rechteübertragung. Niemand darf Sign-offs für andere erfinden oder historische Zusicherungen nachtragen. Dieser Vorbereitungs-PR erhält keinen automatisch erfundenen Sign-off. Verbindliche Einführung und Ausnahmen bleiben vor dem Merge zu bestätigen; aktuell gibt es keinen DCO-Pflichtcheck.
+A sign-off is not a cryptographic commit signature, a security guarantee, or a complete transfer of rights. No one may invent sign-offs for others or add historical attestations retroactively. No sign-off will be fabricated for this preparation PR. Adoption as a requirement and any exceptions remain to be confirmed before merge; there is currently no mandatory DCO check.
 
-## Review und Freigabe
+## Review and approval
 
-Kryptografie, Entropie, Speicher, Entsperrung, Updates, Build- und Releasewerkzeuge benötigen fachliche Prüfung. Wo eine unabhängige Zweitprüfung nötig ist, bleibt die Änderung bis zur tatsächlich erfolgten Prüfung offen. Derzeit ist nur ein administrativer Maintainer bestätigt; ein zweiter Reviewer wird nicht vorgetäuscht. Siehe [GOVERNANCE](GOVERNANCE.md).
+Cryptography, entropy, storage, unlocking, updates, and build and release tools require expert review. Where an independent second review is needed, the change remains open until that review has actually taken place. Only an administrative maintainer is currently confirmed; no second reviewer is implied. See [GOVERNANCE](GOVERNANCE.md).
 
-CI läuft ohne Produktionsgeheimnisse auf GitHub-gehosteten Runnern. Signierung und Veröffentlichung sind getrennte kontrollierte Schritte. Community-Forks dürfen keine offizielle Freigabe vortäuschen.
+CI runs on GitHub-hosted runners without production secrets. Signing and publication are separate controlled steps. Community forks must not imply official approval.

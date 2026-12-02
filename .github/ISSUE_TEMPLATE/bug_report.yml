@@ -1,30 +1,30 @@
-name: Fehlerbericht
-description: Reproduzierbaren Funktions- oder Dokumentationsfehler melden
-title: "[Fehler] "
+name: Bug report
+description: Report a reproducible functional or documentation bug
+title: "[Bug] "
 body:
   - type: markdown
     attributes:
-      value: "Sicherheitslücken privat über SECURITY.md melden. Keine Wallet-Geheimnisse oder echten Sicherungen anhängen."
+      value: "Report security vulnerabilities privately through SECURITY.md. Do not attach wallet secrets or real backups."
   - type: input
     id: version
     attributes:
-      label: Version / Commit / Helferversion
+      label: Version / commit / helper version
     validations:
       required: true
   - type: input
     id: hardware
     attributes:
-      label: Hardwaremodell, Revision und Betriebssystem
-      description: Keine Seriennummer oder private Gerätekennung erforderlich.
+      label: Hardware model, revision, and operating system
+      description: No serial number or private device identifier is required.
   - type: textarea
     id: reproduce
     attributes:
-      label: Schritte, erwartetes Verhalten und tatsächliches Ergebnis
-      description: Ausschließlich mit öffentlichen Testdaten beschreiben.
+      label: Steps, expected behavior, and actual result
+      description: Describe using public test data only.
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
-      label: Bereinigte Diagnose (optional)
-      description: Persönliche Pfade, Wallet-Daten und Zugangsdaten vorher entfernen.
+      label: Sanitized diagnostics (optional)
+      description: Remove personal paths, wallet data, and credentials first.

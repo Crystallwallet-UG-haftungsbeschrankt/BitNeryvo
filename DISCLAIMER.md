@@ -1,25 +1,25 @@
-# Risiken und Grenzen
+# Risks and limitations
 
-BitNeryvo ist ein DIY-Projekt für ein Bitcoin-Signiergerät. Dieser Veröffentlichungsstand enthält Dokumentation zur Vorbereitung weiterer Veröffentlichungen; er ist keine Freigabe einer produktiven Firmware, eines Kits oder eines fertigen Geräts.
+BitNeryvo is a DIY Bitcoin signing-device project. This repository provides documentation and the specifically identified case files. It does not release production firmware, a kit or a finished device. R6/R4 case files are trial-fit designs without a confirmed physical fit test; see the [case documentation](hardware/case/README.md).
 
-Fehler in Firmware, Hardware, Windows-Helfern oder Bedienung können private Schlüssel offenlegen, Transaktionen verfälschen und zum unwiederbringlichen Verlust von Bitcoin führen. Fehlerhafte Zufallszahlenerzeugung oder Schlüsselableitung kann Schlüssel auch dann unsicher machen, wenn die Oberfläche normal funktioniert.
+Errors in firmware, hardware, Windows helpers or operation can expose private keys, alter transactions and cause irreversible loss of bitcoin. Faulty random-number generation or key derivation can compromise keys even when the interface appears to work normally.
 
-Manipulierte Downloads, kompromittierte Rechner und unzureichend geprüfte Updates sind weitere Risiken. Physischer Zugriff, Veränderungen am Gerät, Seitenkanäle und Fehlereinspeisung gehören zum Bedrohungsmodell. Komponentenwahl, Nachbau und eigene Änderungen können das Sicherheitsverhalten verändern. Die Verwendung eines Waveshare-Moduls überträgt dessen Prüfungen oder Herstellerangaben nicht automatisch auf das gesamte BitNeryvo-Gerät.
+Other risks include tampered downloads, compromised computers and insufficiently tested updates. Physical access, device modification, side channels and fault injection belong in the threat model. Component choices, assembly and individual modifications can change security behaviour. Using a Waveshare module does not automatically extend its manufacturer's tests or claims to the complete BitNeryvo device.
 
-Öffentlicher Quellcode, eine Signatur und bestandene Einzeltests sind kein Nachweis allgemeiner Fehlerfreiheit. Eine Signatur kann Herkunft und Unverändertheit eines Artefakts belegen; sie beweist keine Fehlerfreiheit. Ein unabhängiger Gesamtaudit ist in diesem Dokumentationsstand nicht belegt. Den tatsächlichen Umfang und offene Grenzen beschreibt [SECURITY_ARCHITECTURE.md](docs/SECURITY_ARCHITECTURE.md).
+Public source code, a signature and successful individual tests do not establish general freedom from defects. A signature can establish an artifact's origin and integrity; it does not prove that the artifact is error-free. An independent whole-product audit is not evidenced in this release documentation. [SECURITY_ARCHITECTURE.md](docs/SECURITY_ARCHITECTURE.md) describes the actual scope and remaining limitations.
 
-## Sorgfältige Verwendung
+## Careful use
 
-- Erproben Sie den vorgesehenen Ablauf zuerst mit Regtest oder Testnet und ausschließlich mit eindeutig gekennzeichneten Testwerten. Öffentlich bekannte Test-Mnemonics dürfen niemals echte Guthaben sichern.
-- Prüfen Sie Downloadquelle, Prüfsummen, Signatur und das passende Geräteprofil anhand der jeweiligen Releaseunterlagen. Eine Prüfsumme allein bestätigt keine vertrauenswürdige Herkunft.
-- Prüfen Sie Empfänger, Betrag und Gebühren auf der vertrauenswürdigen Geräteanzeige. Ein kompromittierter Rechner kann andere Daten anzeigen oder übertragen.
-- Erstellen und prüfen Sie sichere Backups nach der dafür dokumentierten Anleitung. Bewahren Sie Seed und gegebenenfalls Passphrase getrennt von ungeschützten Rechnern auf; geben Sie diese niemals an den Support weiter.
-- Melden Sie Sicherheitsprobleme über [SECURITY.md](SECURITY.md). Senden Sie keine Seeds, privaten Schlüssel, PINs oder produktiven Wallet-Sicherungen. Ein Update allein macht bereits offengelegte Schlüssel nicht wieder geheim.
+- First test the intended workflow with Regtest or Testnet and clearly identified test values only. Publicly known test mnemonics must never secure real funds.
+- Check the download source, checksums, signature and matching device profile against the release documentation. A checksum alone does not authenticate the source.
+- Check the recipient, amount and fees on the trusted device display. A compromised computer can display or transmit different data.
+- Create and verify secure backups using the documented procedure. Keep the seed and any passphrase away from unprotected computers; never disclose them to support.
+- Report security problems through [SECURITY.md](SECURITY.md). Do not send seeds, private keys, PINs or production wallet backups. An update alone cannot make previously exposed keys secret again.
 
-Diese Maßnahmen reduzieren Risiken, schließen Fehlfunktionen aber nicht aus. Nutzer müssen weder eine Prüfung des gesamten Quellcodes behaupten noch bestätigen, alle Fehler selbst erkennen zu können.
+These precautions reduce risks but do not rule out failures. Users are not required to claim that they have reviewed all source code or can discover every defect themselves.
 
-## Gesetzliche Rechte und Lizenzen
+## Statutory rights and licences
 
-Dieser Hinweis erläutert Risiken und enthält keinen pauschalen Haftungsverzicht. Durch Download, Nachbau, Unterstützung oder Bestätigung dieses Hinweises werden zwingende gesetzliche Rechte nicht ausgeschlossen. Kostenfreiheit, Open Source und freiwillige Unterstützung begründen keine allgemeine Befreiung von Anbieter- oder Produktpflichten.
+This notice explains risks and does not impose a blanket waiver of liability. Downloading, building, supporting the project or acknowledging this notice does not exclude mandatory statutory rights. Free availability, open source and voluntary support do not create a general exemption from provider or product obligations.
 
-Die unveränderten Lizenztexte gelten für ihre jeweiligen Bestandteile. Diese Risikoaufklärung ändert sie nicht. Zusätzliche vertragliche Haftungsbegrenzungen sind hier nicht vereinbart; sie müssten gesondert anhand des konkreten Angebots geprüft werden. Die Grenzen ergeben sich insbesondere aus [§ 276 Abs. 3 BGB](https://www.gesetze-im-internet.de/bgb/__276.html), [§ 307 BGB](https://www.gesetze-im-internet.de/bgb/__307.html) und [§ 309 Nr. 7 BGB](https://www.gesetze-im-internet.de/bgb/__309.html). Quellenprüfung: 02.12.2026. Weitere Einordnung: [COMPLIANCE.md](docs/COMPLIANCE.md).
+The unchanged licence texts apply to their respective components. This risk notice does not amend them. No additional contractual limitation of liability is agreed here; any such limitation would require a separate review of the actual offering. Relevant limits include [section 276(3) BGB](https://www.gesetze-im-internet.de/bgb/__276.html), [section 307 BGB](https://www.gesetze-im-internet.de/bgb/__307.html) and [section 309, point 7 BGB](https://www.gesetze-im-internet.de/bgb/__309.html). Sources checked: 2 December 2026. See [COMPLIANCE.md](docs/COMPLIANCE.md).

@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """Bounded publication checks. Heuristics are not a complete secret audit."""
 import argparse
+import hashlib
+import json
 import re
 import subprocess
 from pathlib import Path
@@ -53,8 +55,51 @@ def missing_links(text, source, root):
 def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT)
 
+def case_package_issues(root):
+    """Check the bounded case download without executing CAD or scripts."""
+    case = root / "hardware/case"
+    if not case.exists():
+        return []
+    try:
+        manifest = json.loads((case / "MANIFEST.json").read_text(encoding="utf-8"))
+        assert manifest["geometry_licence"] == "CC-BY-4.0"
+        assert manifest["script_licence"] == "Apache-2.0"
+        files = manifest["files"]
+        assert len(files) == 6 and len({v["path"] for v in files}) == 6
+        for item in files:
+            path = (case / item["path"]).resolve()
+            assert path.is_relative_to(case.resolve()) and path.is_file()
+            assert hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"]
+            if path.suffix == ".stl":
+                assert item["licence"] == "CC-BY-4.0"
+                assert "SPDX-License-Identifier: CC-BY-4.0" in Path(str(path)+".license").read_text(encoding="utf-8")
+            elif path.suffix == ".scad":
+                assert item["licence"] == "Apache-2.0"
+                text = path.read_text(encoding="utf-8")
+                assert "SPDX-License-Identifier: Apache-2.0" in text
+                for imported in re.findall(r'import\("([^"]+)"', text):
+                    dest = (path.parent / imported).resolve()
+                    assert dest.is_relative_to(case.resolve()) and dest.is_file()
+            else:
+                return ["unexpected-case-artifact-type"]
+        sums = case / "SHA256SUMS"
+        seen = set()
+        for line in sums.read_text(encoding="utf-8").splitlines():
+            digest, name = line.split("  ", 1)
+            path = (root / name).resolve()
+            assert name not in seen and path.is_relative_to(root.resolve()) and path.is_file()
+            assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
+            seen.add(name)
+        expected = {p.relative_to(root).as_posix() for p in case.rglob("*") if p.is_file() and p != sums}
+        expected.update({"LICENSE", "LICENSES/CC-BY-4.0.txt"})
+        assert seen == expected
+        return []
+    except (OSError, ValueError, KeyError, TypeError, AssertionError):
+        return ["case-manifest-licence-or-checksum-mismatch"]
+
 def run(history=False):
     failures = []
+    failures.extend(("hardware/case", issue) for issue in case_package_issues(ROOT))
     files = sorted(set(git("ls-files", "-z", "--cached", "--others", "--exclude-standard").decode().split("\0")) - {""})
     for name in files:
         p = ROOT / name

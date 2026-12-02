@@ -1,40 +1,38 @@
-# BitNeryvo · DIY-Bitcoin-Signiergerät
+# BitNeryvo · DIY Bitcoin signing device
 
-Ein Projekt von **Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS**.
-BitNeryvo verbindet eine eigene Touch-Oberfläche mit lokaler Bitcoin-Transaktionsfreigabe und öffentlichen Wallet-Exporten für Sparrow. Die Hardwarebasis ist das zugekaufte **Waveshare RP2350-Touch-LCD-3.5**. Das Modul ist eine Entwicklung des Herstellers.
+A project by **Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS**.
+BitNeryvo combines a custom touch interface, local Bitcoin transaction approval, and public wallet exports for Sparrow. Its hardware platform is the separately purchased **Waveshare RP2350-Touch-LCD-3.5**. The module is the manufacturer's design.
 
-## Veröffentlichungsstand
+## Publication status
 
-**Dieses Repository enthält Projektdokumentation, Beitragsregeln und öffentliche Unterstützungsadressen.** Der intern überprüfte Kandidat ist **1.2.3-RC3**. Firmwarequellen, ausführbare Firmware, Windows-Programme und Gehäusedateien sind in diesem Dokumentationsstand noch nicht veröffentlicht. Dieser PR enthält kein produktives Firmware-Release.
+**This publication contains project documentation, contribution rules, public support addresses, and the [BitNeryvo Case files](hardware/case/README.md).** The internally reviewed firmware candidate is **1.2.3-RC3**. Firmware sources, executable firmware and Windows applications are not included. This is not a production firmware release.
 
-Ziel ist ein nachvollziehbar nachbaubares DIY-Projekt. Ein vollständiges Open-Source-Gesamtpaket wird erst als solches bezeichnet, wenn Quellen, Buildweg und die Rechte aller Bestandteile geklärt sind. Eine fabrikneue Platine benötigt einen geprüften Erstinstallations- und Sicherheitseinrichtungsablauf; das bestehende Updatepaket ersetzt ihn nicht.
+The case geometry is licensed under **CC BY 4.0**, including commercial reuse with attribution. Existing case-extension scripts remain **Apache-2.0**. R5/R3 are the existing case revisions whose fit the user confirmed; R6/R4 are clearly separated, physically unverified trial-fit changes. See the [case licence mapping](hardware/case/LICENSING.md) and [CAD review](docs/CAD_REVIEW.md).
 
-## Funktionen und Grenzen
+The goal is a transparently documented DIY project. It will only be described as a complete open-source package once the sources, build process and rights for all components have been established. A factory-new board requires a tested initial installation and security provisioning procedure; the existing production update does not replace that procedure.
 
-| Bereich | Aktueller interner Stand |
+## Functions and boundaries
+
+| Area | Current internal status |
 | --- | --- |
-| Bedienung | Deutsch/Englisch, App-Kacheln, lokales Bestätigen, sichtbare Eingabe als umschaltbare Option |
-| Empfang | Abgeleitete Bitcoin-Adressen mit passendem QR-Code; Scans der Indizes 0–4 vom Nutzer als identisch bestätigt |
-| Signieren | Prüfung von Empfänger, Betrag und Gebühr am Gerät; lokaler Freigabeschritt |
-| Öffentlicher Export | USB mit Helfer oder microSD; Watch-only-Daten, keine Freigabe zur Signierung |
-| Aktualisierung | Signierte USB-Updates für das eingerichtete Produktionsprofil; **kein microSD-Firmware-Updater** |
-| Geräteschutz | Secure Boot, Debug-Sperre und weitere Schutzprüfungen im überprüften Geräteprofil; keine automatische Zusicherung für jeden Nachbau |
-| Entropie/Krypto | Funktions- und Gesundheitsprüfungen; kein abgeschlossener physikalischer 256-Bit-Entropienachweis |
+| Interface | German/English, app tiles, local approval, optional visible text entry |
+| Receive | Derived Bitcoin addresses with matching QR codes; user confirmed identical text for scans of indices 0–4 |
+| Sign | Recipient, amount and fee review on the device; local approval required |
+| Public export | USB with a helper or microSD; watch-only data, no authority to sign |
+| Update | Signed USB updates for the provisioned production profile; **no microSD firmware updater** |
+| Device protection | Secure Boot, debug restrictions and additional checks in the verified device profile; not a blanket claim for every DIY build |
+| Entropy/crypto | Functional and health checks; no completed physical 256-bit entropy-source qualification |
 
-Es liegt kein unabhängiger Gesamtaudit vor. Softwareprüfungen, Flash-Rücklesen und erfolgreiche Bedienung sind begrenzte Nachweise. Sie ersetzen weder eine physische Sicherheitsprüfung noch eine Kundenfreigabe.
+No independent whole-product security audit has been completed. Software tests, flash readback and successful user operation provide limited evidence. They do not replace physical security assessment or customer-release acceptance.
 
-## Orientierung
+## Start here
 
-- [Hardware und Gehäuse](docs/HARDWARE.md) · [Buildstand](docs/BUILD.md) · [Installation](docs/INSTALLATION.md)
-- [Sicherheitsarchitektur](docs/SECURITY_ARCHITECTURE.md) · [Tests](docs/TESTING.md)
-- [Risiken](DISCLAIMER.md) · [Sicherheitsprobleme privat melden](SECURITY.md) · [Windows-Hinweise](docs/USER_NOTICE.md)
-- [Lizenzzuordnung](docs/LICENSING.md) · [Drittanbieterhinweise](THIRD_PARTY_NOTICES.md) · [Apache-2.0](LICENSE)
-- [Beiträge](CONTRIBUTING.md) · [Zuständigkeiten](GOVERNANCE.md) · [Releases](docs/RELEASES.md) · [Änderungen](CHANGELOG.md)
-- [Anbieterkennzeichnung](IMPRESSUM.md) · [Rechtliche Einordnung](docs/COMPLIANCE.md) · [Offene Freigabepunkte](docs/READINESS.md)
-- [Freiwillige Unterstützung](SPENDEN.md) · [Website](https://crystallwalletug.com/)
+- [Case files and revision status](hardware/case/README.md) · [Hardware](docs/HARDWARE.md) · [Build status](docs/BUILD.md) · [Installation](docs/INSTALLATION.md)
+- [Security architecture](docs/SECURITY_ARCHITECTURE.md) · [Testing](docs/TESTING.md)
+- [Risks](DISCLAIMER.md) · [Report a vulnerability privately](SECURITY.md) · [Windows helper notice](docs/USER_NOTICE.md)
+- [Licence mapping](docs/LICENSING.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Apache-2.0](LICENSE) · [CC BY 4.0](LICENSES/CC-BY-4.0.txt)
+- [Contributing](CONTRIBUTING.md) · [Governance](GOVERNANCE.md) · [Releases](docs/RELEASES.md) · [Changelog](CHANGELOG.md)
+- [Provider information](IMPRESSUM.md) · [Legal/compliance review](docs/COMPLIANCE.md) · [Open release gates](docs/READINESS.md)
+- [Voluntary support](SPENDEN.md) · [Website](https://crystallwalletug.com/)
 
-Künftig freigegebene Downloads werden im [Releasebereich dieses Organisations-Repositories](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases) referenziert. Ohne passendes Release einschließlich Profil und Prüfinformationen ist kein öffentlicher Produktionsdownload freigegeben.
-
-## English summary
-
-BitNeryvo is a DIY Bitcoin signing-device project offered by Crystallwallet UG (haftungsbeschränkt), using a separately purchased Waveshare module. This repository publishes documentation and contribution information, **not firmware, source/build packages or enclosure files**. Internal candidate: 1.2.3-RC3. There is no independent whole-product security audit or completed physical 256-bit entropy qualification. Report vulnerabilities privately via [SECURITY.md](SECURITY.md). Voluntary support is not a device purchase or preorder.
+Future approved production downloads will be listed in this organisation repository's [Releases](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases), with their profile and verification information. Case files in this branch are downloadable development material, not a released firmware installer. Voluntary support is not a device purchase or preorder.

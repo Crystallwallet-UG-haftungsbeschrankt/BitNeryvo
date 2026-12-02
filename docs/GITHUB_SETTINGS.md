@@ -1,33 +1,33 @@
-# GitHub-Schutzfunktionen
+# GitHub Security Settings
 
-Stand: 02.12.2026. Repository: **Crystallwallet-UG-haftungsbeschrankt/BitNeryvo**, öffentlich, Standardbranch main. Die bereits erfolgte Organisationszuordnung wurde gelesen, nicht durch diesen Auftrag verändert. Bestätigter administrativer Maintainer: @CrystallWalletDe. Kein weiterer unabhängiger Reviewer ist eingerichtet.
+As of 2 December 2026. Repository: **Crystallwallet-UG-haftungsbeschrankt/BitNeryvo**, public, default branch main. The existing organization association was read, not changed by this task. Confirmed administrative maintainer: @CrystallWalletDe. No other independent reviewer is configured.
 
-## Aktiviert und zurückgelesen
+## Enabled and Read Back
 
-- Private Vulnerability Reporting.
-- Secret Scanning und Secret Scanning Push Protection.
-- Dependabot-Sicherheitsmeldungen und automatische Sicherheitsupdates.
-- GitHub Actions mit standardmäßig lesendem Token; Actions dürfen keine PR-Reviews genehmigen.
-- Vollständige Commit-SHA-Pins für Actions erzwungen.
-- Keine Self-hosted Runner am Repository vorhanden (zum Prüfzeitpunkt).
+- Private vulnerability reporting.
+- Secret Scanning and Secret Scanning Push Protection.
+- Dependabot security alerts and automatic security updates.
+- GitHub Actions with a read-only token by default; Actions cannot approve PR reviews.
+- Full commit SHA pins for Actions are enforced.
+- No self-hosted runners are present in the repository (at time of review).
 
-Dependency-Meldungen benötigen tatsächlich erfasste Abhängigkeiten. Der aktuelle Dokumentationsstand enthält keine vollständige Firmware-Abhängigkeitsinventur. Secret Scanning erkennt nicht jede Passphrase oder jedes Wallet-Geheimnis. Nichtanbieter-Muster und automatische Gültigkeitsprüfungen sind nicht als aktiviert behauptet.
+Dependency alerts require dependencies to have actually been detected. The current documentation state does not include a complete firmware dependency inventory. Secret Scanning does not detect every passphrase or wallet secret. Non-provider patterns and automatic validity checks are not claimed as enabled.
 
-## Branch-/Tagschutz und CI
+## Branch/Tag Protection and CI
 
-- Hauptbranch: aktive Regel verlangt einen Pull Request, den erfolgreichen GitHub-Actions-Check **Repository checks**, aktuellen Bezug zum Hauptbranch und aufgelöste Reviewdiskussionen. Löschen und Force-Push sind gesperrt; keine Bypass-Akteure eingerichtet. Regel-ID 28555706 wurde per API zurückgelesen.
-- Wegen nur eines bestätigten Maintainers sind **null verpflichtende fremde Genehmigungen** eingestellt. Das ist keine unabhängige Sicherheitsfreigabe. CODEOWNERS benennt nur den bestätigten Administrator.
-- Release-Tags mit Präfix **v** dürfen nach Erstellung weder umgeschrieben noch gelöscht werden. Erstellung bleibt für berechtigte Maintainer möglich; Regel-ID 28555714 wurde per API zurückgelesen. Andere Tag-Namensmuster sind nicht erfasst.
-- Der reale Workflow **Repository checks** lief am 02.12.2026 erfolgreich; der erforderliche Check ist an die GitHub-Actions-App (15368) gebunden. [Erster erfolgreicher Lauf](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/actions/runs/46856979955). Weitere Commits lösen erneute Prüfungen aus; der aktuelle PR-Status ist maßgeblich.
+- Main branch: active rule requires a pull request, successful GitHub Actions check **Repository checks**, up-to-date branch against the main branch, and resolved review conversations. Deletion and force-push are blocked; no bypass actors are configured. Rule ID 28555706 was read back via API.
+- With only one confirmed maintainer, **zero required approvals from other people** are configured. This is not an independent security approval. CODEOWNERS names only the confirmed administrator.
+- Release tags with prefix **v** cannot be rewritten or deleted after creation. Creation remains available to authorized maintainers; rule ID 28555714 was read back via API. Other tag naming patterns are not covered.
+- The real **Repository checks** workflow ran successfully on 2 December 2026; the required check is bound to the GitHub Actions app (15368). [First successful run](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/actions/runs/46856979955). Further commits trigger new checks; the current PR status is authoritative.
 
-Der Workflow nutzt GitHub-gehostete Runner, ausschließlich lesende Inhaltsrechte, vollständigen Checkout-SHA und keine persistenten Checkout-Zugangsdaten. Er wird über pull_request/push ausgeführt, nicht über pull_request_target; keine Produktionssignierung, kein Deployment, keine Produktionsgeheimnisse. Die Tests prüfen lokale Dokumentenlinks, Veröffentlichungsgrenzen und den Prüfer selbst. Sie bauen oder zertifizieren keine Firmware.
+The workflow uses GitHub-hosted runners, read-only contents permissions, a full checkout SHA, and no persistent checkout credentials. It runs on pull_request/push, not pull_request_target; there is no production signing, deployment, or production secret. The checks cover local document links, publication boundaries, the case manifest/checksum coverage, required case licence notices, and the checker itself. Negative tests reject changed meshes, missing licence notices, unlisted files and paths escaping the package. They do not build or certify firmware, execute CAD files, or establish physical fit.
 
-DCO-Prozess ist vorbereitet, nicht als serverseitiger Pflichtcheck aktiviert. Ein zweiter Prüfer oder erforderliche Freigabe durch eine nicht vorhandene Person wird nicht eingerichtet.
+The DCO process is prepared but is not enabled as a required server-side check. A second reviewer or required approval from a nonexistent person is not configured.
 
-## Quellen
+## Sources
 
-- [GitHub: sichere Actions](https://docs.github.com/en/actions/reference/security/secure-use)
-- [GitHub: verfügbare Regeln](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)
-- [GitHub: private Sicherheitsmeldungen](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository)
+- [GitHub: secure use of Actions](https://docs.github.com/en/actions/reference/security/secure-use)
+- [GitHub: available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)
+- [GitHub: private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository)
 
-Abgerufen am 02.12.2026. Organisationsrichtlinien, Benutzerberechtigungen, Eigentümer, Sichtbarkeit und veröffentlichte Lizenztexte werden nicht geändert.
+Retrieved on 2 December 2026. Organization policies, user permissions, owners, visibility, and published license texts were not changed.

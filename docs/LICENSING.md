@@ -1,48 +1,49 @@
-# Lizenzzuordnung und Rechte
+# Licence allocation and rights
 
-Stand: **02.12.2026**. Diese Zuordnung bewahrt die bestehende Apache-2.0-Entscheidung. Sie erteilt keine neue Lizenz für bisher ungeklärte CAD-, Bild- oder Fremdanteile und behauptet keine vollständige Rechteübertragung an die UG.
+As of **2 December 2026**. This allocation preserves the existing Apache-2.0 decision and records the confirmed CC BY 4.0 decision for the four case geometries. It does not grant rights to unresolved images or third-party material, or claim a complete transfer of copyright to the company.
 
-Die aktuelle Repository-Veröffentlichung umfasst Dokumentation. Firmwarequellen, Bootloader, Windows-Programme, Binärdateien und CAD werden durch diese Dokumentation weder mitveröffentlicht noch als vollständig freigegeben bezeichnet. Der bestehende zentrale Lizenztext bleibt unverändert. Die ältere lokale Entscheidung `firmware/bitneryvo-rp2350-touch/LICENSING.txt` vom 12.11.2026 erfasst eigene Softwarebeiträge in ihrem bezeichneten Verzeichnis; sie ist keine pauschale Lizenz für jede Datei des Arbeitsbereichs.
+This repository contains documentation and the specifically identified [case package](../hardware/case/README.md). Firmware source, bootloaders, Windows programs and firmware binaries are not released by this documentation. The root licence text remains unchanged. The earlier local decision in `firmware/bitneryvo-rp2350-touch/LICENSING.txt`, dated 12 November 2026, covers the project's own software contributions in its stated directory, not every workspace file.
 
-| Bestandteil | Zuordnung und Grenze |
+| Component | Allocation and limits |
 | --- | --- |
-| Eigene Firmware und eigene Bibliotheken | Apache-2.0 gemäß bestehender Entscheidung; vorhandene Copyright-, NOTICE- und `.license`-Vermerke erhalten. Drittanteile bleiben separat. |
-| Bootloader, Start- und Updatecode | Eigene ausdrücklich erfasste Beiträge entsprechend Apache-2.0; ROM, SDK-Bootcode und fremde Komponenten behalten eigene Rechte. Vor Quell-/Binärrelease konkrete Dateizuordnung nachweisen. |
-| Windows-Helfer | Nicht pauschal durch eine auf das Firmwareverzeichnis begrenzte Erklärung erfasst. Öffentlichen Prüfer, Updatehelfer und interne Herstellerwerkzeuge trennen; Herkunft, Abhängigkeiten und vorhandene Lizenzvermerke dateibezogen freigeben. |
-| SDKs und Fremdbibliotheken | Siehe [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md). Mischlizenzen bleiben erhalten. |
-| Dokumentation | Bestehende Repository-Lizenz und konkrete Vermerke beachten. Fremde Abbildungen, eingebundene Texte und Herstellerunterlagen sind nicht automatisch eigene Dokumentation. |
-| Gehäusegeometrie und Druckdateien | Ausdrückliche CAD-Lizenzentscheidung und Berechtigung zur öffentlichen Lizenzierung der ursprünglichen R5/R3-Meshes sowie R6/R4 noch offen. Keine stillschweigende Apache-2.0-Zuordnung. Siehe [CAD-Prüfung](CAD_REVIEW.md). |
-| SCAD-Ergänzungs- und Gehäuse-Hilfsskripte | Vorhandene Apache-2.0-Dateiköpfe gelten für den Skripttext. Die importierten ursprünglichen STL-Meshes werden dadurch nicht automatisch Apache-lizenziert. |
-| Community-Modulreferenz | OTP Gadget / Matrix Mole / Lapenas Solutions, nach vorhandener Rechteprüfung CC BY-SA 4.0; bei Weitergabe Herkunft, Änderungen und Share-Alike prüfen. Keine offizielle Waveshare-CAD-Datei. |
-| Schriften und generierte Glyphen | Noto unter SIL OFL 1.1; Lizenz und Herkunft auch für daraus erzeugte Assets erhalten. |
-| Bilder, Icons und Porträt | Einzelrechte und Weitergabebefugnis gesondert nachweisen. Eigene Softwarelizenz ersetzt keine Bild- oder Persönlichkeitsrechte. |
-| Sparrow-Icon | Die vom Nutzer mitgeteilte Erlaubnis für Verwendung im Firmware-UI ist berücksichtigt. Öffentliche Weitergabe der Assetdatei und Firmware sowie Bedingungen noch dokumentieren; keine private Korrespondenz veröffentlichen. Keine behauptete Zertifizierung oder Partnerschaft. |
-| BitNeryvo-Name und Logo | Marken- und Kennzeichenrechte bleiben gesondert. Apache-2.0 erteilt keine allgemeine Markenlizenz. |
-| Waveshare-Modul und Herstellerdesign | Zugekauftes Fremdprodukt. Weder als eigene Entwicklung noch als durch die eigene Projektlizenz freigegeben darstellen. |
+| Own firmware and libraries | Apache-2.0 under the existing decision. Preserve copyright, NOTICE and `.license` files. Third-party components remain separate. |
+| Bootloader, startup and update code | Own explicitly covered contributions use Apache-2.0. ROM, SDK boot code and third-party components retain their own rights. Establish the exact file allocation before releasing sources or binaries. |
+| Windows helpers | The separate helper directory has its own existing Apache-2.0 allocation; the firmware-directory statement alone does not cover it. Separate public verification/update tools from internal manufacturer tools and verify file-level provenance, dependencies and notices before release. |
+| SDKs and third-party libraries | See [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md). Mixed component licences remain applicable. |
+| Documentation | Follow the existing repository licence and specific notices. Third-party illustrations, quoted material and manufacturer documents are not automatically original project documentation. |
+| Case geometry and print files | **CC BY 4.0**, explicitly confirmed for the original frame R5 and back cover R3 and the R6/R4 trial-fit geometries. Attribution: **BitNeryvo Case – Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS**. See [case licence allocation](../hardware/case/LICENSING.md) and [CAD review](CAD_REVIEW.md). |
+| SCAD additions and case helper scripts | Existing Apache-2.0 headers cover script text. Imported CC BY 4.0 base meshes are not thereby relicensed under Apache; scripts are not automatically relicensed under CC. |
+| Community module reference | OTP Gadget / Matrix Mole / Lapenas Solutions, CC BY-SA 4.0. Preserve provenance, changes and applicable Share-Alike obligations if distributing derivatives. Not official Waveshare CAD; not included in the case package. |
+| Fonts and generated glyphs | Noto uses SIL OFL 1.1. Preserve the licence and provenance for derived assets. |
+| Images, icons and portrait | Establish individual rights and redistribution permission separately. A software licence does not replace image or personality rights. |
+| Sparrow icon | The user's reported permission for firmware-UI use is acknowledged. Document the scope and conditions of public asset/firmware redistribution; do not publish private correspondence. No certification or partnership is claimed. |
+| BitNeryvo name and logo | Trademark and other identifier rights remain separate. Apache-2.0 does not grant a general trademark licence. |
+| Waveshare module and manufacturer design | Purchased third-party hardware. Do not present it as an original project design or as licensed under the project's own licence. |
 
-## Bedingungen für spätere Pakete
+## Conditions for later packages
 
-Für jede veröffentlichte Datei müssen Herkunft, anwendbarer Text und notwendige Hinweise feststehen. Eine Liste von Lizenznamen ersetzt die mitzuliefernden Originaltexte nicht. Änderungen sind nach den jeweiligen Bedingungen zu kennzeichnen. Bei einem Binärpaket sind die tatsächlich enthaltenen Komponenten, Assets und Laufzeitanteile anhand des konkreten Builds zuzuordnen. Das ältere Drittmanifest allein bestätigt diese Zuordnung für den neuen Empfangs-QR-Stand nicht.
+Every distributed file needs established provenance, applicable terms and required notices. A list of licence names does not replace the original texts required with distribution. Identify modifications as required by the relevant terms. For binaries, associate actual components, assets and runtime code with the specific build. The older third-party manifest does not by itself establish that allocation for the newer receive-QR build.
 
-MIT-, BSD- und Apache-Anteile lassen sich grundsätzlich unter Wahrung ihrer jeweiligen Bedingungen gemeinsam ausliefern; OFL-Schriften und weitere Mischanteile sind gesondert zu behandeln. Dies ist keine abschließende Kompatibilitätsprüfung des gesamten noch nicht zusammengestellten Quell- oder Binärpakets. Kommerzielle Nutzung wird nicht zusätzlich verboten. Das gesamte Projekt wird bis zur vollständigen Rechtezuordnung nicht als vollständig Open Source bezeichnet.
+MIT, BSD and Apache components can generally be distributed together while retaining their respective conditions; OFL fonts and other mixed components require separate treatment. This is not a final compatibility determination for a source or binary package that has not yet been assembled. No additional prohibition on commercial use is introduced. The whole project is not described as fully open source until the necessary rights and materials are established.
 
-## GPLv3 und Installation Information
+## GPLv3 and Installation Information
 
-Im hier ausgewerteten Firmwareinventar wurde kein konkreter GPLv3-Firmwarebestandteil festgestellt. Die Toolchain enthält jedoch gesondert zu prüfende GCC-Laufzeitbedingungen; daraus folgt ohne Prüfung der Runtime Library Exception keine pauschale GPLv3-Zuordnung der Firmware.
+No specific GPLv3 firmware component was identified in the firmware inventory reviewed here. The toolchain does contain GCC runtime terms requiring separate assessment. These do not establish that the firmware as a whole is GPLv3 without considering the Runtime Library Exception.
 
-Falls ein künftiges Paket tatsächlich GPLv3-Code umfasst, sind bei Weitergabe eines betroffenen User Product die Voraussetzungen und Pflichten nach GPLv3 Abschnitt 6 einschließlich Installation Information konkret zu prüfen. Dies betrifft den tatsächlichen Vertriebsweg, die beteiligten Komponenten und die Möglichkeit, geänderte Software zu installieren. Denkbare Lösungen sind eine rechtlich geeignete getrennte Komponente, ein anderer zulässig lizenzierter Bestandteil oder ein geeignetes Installationsverfahren; eine Entscheidung erfordert den konkreten Befund. Produktionssignierschlüssel werden dafür nicht veröffentlicht und Sicherheitsfunktionen nicht eigenmächtig abgeschaltet.
+If a future package actually includes GPLv3 code, assess section 6, including Installation Information, for the actual distribution of any covered User Product. This depends on the distribution route, components and ability to install modified software. Possible approaches include a legally suitable separate component, a differently licensed replacement or an appropriate installation method; deciding requires the concrete facts. Production signing keys will not be published for this purpose, and security features will not be disabled without authorisation.
 
-## Freigabepunkte
+## Remaining release checks
 
-1. **Vor Quell-/Binärrelease:** vollständiges versionsgebundenes Drittinventar, Originaltexte, Buildzuordnung und Hinweise herstellen; offene Trezor-Revision sowie GCC/Newlib-Anteile klären.
-2. **Vor Assetweitergabe:** Sparrow-Weitergabeumfang sowie Bild-, Porträt- und Logo-Nutzungsrechte dokumentieren.
-3. **Vor CAD-Release:** eigene CAD-Lizenz ausdrücklich entscheiden und Referenz-/Ableitungsrechte nachweisen.
-4. **Vor Windows-Release:** öffentliche Dateien und Abhängigkeiten auswählen und deren Lizenzzuordnung bestätigen.
+1. **Before source/binary release:** complete a version-bound third-party inventory, original texts, build allocation and notices; resolve the Trezor revision and GCC/Newlib runtime allocation.
+2. **Before asset redistribution:** document the Sparrow redistribution scope and image, portrait and logo rights.
+3. **For the case package:** the user has confirmed rights and selected CC BY 4.0. Preserve exact file allocation and attribution. Physical R6/R4 fit testing and the limits of independent provenance verification remain separate; no repeated licence selection is required.
+4. **Before Windows release:** select public files and dependencies and confirm their existing licence allocation.
 
-## Quellen und Nachweisgrenze
+## Sources and evidence limits
 
-Am 02.12.2026 ausgewertet: lokale `LICENSING.txt`, `third-party-notices/manifest.json`, RC2-Veröffentlichungsprüfung vom 01.12.2026 sowie Nayuki-Dateiköpfe und README des aktuellen Empfangs-QR-Quellstands. Native Lizenztexte wurden nicht verändert.
+Reviewed on 2 December 2026: local licensing statements, `third-party-notices/manifest.json`, the RC2 publication review dated 1 December 2026, and the Nayuki headers/README in the current receive-QR source. The later case decision was explicitly confirmed by the user. It is not an independently verified chain-of-title certificate. Original licence texts were not rewritten.
 
-- [Apache License 2.0, insbesondere Abschnitte 4 und 6](https://www.apache.org/licenses/LICENSE-2.0), abgerufen 02.12.2026.
-- [GPLv3, Abschnitt 6](https://www.gnu.org/licenses/gpl-3.0.html) und [GCC Runtime Library Exception 3.1](https://www.gnu.org/licenses/gcc-exception-3.1.html): maßgebliche Texte für die bedingte Einzelfallprüfung; kein neuer GPLv3-Konflikt damit festgestellt.
-- [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): Lizenz der in der vorhandenen Rechteprüfung bezeichneten Community-Referenz.
+- [Apache License 2.0, especially sections 4 and 6](https://www.apache.org/licenses/LICENSE-2.0), accessed 2 December 2026.
+- [GPLv3, section 6](https://www.gnu.org/licenses/gpl-3.0.html) and [GCC Runtime Library Exception 3.1](https://www.gnu.org/licenses/gcc-exception-3.1.html): governing texts for the conditional assessment; no new GPLv3 conflict is asserted.
+- [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the [included original text](../LICENSES/CC-BY-4.0.txt): selected case-geometry licence.
+- [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): licence of the separate community reference identified in the provenance review.

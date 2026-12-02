@@ -1,45 +1,45 @@
-# Prüfungen und Grenzen
+# Testing and Limitations
 
-Stand: 02.12.2026. Diese Übersicht verwendet bestehende, an Artefakte gebundene RC3-Berichte. Sie behauptet keine erneute Testausführung durch die Dokumentationsänderung.
+As of 2 December 2026. This summary uses existing RC3 reports bound to artifacts. It does not claim that tests were rerun as part of the documentation change.
 
-## Artefaktbindung
+## Artifact Binding
 
-Kandidat: `FW1.2.3-RC3-ReceiveQR-Single-USB-E9`.
+Candidate: `FW1.2.3-RC3-ReceiveQR-Single-USB-E9`.
 
-| Artefakt | SHA-256 |
+| Artifact | SHA-256 |
 | --- | --- |
-| Raw-ELF | `f691e3c5286d0df58866875285133674738c5421f5817a04c2eaca0a3647f1f2` |
-| Finales ELF vor Signierung | `31261273f3f31a2c869076ca848b430ab3bdfa2c2f2e47ee48182df34ed51ef1` |
-| Signiertes UF2 | `7fa1099c5b92aecddf27a4b52bc8f980157cd1bf2cf23aac397aa8beac7acbaf` |
-| Paketmanifest | `2bcb8e7996eb3efc5f751912ed436f734177f619d91d0a4f72c5b4454fca60fa` |
+| Raw ELF | `f691e3c5286d0df58866875285133674738c5421f5817a04c2eaca0a3647f1f2` |
+| Final ELF before signing | `31261273f3f31a2c869076ca848b430ab3bdfa2c2f2e47ee48182df34ed51ef1` |
+| Signed UF2 | `7fa1099c5b92aecddf27a4b52bc8f980157cd1bf2cf23aac397aa8beac7acbaf` |
+| Package manifest | `2bcb8e7996eb3efc5f751912ed436f734177f619d91d0a4f72c5b4454fca60fa` |
 
-Diese Prüfsummen identifizieren die untersuchten Dateien; sie sind keine Downloadfreigabe oder unabhängige Herkunftsgarantie.
+These checksums identify the examined files; they are not download approval or an independent guarantee of origin.
 
-## Dokumentierte Ergebnisse
+## Documented Results
 
-| Prüfung | Dokumentierter Stand | Aussagegrenze |
+| Check | Documented result | Limit of claim |
 | --- | --- | --- |
-| Produktions- und RAM-Test-Build | Erfolgreiche lokale Builds | Kein sauberer öffentlicher Neubuild; keine Hardwareabnahme |
-| UI-Varianten | 180 bestanden | Vorschau-/Softwareprüfung |
-| QR aus UI-Vorschauen | 14 decodiert | Kein Ersatz für Kamera-/Displaytests |
-| Tatsächlich gelinkter ARM-QR-Code | 35 decodiert, 6 ungültige Fälle abgewiesen | Emulierte Ausführung |
-| Linked-ARM-Guard/MMIO | 916 Fälle bestanden | TrustZone-TT-Ergebnis simuliert; kein physischer Angriffstest |
-| Signier-Negativprüfung | 18 Fälle abgewiesen | Konkrete Paket-/Verifierprüfung |
-| Separater interner, agentengestützter Review | Paket-/Quell-/Hashbindung geprüft | Kein externer Gesamtaudit |
-| Installierter Firmwarebereich | Vollständiger Readback über 1.040.384 Byte dokumentiert | Belegt geschriebenen Inhalt, nicht anschließenden sicheren Betrieb |
-| Normaler Start und Empfangs-QR 0–4 | Vom Nutzer am 02.12.2026 bestätigt; exakte Übereinstimmung mit Text | Nicht unabhängig vom Host beobachtet |
-| Rollbackstand nach Neustart | Offen | Letztes Rücklesen E8; Ziel E9 |
+| Production and RAM-test builds | Successful local builds | No clean public rebuild; no hardware acceptance |
+| UI variants | 180 passed | Preview/software check |
+| QR from UI previews | 14 decoded | Not a substitute for camera/display tests |
+| Actually linked ARM QR code | 35 decoded; 6 invalid cases rejected | Emulated execution |
+| Linked ARM guard/MMIO | 916 cases passed | TrustZone TT result simulated; no physical attack test |
+| Signing negative checks | 18 cases rejected | Specific package/verifier check |
+| Separate internal, agent-assisted review | Package/source/hash binding checked | No external full audit |
+| Installed firmware region | Full readback of 1,040,384 bytes documented | Confirms written contents, not subsequent secure operation |
+| Normal startup and receive QR 0–4 | User confirmed on 2 December 2026; exact match with text | Not observed independently of the host |
+| Rollback level after restart | Open | Last read was E8; target E9 |
 
-Der Linked-ARM-Bericht bestätigt unveränderte Sicherheits-, Krypto- und SD-Quellen gegenüber seiner Prüfbasis; damit werden passende frühere Prüfungen weiterverwendet, nicht als neue RC3-Testläufe gezählt. Der Linker weist 8.784 Byte Secure-Reserve und 16.384 Byte reservierten Secure-Stack aus. Dies ist kein vollständiger Laufzeitnachweis des maximalen Stackbedarfs.
+The linked ARM report confirms that security, crypto, and SD sources were unchanged relative to its review baseline; matching earlier checks are therefore reused, not counted as new RC3 test runs. The linker reports 8,784 bytes of Secure reserve and 16,384 bytes of reserved Secure stack. This is not a complete runtime demonstration of maximum stack use.
 
-## Vor der nächsten Freigabe
+## Before the Next Release
 
-- Nach geänderten Eingaben betroffene Parser-, Kryptografie-, Vault-, USB-, Guard- und Signierprüfungen gezielt ausführen; bestehende Erfolge nur bei identischer Artefakt-/Quellbindung übernehmen.
-- Änderungen zuerst auf dem gesondert identifizierten unsignierten Testboard entwickeln und abnehmen. Für die vorhandene RC3-Übertragung wurde wegen fehlenden Testboards eine ausdrückliche Ausnahme dokumentiert; dies ändert die Regel für zukünftige Arbeiten nicht.
-- Physische Bedienung, Touch/Display, Neustart, Unterbrechungen beim Schreiben, Backup-/Wiederherstellungsablauf und relevante USB-Fälle am vorgesehenen Profil abnehmen.
-- Den aktuellen öffentlichen Rollbackstand bei einem gesondert veranlassten Geräteschritt zurücklesen. Diese Dokumentationsarbeit löst keinen solchen Schritt aus.
-- Eine veröffentlichbare Testumgebung aus dem bereinigten Quellenpaket prüfen. Testvektoren müssen eindeutig öffentlich/synthetisch sein und dürfen niemals echte Guthaben sichern.
+- Run targeted parser, cryptography, vault, USB, guard, and signing checks when their inputs change; reuse existing passing results only when artifact/source binding is identical.
+- Develop and accept changes first on the separately identified unsigned test board. For the existing RC3 transfer, an explicit exception was documented because no test board was available; this does not change the rule for future work.
+- Accept physical operation, touch/display, restart, interrupted writes, backup/recovery flow, and relevant USB cases on the intended profile.
+- Read back the current public rollback level during a separately authorized device operation. This documentation work does not initiate such an operation.
+- Check a publishable test environment from the sanitized source package. Test vectors must be clearly public/synthetic and must never protect real funds.
 
-Testnet/Regtest sind für geeignete Testabläufe vorzuziehen; der aktuelle begrenzte Mainnet-Signierpfad wird dadurch nicht automatisch zu einem unterstützten Testnet-Produkt. Keine echten Gelder für die Repositoryprüfung bewegen.
+Testnet/Regtest are preferable for suitable test procedures; this does not automatically make the current limited Mainnet signing path a supported testnet product. Do not move real funds for repository review.
 
-Nicht nachgewiesen sind ein externer Gesamtaudit, physische Seitenkanal-/Glitchresistenz, vollständige Entropiequalifikation und vollständige Hardwareabnahme. [Sicherheitsarchitektur](SECURITY_ARCHITECTURE.md).
+No external full audit, physical side-channel/glitch resistance, complete entropy qualification, or full hardware acceptance has been demonstrated. See [Security architecture](SECURITY_ARCHITECTURE.md).

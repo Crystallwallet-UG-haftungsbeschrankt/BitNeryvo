@@ -1,16 +1,16 @@
-## Problem und Änderung
+## Problem and change
 
-Anlass und resultierendes Verhalten beschreiben.
+Describe the reason for the change and the resulting behavior.
 
-## Prüfung
+## Checks
 
-- Welche Prüfungen wurden tatsächlich durchgeführt und mit welchem Ergebnis?
-- Welche Prüfungen oder Freigaben sind offen?
-- Bei Sicherheitsänderungen: Vertrauensgrenzen und Review nennen, ohne unveröffentlichte ausnutzbare Details offenzulegen.
+- Which checks were actually performed, and what were their results?
+- Which checks or approvals are still outstanding?
+- For security changes: describe trust boundaries and review without disclosing unpublished exploitable details.
 
-## Herkunft und Veröffentlichung
+## Provenance and release
 
-- Quellen und Lizenzen neuer Bestandteile nennen; bestehende Hinweise erhalten.
-- Keine Secrets, echten Backups oder unbereinigten Logs beifügen.
-- Sign-offs nur persönlich und wahrheitsgemäß nach CONTRIBUTING.md.
-- Dokumentation, Firmware-Release und irreversible Geräteänderungen getrennt behandeln.
+- Identify sources and licenses for new components; preserve existing notices.
+- Do not attach secrets, real backups, or unsanitized logs.
+- Sign-offs must be personal and truthful, as described in CONTRIBUTING.md.
+- Treat documentation, firmware releases, and irreversible device changes separately.

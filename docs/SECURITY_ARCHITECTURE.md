@@ -1,50 +1,50 @@
-# Sicherheitsarchitektur
+# Security Architecture
 
-Stand: 02.12.2026. Beschrieben wird der lokale Kandidat `FW1.2.3-RC3-ReceiveQR-Single-USB-E9`, nicht eine allgemeine Sicherheitsfreigabe. Quellcode und Firmware sind mit dieser Dokumentation noch nicht als öffentliches Release bereitgestellt. Siehe [Prüfstand](TESTING.md), [Installation](INSTALLATION.md) und [Risiken](../DISCLAIMER.md).
+As of 2 December 2026. This describes the local candidate `FW1.2.3-RC3-ReceiveQR-Single-USB-E9`; it is not a general security approval. The source code and firmware are not yet provided as a public release with this documentation. See [Testing status](TESTING.md), [Installation](INSTALLATION.md), and [Risks](../DISCLAIMER.md).
 
-## Vertrauensgrenzen und Geheimnisse
+## Trust Boundaries and Secrets
 
-Der ARM-Secure-Bereich verarbeitet Walletzustand und Signaturen. Der separate Nonsecure-USB-Code kommuniziert über begrenzte Schnittstellen mit ihm (`src/ns_usb/secure_usb.c`, `tz_usb.c`, `ns_usb_abi.h`). Diese Trennung setzt die passende Hardwarekonfiguration und intakte Secure-Firmware voraus. TrustZone ist kein separates Secure Element und ersetzt keinen physischen Angriffstest.
+The ARM Secure domain handles wallet state and signatures. Separate Nonsecure USB code communicates with it through limited interfaces (`src/ns_usb/secure_usb.c`, `tz_usb.c`, `ns_usb_abi.h`). This separation depends on the appropriate hardware configuration and intact Secure firmware. TrustZone is not a separate secure element and does not replace physical attack testing.
 
-`wallet_entropy_rp2350.c` liest den RP2350-TRNG, prüft Konfiguration, Zeitgrenzen und Fehlerzustände. `wallet_entropy.c` verwirft konstante und wiederholte Blöcke und konditioniert akzeptierte Daten mit SHA-256 auf 32 Byte. **256 Bit Ausgabe sind kein Nachweis von 256 Bit physischer Entropie.** Eine vollständige Qualifikation der physikalischen Quelle, etwa nach SP 800-90B, ist nicht nachgewiesen. Fehler dürfen nicht durch einen unkontrollierten Ersatzgenerator übergangen werden.
+`wallet_entropy_rp2350.c` reads the RP2350 TRNG and checks configuration, timing limits, and error states. `wallet_entropy.c` rejects constant and repeated blocks and conditions accepted data with SHA-256 to 32 bytes. **A 256-bit output is not proof of 256 bits of physical entropy.** Full qualification of the physical source, for example to SP 800-90B, has not been demonstrated. Errors must not be bypassed with an uncontrolled replacement generator.
 
-BIP39/BIP32 und secp256k1-basierte Ableitung und Signierung sind vorhanden (`wallet_bip39.c`, `wallet_hd.c`, `wallet_signing.c` und eingebundene Kryptomodule). Das konkrete Produktionsprofil aktiviert eigene SHA2-, HMAC-, PBKDF2- und DRBG-Implementierungen; weitere Trezor-Anteile bleiben enthalten. Hersteller- oder Bibliotheksprüfungen gelten nicht automatisch für deren Integration.
+BIP39/BIP32 and secp256k1-based derivation and signing are present (`wallet_bip39.c`, `wallet_hd.c`, `wallet_signing.c`, and included cryptographic modules). The specific production profile enables custom SHA2, HMAC, PBKDF2, and DRBG implementations; other Trezor components remain included. Vendor or library reviews do not automatically cover their integration.
 
-Der persistente Vault verwendet PBKDF2-HMAC-SHA256 mit 100.000 Iterationen und ChaCha20/Poly1305. Die Vault-Passphrase ist von der Bedien-PIN und der optionalen BIP39-Passphrase zu unterscheiden. `wallet_vault.h` verlangt für die Vault-Passphrase 20 bis 128 Zeichen; Länge allein belegt keine Stärke. Eine PIN allein wird nicht als Schutz ruhender Daten zugesichert. Das V2-Format kann nach ausdrücklicher Auswahl auch die BIP39-Passphrase im authentifizierten verschlüsselten Datensatz speichern. Dies ist bei der Backup- und Verlustbewertung zu berücksichtigen.
+The persistent vault uses PBKDF2-HMAC-SHA256 with 100,000 iterations and ChaCha20/Poly1305. The vault passphrase is distinct from the user-interface PIN and the optional BIP39 passphrase. `wallet_vault.h` requires a vault passphrase of 20 to 128 characters; length alone does not establish strength. A PIN alone is not claimed to protect data at rest. The V2 format can, when explicitly selected, also store the BIP39 passphrase in the authenticated encrypted record. This must be considered when assessing backups and loss.
 
-Zwei Flashslots mit Commit-/Rückleseschritten begrenzen unvollständige Schreibvorgänge; beschädigte Zustände werden nicht still durch ein altes Wallet ersetzt. Temporäre Schlüssel und Puffer werden an vorgesehenen Stellen überschrieben. Löschen im Programm beweist weder das Entfernen jeder externen Sicherung noch Widerstand gegen physische Speicheranalyse.
+Two flash slots with commit/readback steps limit incomplete writes; corrupted states are not silently replaced with an old wallet. Temporary keys and buffers are overwritten at designated points. Deletion in the program proves neither removal of every external backup nor resistance to physical memory analysis.
 
-## Boot, Updates und Kommunikation
+## Boot, Updates, and Communication
 
-Das RC3-Profil ist `PRODUCTION`, Legacy PT0, E9, mit persistentem Vault und USB-PSBT-Signierung; R5-A/B ist deaktiviert. Boot-/Debug-Prüfungen befinden sich in `boot_policy*.c` und `glitch_guard*.c`. Das bereits eingerichtete Referenzgerät ist von einer fabrikneuen DIY-Platine zu unterscheiden. Die dokumentierte Secure-Boot-/Debug-Sperrkonfiguration ist keine automatische Eigenschaft eines heruntergeladenen Quellbaums.
+The RC3 profile is `PRODUCTION`, Legacy PT0, E9, with a persistent vault and USB PSBT signing; R5-A/B is disabled. Boot/debug checks are in `boot_policy*.c` and `glitch_guard*.c`. The already provisioned reference device must be distinguished from a factory-new DIY board. The documented Secure Boot/debug-lock configuration is not an automatic property of a downloaded source tree.
 
-Signierung, Flashübertragung, vollständiges Rücklesen und normaler Start sind getrennte Nachweise. Beim ersten Start kann der ROM-Rollbackmechanismus OTP dauerhaft erhöhen. E9 ist das Ziel des RC3-Artefakts; der zuletzt gelesene Gerätestand vor dem manuellen Start war E8. E9 wurde danach noch nicht zurückgelesen.
+Signing, flash transfer, full readback, and normal startup are separate forms of evidence. On first startup, the ROM rollback mechanism may permanently increase OTP. E9 is the target of the RC3 artifact; the last device state read before the manual startup was E8. E9 has not been read back since.
 
-Der Windows-Helfer empfängt öffentliche Kontodaten und transportiert PSBTs über USB. Er erhält dadurch keine Berechtigung, eine Transaktion ohne lokale Gerätefreigabe zu genehmigen. `wallet_psbt_review.c`, `wallet_sign_transport.c` und `wallet_signing.c` begrenzen akzeptierte Eingaben und verbinden Prüfung mit der Geräteanzeige. Nutzer müssen Empfänger, Betrag und Gebühren am Gerät prüfen. Der unterstützte Pfad ist ein begrenzter BIP84/Mainnet-Entwicklungspfad; allgemeine Unterstützung beliebiger PSBTs, Scripts oder Netzwerke wird nicht behauptet. Empfangs-QR und angezeigter Text werden aus derselben öffentlichen Adresse erzeugt.
+The Windows helper receives public account data and transports PSBTs over USB. This does not give it authority to approve a transaction without local device confirmation. `wallet_psbt_review.c`, `wallet_sign_transport.c`, and `wallet_signing.c` constrain accepted inputs and connect review to the device display. Users must check recipient, amount, and fees on the device. The supported path is a limited BIP84/Mainnet development path; general support for arbitrary PSBTs, scripts, or networks is not claimed. The receive QR code and displayed text are generated from the same public address.
 
-## Nachweistabelle
+## Evidence Table
 
-| Behauptung | Implementierung oder Konfiguration | Nachweis | Prüfungsumfang | Offene Grenze |
+| Claim | Implementation or configuration | Evidence | Scope of checks | Open limitation |
 | --- | --- | --- | --- | --- |
-| USB und Wallet sind getrennt | Secure/Nonsecure-USB-ABI, ARM-Secure-Profil | RC3-Produktionsbuild und Linked-ARM-Bericht | Tatsächlich gelinkter Guardadapter, 916 Fälle | TrustZone-TT-Ergebnisse im Test simuliert; keine physische Isolation vermessen |
-| Fehlerzustände werden verriegelt abgewiesen | Boot-/Glitch-Guards | Linked-ARM-Bericht | MMIO-Grenzen, Einbitfehler und verriegelte Ablehnung | Kein physischer Glitch-/Seitenkanalnachweis |
-| Vaultdaten werden verschlüsselt | PBKDF2 und ChaCha20/Poly1305, Flashadapter | Quellprüfung; unveränderte sicherheitsrelevante Quellen gegenüber Prüfbasis | Vorhandene Tests werden nur bei identischen Eingaben weiterverwendet | Kein Gesamtaudit, keine Zusicherung gegen Offline-Passwortraten |
-| Zufallsausgabe wird geprüft und konditioniert | TRNG-Adapter, Health Checks, SHA-256 | Quellprüfung und vorhandene Testimplementierungen | Softwarepfade vorhanden | Keine belastbare physische Entropiemessung für den Gesamtaufbau |
-| Firmware stammt aus dem Signierprozess | Produktionssignatur, gebundenes Manifest | RC3-Signierprüfung, 18 negative Fälle; vollständiger Flash-Readback | Konkretes RC3-Artefakt | Private Schlüssel und Signierrechner bleiben Vertrauensannahmen |
-| Secure Boot und Debug-Sperre werden verlangt | Produktionspolicy; eingerichtetes Referenzgerät | Bestehende Konfigurations-/Installationsnachweise | Das untersuchte Gerät und Profil | Kein Beleg für fabrikneue oder fremde Geräte; aktuelles E9-Rücklesen offen |
-| Empfangs-QR entspricht dem Text | Gemeinsame Adresse als Eingabe | 35 Linked-ARM-Decodierungen, 14 Vorschau-Decodierungen | Zusätzlich Nutzerbestätigung für Indizes 0–4 | Nutzerbericht, keine unabhängige vollständige Hardwareabnahme |
+| USB and wallet are separated | Secure/Nonsecure USB ABI, ARM Secure profile | RC3 production build and linked ARM report | Actually linked guard adapter, 916 cases | TrustZone TT results simulated in test; physical isolation not measured |
+| Error states are rejected with a lockout | Boot/glitch guards | Linked ARM report | MMIO boundaries, single-bit faults, and locked rejection | No physical glitch or side-channel evidence |
+| Vault data is encrypted | PBKDF2 and ChaCha20/Poly1305, flash adapter | Source review; security-relevant sources unchanged from review baseline | Existing tests are reused only when inputs are identical | No full audit, no assurance against offline password guessing |
+| Random output is checked and conditioned | TRNG adapter, health checks, SHA-256 | Source review and existing test implementations | Software paths present | No reliable physical entropy measurement for the full assembly |
+| Firmware comes from the signing process | Production signature, bound manifest | RC3 signing check, 18 negative cases; full flash readback | Specific RC3 artifact | Private keys and signing computer remain trust assumptions |
+| Secure Boot and debug lock are required | Production policy; provisioned reference device | Existing configuration/installation evidence | Device and profile examined | No evidence for factory-new or other devices; current E9 readback is open |
+| Receive QR matches the text | Shared address as input | 35 linked ARM decodings, 14 preview decodings | Also user confirmation for indices 0–4 | User report, not independent full hardware acceptance |
 
-Die lokalen Dateien heißen unter anderem `production-build.json`, `LINKED-ARM-REPORT.json`, `linked-qr.json` und `USER-QR-ACCEPTANCE.json`. Ihre bereinigte Zusammenfassung steht in [TESTING.md](TESTING.md). Unbereinigte Geräteprotokolle sind keine öffentlichen Anhänge.
+Local files include `production-build.json`, `LINKED-ARM-REPORT.json`, `linked-qr.json`, and `USER-QR-ACCEPTANCE.json`. Their sanitized summary is in [TESTING.md](TESTING.md). Unsanitized device logs are not public attachments.
 
-## Kompaktes Bedrohungsmodell
+## Compact Threat Model
 
-| Bedrohung | Vorhandene Gegenmaßnahme | Verbleibende Annahme oder Grenze |
+| Threat | Existing mitigation | Remaining assumption or limit |
 | --- | --- | --- |
-| Kompromittierter Rechner | Lokale Transaktionsprüfung, USB-Grenzen, Signaturprüfung im Helfer | Nutzer prüft Geräteanzeige; Host kann Daten unterschlagen und Privatsphäre verletzen |
-| Bösartige USB-/PSBT-Daten | Begrenzte Parser, Zustandsmaschinen, Ablehnung nicht unterstützter Fälle | Unentdeckte Implementierungsfehler möglich |
-| Manipulierte Firmware | Signaturprüfung, passendes Secure-Boot-Profil, Rollbackpolicy | Vertrauenswürdige Provisionierung und geschützter Signierschlüssel erforderlich |
-| Physischer Zugriff | Debug-Sperrpolicy, Software-Guards, verschlüsselter Vault | Keine bestätigte Resistenz gegen invasive Angriffe, Seitenkanäle oder Fault Injection |
-| Fehlerhafte Entropie/Schlüsselverarbeitung | Health Checks, Konditionierung, Fehlerablehnung, Testvektoren | Softwaretests ersetzen weder Quellenqualifikation noch externen Kryptografieaudit |
-| Lieferkette und Backups | Versions-/Hashbindung und getrennte Backups | SDK, Compiler, Modul, Host und Aufbewahrung bleiben relevant |
+| Compromised computer | Local transaction review, USB boundaries, signature check in helper | User checks device display; host can withhold data and violate privacy |
+| Malicious USB/PSBT data | Bounded parsers, state machines, rejection of unsupported cases | Undiscovered implementation defects are possible |
+| Modified firmware | Signature check, matching Secure Boot profile, rollback policy | Trusted provisioning and protected signing key required |
+| Physical access | Debug-lock policy, software guards, encrypted vault | No confirmed resistance to invasive attacks, side channels, or fault injection |
+| Faulty entropy/key handling | Health checks, conditioning, error rejection, test vectors | Software tests replace neither source qualification nor external cryptographic audit |
+| Supply chain and backups | Version/hash binding and separate backups | SDK, compiler, module, host, and retention remain relevant |
 
-Es liegt kein unabhängiger externer Gesamtaudit und keine bestätigte physische Sicherheitsabnahme vor. Der vorhandene separate interne, agentengestützte Paket-/Quellreview ist davon ausdrücklich zu unterscheiden. Sicherheitsprobleme bitte über [SECURITY.md](../SECURITY.md) melden.
+There has been no independent external full audit and no confirmed physical security acceptance. The existing separate internal, agent-assisted package/source review is explicitly distinct from these. Please report security issues through [SECURITY.md](../SECURITY.md).

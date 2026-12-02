@@ -1,30 +1,33 @@
-# Veröffentlichungsbereitschaft
+# Publication readiness
 
-Stand: 02.12.2026. Dieser Änderungsstand ist für einen **Dokumentations-PR**, nicht für die Veröffentlichung einer Produktionsfirmware vorbereitet. Der PR wird nicht automatisch zusammengeführt.
+As of 2 December 2026. This change set prepares documentation and a bounded **case-file publication**, not a production firmware release. The PR is not merged automatically.
 
-## Jetzt vorbereitet
+## Ready for review
 
-Projektbeschreibung, Anbieterkennzeichnung, Risikoaufklärung, Lizenzzuordnung, Sicherheitsarchitektur, Build-/Installationsgrenzen, Releaseprozess, Beitragsregeln, Vorlagen und einfache CI. Bestehende Apache-2.0-Lizenz und öffentliche Unterstützungsadressen bleiben erhalten.
+Project description, provider information, risks, licence mapping, security architecture, build/installation boundaries, release process, contribution rules, templates and working CI are prepared. The existing Apache-2.0 licence and confirmed public support addresses are preserved. The user has authorised CC BY 4.0 for the specifically identified case geometry; existing extension scripts retain Apache-2.0.
 
-Die Dokumentation enthält keine privaten Schlüssel, echten Seeds, Wallet-Backups oder Geräteabbilder. Der Kontrolllauf prüft den ausgewählten Arbeitsbaum und sämtliche erreichbaren historischen Git-Blobs auf verbotene Dateitypen und bekannte sensible Muster. Ergänzend wurden die Dokumente inhaltlich geprüft. Das ist keine Garantie gegen alle Arten von Geheimnissen; insbesondere können frei formulierte Passphrasen oder semantisch sensible Texte nicht vollständig automatisch erkannt werden. Secret Scanning ergänzt diese Prüfung. Bereits eingecheckte Daten werden durch .gitignore nicht entfernt.
+Four case meshes, two extension scripts, their licence mapping, revision limits and hashes are included. Original R5/R3 geometry is preserved exactly through a binary-to-ASCII conversion; R6/R4 remain clearly labelled unverified trial-fit designs. Third-party module geometry, original 3MF printer profiles, firmware and private files are excluded.
 
-## Konkrete Freigabepunkte
+The publication check scans selected current files and all reachable historical Git blobs for blocked file types and known sensitive patterns. The documents were also reviewed for their content. This cannot guarantee detection of every secret, especially arbitrary passphrases or context-sensitive private information. Secret Scanning is additional protection. Adding a file to .gitignore does not remove previously committed data.
 
-| Priorität | Bereich | Was fehlt / warum | Nächster Schritt |
-| --- | --- | --- | --- |
-| P1 vor öffentlicher Firmware | Quell-/Buildpaket | Bisher lokale Caches, generierte Nonsecure-Eingänge und nicht vollständig veröffentlichte Abhängigkeiten | Eigenständigen bereinigten Quellbaum samt fixierten Abhängigkeiten herstellen; Neubuild aus diesem Paket prüfen |
-| P1 vor DIY-Erstinstallation | Geräteprofil | Produktionsupdate setzt eingerichtete Sicherheit voraus | Universellen Erstinstallationsablauf für unterstützte Modulrevisionen entwickeln und separat prüfen; keine OTP-Aktion in diesem Auftrag |
-| P1 vor Quell-/Binär-/Assetweitergabe | Lizenzen und Rechte | Versionsgebundene Drittinventur, Toolchain-Runtime und Asset-Weitergabeumfang unvollständig | LICENSING und THIRD_PARTY_NOTICES konkret vervollständigen; keine bestehende Lizenz still ändern |
-| P1 vor CAD-Release | CAD-Rechte | Noch keine bestätigte Lizenz für eigene Gehäuseteile | Rechteinhaber entscheidet CAD-Lizenz; Referenzgeometrie separat zuordnen |
-| P1 vor Montageempfehlung | Mechanik | Schrauben, Revision und physische Passprobe der Änderungen offen | Hardwaredaten und reale Passprobe dokumentieren |
-| P1 vor Helfer-Release | Windows | Kundenpaket/Herkunftsprüfung und Hinweisdialog fehlen | Herstellerwerkzeuge trennen; vorbereiteten Hinweis vor Geräteaktionen integrieren und testen |
-| P1 vor Software-/Produktfreigabe | Rechtliche Einordnung | Konkreter Angebotsumfang, CRA-Rolle und Firmenbelege benötigen Abschluss | COMPLIANCE-Freigabepunkte mit UG und qualifizierter Rechtsprüfung klären; endgültiges BGBl wurde abgeglichen |
-| P2 vor Merge | Beitragsprozess | DCO vorbereitet, keine erfundenen Erklärungen | Einführung und Ausnahmen durch Maintainer bestätigen; bisherigen Commit nicht stellvertretend sign-offen |
-| P2 für Gerätestatus | Rollback | E9 im Paket, nach Nutzer-Kaltstart noch nicht zurückgelesen | Bei nächstem passenden Gerätetermin öffentlichen Zähler lesen; kein erfolgreicher Readback behauptet |
-| Separate Sicherheitsabnahme | Entropie/Physik | Kein vollständiger 256-Bit-Entropiequellennachweis, kein physischer Gesamtaudit | Mess-/Qualifikationsplan und unabhängige Prüfung durchführen; bis dahin keine entsprechende Marketingzusage |
+## Remaining release gates
 
-## Bereits geprüft und nicht gleichbedeutend
+| Priority | Area | Missing evidence and next step |
+| --- | --- | --- |
+| P1 before firmware publication | Source/build package | Existing local caches and generated Nonsecure inputs do not establish an independent public build. Assemble a clean source tree with pinned dependencies and verify a fresh build from that package. |
+| P1 before DIY first installation | Device profile | The production update expects existing security provisioning. Develop and separately test an initial installer for supported module revisions; no OTP operations in this task. |
+| P1 before source/binary/asset distribution | Third-party rights | Complete version-bound mapping for Trezor, toolchain/runtime, USB components and assets, including original licence texts. Do not silently change existing licences. |
+| P1 before construction-ready case release | Mechanical validation | Case reuse licence is settled; screws, board revision, print settings and physical fit of the modifications remain open. Record a real fit test before claiming assembly approval. |
+| P1 before helper release | Windows | Complete the public package and origin-verification process; implement and test the prepared notice before device actions. Keep manufacturer tools separate. |
+| P1 before software/product release | Legal/offer classification | Finalise the actual offer, CRA role and company evidence with the provider and qualified legal review where required. The final official German gazette text has been checked. No blanket legal approval is asserted. |
+| P2 before merge | Contributions | Confirm DCO introduction and exceptions. No sign-offs have been invented for earlier commits or other people. |
+| P2 device evidence | Rollback | E9 is in the package; the counter has not been read after the user's cold start. Read the public counter at a suitable device session. |
+| Separate security acceptance | Entropy/physical attacks | Full 256-bit entropy-source qualification, physical attack assessment and independent whole-product audit remain open. Follow the documented plan without substituting a marketing claim. |
 
-Bestehende RC3-Build-/Signier-/UI-/Guardnachweise werden in [TESTING](TESTING.md) zusammengefasst. Sie sind keine Abnahme jedes denkbaren Nachbaus. Eine fertig dokumentierte Prüfgrenze ist kein bestandener fehlender Test.
+The case-licence decision is documented in [CAD_REVIEW](CAD_REVIEW.md); it does not license unrelated media, trademarks or software under CC BY 4.0.
 
-Repository-Einstellungen werden getrennt unter [GITHUB_SETTINGS](GITHUB_SETTINGS.md) nachgehalten. Ein CODEOWNERS-Eintrag ersetzt keine eingeschaltete Schutzregel. Website-Anpassungen kennzeichnen beide Projekte als DIY; sie dürfen daraus keinen bereits vorhandenen vollständigen Firmwaredownload ableiten.
+## Evidence is not interchangeable
+
+Existing artifact-bound RC3 build/signing/UI/guard evidence is summarised in [TESTING](TESTING.md). It does not approve every possible DIY build. Describing an untested boundary does not make the missing test pass.
+
+Repository settings are recorded separately in [GITHUB_SETTINGS](GITHUB_SETTINGS.md). A CODEOWNERS file is not proof of an enabled protection rule. The website describes both projects as DIY and must not imply that a complete public firmware installer is already available.

@@ -1,35 +1,35 @@
-# Hardware und Gehäuse
+# Hardware and enclosure
 
-Stand: 02.12.2026. BitNeryvo verwendet ein zugekauftes Waveshare-Modul. Das Modul und seine Herstellerunterlagen sind keine eigene Entwicklung von BitNeryvo.
+As of 2 December 2026. BitNeryvo uses a separately purchased Waveshare module. The module and its manufacturer documentation are not BitNeryvo's own design.
 
-## Nachgewiesene Zielhardware
+## Evidenced target hardware
 
-Der Boardheader `board/bitneryvo_touch_lab.h` benennt ausdrücklich **Waveshare RP2350-Touch-LCD-3.5**, setzt RP2350B (`PICO_RP2350A=0`) und 16 MiB Flash. Die lokale Hardwaredokumentation nennt auch die Bezeichnung „/-C“. Eine konkrete PCB-Revision und die Gleichwertigkeit aller Handelsvarianten sind damit nicht nachgewiesen. Vor einem Nachbau müssen Produktaufdruck, Revision, Bestückung und Pinzuordnung abgeglichen werden. Eine allgemeine Freigabe sämtlicher Revisionen besteht nicht.
+The board header `board/bitneryvo_touch_lab.h` explicitly identifies **Waveshare RP2350-Touch-LCD-3.5**, selects RP2350B (`PICO_RP2350A=0`) and 16 MiB flash. Local hardware notes also use the designation “/-C”. This does not establish a specific PCB revision or equivalence of all commercial variants. Check the product markings, revision, assembly and pin assignment before a DIY build; there is no blanket approval of all revisions.
 
-Herstellerreferenz: [Waveshare RP2350-Touch-LCD-3.5](https://www.waveshare.com/wiki/RP2350-Touch-LCD-3.5). Verlinkung ersetzt weder eine Rechteübertragung noch eine nachgeprüfte Kompatibilität künftiger Revisionen.
+Manufacturer reference: [Waveshare RP2350-Touch-LCD-3.5](https://www.waveshare.com/wiki/RP2350-Touch-LCD-3.5). Linking does not transfer rights or demonstrate compatibility with future revisions.
 
-## Stücklistenstand
+## Bill-of-materials status
 
-| Bestandteil | Stand |
+| Component | Status |
 | --- | --- |
-| Waveshare RP2350-Touch-LCD-3.5 mit Touchdisplay | Zielmodul; konkrete Revision vor Beschaffung bestätigen |
-| USB-C-Datenkabel | Für den dokumentierten USB-Aufbau erforderlich; reine Ladekabel ungeeignet |
-| Rahmen und Rückdeckel | Eigene Gehäusebestände vorhanden; öffentliche CAD-Auswahl und Rechtezuordnung noch offen |
-| Vier Verschraubungspositionen | Im Gehäusemodell vorhanden; Schraubentyp, Gewinde, Länge und Einsätze nicht ausreichend belegt |
-| Druckmaterial | Dateinamen nennen PETG; tatsächliches Material und Druckparameter nicht physisch bestätigt |
-| microSD | Öffentlicher Dateiexport im Produktionsbuild vorhanden; kein Nachweis eines SD-Firmwareupdatewegs |
-| Akku | Nicht als Bestandteil des bestätigten DIY-Aufbaus festgelegt |
+| Waveshare RP2350-Touch-LCD-3.5 touch module | Target module; confirm the specific revision before purchasing |
+| USB-C data cable | Required for the documented USB setup; charge-only cables are unsuitable |
+| Frame and rear cover | [Case files](../hardware/case/README.md), with revision-specific limits and CC BY 4.0 geometry licence |
+| Four screw positions | Present in the model; screw type, thread, length and inserts are not sufficiently established |
+| Print material | Original project names mention PETG; actual material and print parameters have not been physically verified |
+| microSD | Public-file export exists in the production build; no implemented SD firmware-update path is claimed |
+| Battery | Not established as part of the confirmed DIY setup |
 
-Keine unbestätigten Schraubenlängen, elektrischen Anschlüsse oder Akkuempfehlungen verwenden.
+Do not substitute unverified screw lengths, wiring or battery recommendations.
 
-## CAD und Montage
+## CAD files and assembly
 
-Lokale Originalstände sind Rahmen R5 und Rückdeckel R3; deren Passung wurde vom Nutzer bestätigt. Die neueren R6/R4-Dateien sind **Passprobenentwürfe**, noch ohne bestätigten Druck und physischen Einbau. Vorhandene SCAD-Dateien importieren Ausgangs-STLs; STL ist ein abgeleitetes Netz, keine vollständige parametrisierte Konstruktion. 3MF-Dateien enthalten zusätzlich Slicerinformationen und teils lokale Metadaten und dürfen nicht ungeprüft als neutrales Downloadpaket veröffentlicht werden.
+The original revisions are frame R5 and rear cover R3; the user confirmed the fit of their existing build. R6/R4 are **trial-fit designs**, without confirmed printing or physical installation. SCAD files import base STLs; an STL mesh is not the complete original parametric design. The package contains neutral STLs and extension scripts, without original 3MF printer profiles or local source paths.
 
-Die Modulreferenz stammt aus einem Community-Modell von Matrix Mole / Lapenas Solutions (OTP Gadget, CC BY-SA 4.0), nicht aus offiziellem Waveshare-CAD. Herkunft und Rechte der jeweiligen Geometrie müssen im Downloadpaket getrennt ausgewiesen werden; siehe [Dritthinweise](../THIRD_PARTY_NOTICES.md).
+R5/R3 were converted from binary to ASCII STL. Every normal and vertex was compared and preserved exactly. R6/R4 STL files are unchanged copies. Source hashes, STL structure and relative SCAD imports were checked. This is a package-integrity check, not a new physical fit test.
 
-Für die Veröffentlichungsprüfung wurde ein lokales Minimalpaket mit zwei unveränderten R5/R3-STLs, zwei ausdrücklich ungeprüften R6/R4-Passproben und ihren Apache-2.0-Ergänzungsskripten vorbereitet. Die vier kopierten Meshdateien sind bytegleich; Ausgangshashes, STL-Struktur und relative SCAD-Importe wurden geprüft. Originale Creality-Projekte, Druckerprofile und Community-Modulmodelle sind nicht enthalten. Die Geometrien bleiben bis zur konkreten Rechte-/Lizenzbestätigung unveröffentlicht. Das ist keine neue physische Passprobe; Einzelheiten unter [CAD-Prüfung](CAD_REVIEW.md).
+The module reference used during the earlier fit comparison is a community model by Matrix Mole / Lapenas Solutions (OTP Gadget, CC BY-SA 4.0), not official Waveshare CAD. That model and derived comparison scenes are not included. The case parts are documented as original project meshes plus newly constructed supports, without OTP case geometry. See [case licensing](../hardware/case/LICENSING.md), [CAD review](CAD_REVIEW.md) and [third-party notices](../THIRD_PARTY_NOTICES.md).
 
-Eine belastbare Montageanleitung ist noch nicht freigegeben. Für die spätere Passprobe werden ein geeigneter 3D-Drucker/Slicer, Messmittel und zum bestätigten Schraubentyp passendes Werkzeug benötigt. Erst stromlos und ohne Kraft einsetzen; Displayglas, Anschlüsse und Tasten dürfen nicht verspannt werden. Vor endgültiger Montage sind Einbauhöhen, Schrauben, USB-/SD-Zugang und Schließung am konkreten Modul zu prüfen. Aus den vorhandenen Daten folgt kein zusätzlicher Löt- oder Verdrahtungsauftrag.
+A fully validated assembly guide is not yet available. A trial fit requires a suitable printer/slicer, measuring tools and a tool appropriate to the confirmed screws. Fit the unpowered module without force. Do not stress the display glass, connectors or buttons. Verify installation heights, screws, USB/SD access and closure on the actual module. The available information does not call for additional soldering or wiring.
 
-Fertig-Kriterium für eine baureife Revision: geklärte Dateirechte, bereinigte Downloads, konkrete Stückliste, dokumentierte Druckparameter und erfolgreiche physische Passprobe. Firmwareinstallation ist ein gesonderter Schritt: [INSTALLATION.md](INSTALLATION.md).
+A construction-ready revision requires resolved rights, clean files, a precise bill of materials, documented print parameters and a successful physical fit test. Public file availability alone does not establish those conditions. Firmware installation is separate: [INSTALLATION](INSTALLATION.md).
