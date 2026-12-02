@@ -1,6 +1,5 @@
 # Copyright 2026 Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS
 # SPDX-License-Identifier: Apache-2.0
-# Bereits eingecheckte Daten werden dadurch NICHT entfernt.
 .env
 .env.*
 !.env.example

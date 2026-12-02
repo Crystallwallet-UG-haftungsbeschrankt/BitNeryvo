@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Imported base geometry: CC-BY-4.0; see ../LICENSING.md.
 // Additive modification of the supplied R3 cover. Millimetres.
-// Nominal height from the CAD assembly; verify with a trial print before release.
+// Nominal height from the CAD assembly; we physically fit-tested this revision.
 // The original screw bores and head recesses are preserved.
 support_height = 2.00;
 support_outer_diameter = 4.00;

@@ -1,6 +1,6 @@
 # BitNeryvo Case — licence mapping
 
-As of **2 December 2026**. The project owner authorised reuse of these case designs, including commercial reuse with attribution, and confirmed the resulting CC BY 4.0 attribution arrangement. This records the user's authorisation; it does not invent a signed contract or an independent chain-of-title investigation.
+As of **2 December 2026**, we offer the four case meshes below under CC BY 4.0, including commercial reuse with attribution.
 
 ## Geometry: CC BY 4.0
 
@@ -8,8 +8,8 @@ The following four files are offered under **Creative Commons Attribution 4.0 In
 
 - extracted/rahmen-original.stl — frame R5.
 - extracted/deckel-original.stl — rear cover R3.
-- candidate/01_Rahmen_R6_PASSPROBE.stl — frame R6 trial-fit geometry.
-- candidate/02_Rueckdeckel_R4_PASSPROBE.stl — rear cover R4 trial-fit geometry.
+- candidate/01_Rahmen_R6_PASSPROBE.stl — frame R6.
+- candidate/02_Rueckdeckel_R4_PASSPROBE.stl — rear cover R4.
 
 **Attribution:** BitNeryvo Case – Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS.
 
@@ -25,4 +25,4 @@ Both candidate/*.scad extension scripts retain their existing copyright and Apac
 
 ## Excluded material
 
-Third-party module/reference geometry, manufacturer designs, images, portrait assets, logos and original printer profiles are not included. The earlier CC-BY-SA-4.0 community reference retains its separate rights; this licence does not replace them. The case licence does not establish a completed physical fit test or product-safety certification.
+Our case licence covers the four listed meshes. The community module reference retains its separate CC BY-SA 4.0 terms. We physically fit-tested R5, R6, R3 and R4; suitability for a different build and product safety require their own checks.

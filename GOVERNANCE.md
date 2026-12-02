@@ -1,21 +1,19 @@
-# Provider, Maintainer, and Responsibilities
+# Governance
 
-**Official provider:** Crystallwallet UG (haftungsbeschränkt); see [IMPRESSUM](IMPRESSUM.md).
-**Organization repository:** [Crystallwallet-UG-haftungsbeschrankt/BitNeryvo](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo).
-**Confirmed administrative maintainer:** [@CrystallWalletDe](https://github.com/CrystallWalletDe); access checked on 02.12.2026.
+**Official provider:** Crystallwallet UG (haftungsbeschränkt), as identified in our [legal notice](IMPRESSUM.md).
 
-Contributions may come from personal accounts while the repository belongs to the organization. A personal contribution does not automatically make the contributor a separate provider of the official project.
+**Official repository:** [Crystallwallet-UG-haftungsbeschrankt/BitNeryvo](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo).
 
-| Responsibility | Owner/process |
-| --- | --- |
-| Contributions | Personal accounts or teams through PRs with provenance and tests |
-| Merges and official statements | Confirmed maintainer acting on behalf of the provider |
-| Security review | Actual review by a qualified person; engage an independent reviewer when needed; none is currently confirmed as continuously available |
-| Build and evidence | Responsible maintainer documents source revision, tools, artifacts, and results |
-| Production signing | Designated key custodians, controlled offline; no key in PR/CI |
-| Official release | Separate provider approval following the release checklist |
-| Security incidents | Confidential process in SECURITY.md |
+We maintain BitNeryvo through our organisation repository using [@CrystallWalletDe](https://github.com/CrystallWalletDe). Contributors may use personal GitHub accounts; contribution through a personal account does not by itself make someone a separate provider of the official project.
 
-The main branch rules require a PR and checks that have actually been performed. A maintainer is not required to provide an impossible self-approval or a fictitious two-person approval. This does not replace an independent expert review of security-critical changes.
+## Responsibilities
 
-Community builds must make their provenance, deviations, and own signatures clear. The software license does not grant a general trademark license. A DCO transfers neither provider responsibilities nor all copyrights.
+- We review and merge contributions through pull requests, with provenance and relevant checks recorded in the change.
+- We publish project statements and releases on behalf of the provider. Community builds and forks are independently maintained and must not imply official approval.
+- We keep production signing separate from GitHub Actions and use controlled offline signing processes.
+- We receive security reports through the confidential channels in [SECURITY.md](SECURITY.md).
+- We state the scope and limits of testing and review for each release. A successful CI run or maintainer review is not an independent security audit.
+
+Security-sensitive changes involving cryptography, entropy, storage, unlocking, updates, or release tools require review appropriate to the change before release. Our [GitHub branch protections](docs/GITHUB_SETTINGS.md) require pull requests and checks; they do not imply that a second independent reviewer has approved a change.
+
+Contributions do not transfer all copyrights or provider responsibilities. A software licence does not grant a general licence to use the BitNeryvo name or logo. See [LICENSING.md](docs/LICENSING.md) and [CONTRIBUTING.md](CONTRIBUTING.md).

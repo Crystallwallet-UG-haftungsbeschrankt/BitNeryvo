@@ -1,38 +1,36 @@
 # BitNeryvo · DIY Bitcoin signing device
 
-A project by **Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS**.
-BitNeryvo combines a custom touch interface, local Bitcoin transaction approval, and public wallet exports for Sparrow. Its hardware platform is the separately purchased **Waveshare RP2350-Touch-LCD-3.5**. The module is the manufacturer's design.
+We develop BitNeryvo at **Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS**. Our firmware runs on the Waveshare RP2350-Touch-LCD-3.5 touch module. You can receive bitcoin using an address or its QR code, review a transaction on the device before signing, and export a watch-only wallet for Sparrow.
 
-## Publication status
+## Using BitNeryvo
 
-**This publication contains project documentation, contribution rules, public support addresses, and the [BitNeryvo Case files](hardware/case/README.md).** The internally reviewed firmware candidate is **1.2.3-RC3**. Firmware sources, executable firmware and Windows applications are not included. This is not a production firmware release.
-
-The case geometry is licensed under **CC BY 4.0**, including commercial reuse with attribution. Existing case-extension scripts remain **Apache-2.0**. R5/R3 are the existing case revisions whose fit the user confirmed; R6/R4 are clearly separated, physically unverified trial-fit changes. See the [case licence mapping](hardware/case/LICENSING.md) and [CAD review](docs/CAD_REVIEW.md).
-
-The goal is a transparently documented DIY project. It will only be described as a complete open-source package once the sources, build process and rights for all components have been established. A factory-new board requires a tested initial installation and security provisioning procedure; the existing production update does not replace that procedure.
-
-## Functions and boundaries
-
-| Area | Current internal status |
+| Task | On the device |
 | --- | --- |
-| Interface | German/English, app tiles, local approval, optional visible text entry |
-| Receive | Derived Bitcoin addresses with matching QR codes; user confirmed identical text for scans of indices 0–4 |
-| Sign | Recipient, amount and fee review on the device; local approval required |
-| Public export | USB with a helper or microSD; watch-only data, no authority to sign |
-| Update | Signed USB updates for the provisioned production profile; **no microSD firmware updater** |
-| Device protection | Secure Boot, debug restrictions and additional checks in the verified device profile; not a blanket claim for every DIY build |
-| Entropy/crypto | Functional and health checks; no completed physical 256-bit entropy-source qualification |
+| Receive bitcoin | Open **Addresses** and select a receiving address. The QR code encodes the address shown alongside it. |
+| Sign a transaction | Review the recipient address, amount and network fee on the touchscreen, then approve locally. |
+| Use Sparrow | Export the public wallet data over USB with the helper or to microSD. Sparrow can use the export to monitor addresses. Signing requires approval on BitNeryvo. |
+| Run diagnostics | Open **Entropy & Crypto** to run the functional and health checks. Physical qualification of the entropy source for 256 bits remains open. |
 
-No independent whole-product security audit has been completed. Software tests, flash readback and successful user operation provide limited evidence. They do not replace physical security assessment or customer-release acceptance.
+Our interface supports English and German, with app tiles and an option to show text while typing.
 
-## Start here
+## Firmware and hardware
 
-- [Case files and revision status](hardware/case/README.md) · [Hardware](docs/HARDWARE.md) · [Build status](docs/BUILD.md) · [Installation](docs/INSTALLATION.md)
-- [Security architecture](docs/SECURITY_ARCHITECTURE.md) · [Testing](docs/TESTING.md)
-- [Risks](DISCLAIMER.md) · [Report a vulnerability privately](SECURITY.md) · [Windows helper notice](docs/USER_NOTICE.md)
-- [Licence mapping](docs/LICENSING.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Apache-2.0](LICENSE) · [CC BY 4.0](LICENSES/CC-BY-4.0.txt)
-- [Contributing](CONTRIBUTING.md) · [Governance](GOVERNANCE.md) · [Releases](docs/RELEASES.md) · [Changelog](CHANGELOG.md)
-- [Provider information](IMPRESSUM.md) · [Legal/compliance review](docs/COMPLIANCE.md) · [Open release gates](docs/READINESS.md)
-- [Voluntary support](SPENDEN.md) · [Website](https://crystallwalletug.com/)
+Our current firmware candidate is **1.2.3-RC3** (`FW1.2.3-RC3-ReceiveQR-Single-USB-E9`). On our provisioned wallet we use signed USB firmware updates, Secure Boot and restricted debug access. We scanned the receive QR codes at address indices 0 through 4 on the signed device. Each decoded address matched its displayed text exactly. See our [test results](docs/TESTING.md) and [security architecture](docs/SECURITY_ARCHITECTURE.md).
 
-Future approved production downloads will be listed in this organisation repository's [Releases](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases), with their profile and verification information. Case files in this branch are downloadable development material, not a released firmware installer. Voluntary support is not a device purchase or preorder.
+We publish enclosure files and documentation here. The firmware source package, executable firmware and Windows helper are currently unavailable for download. Initial installation on a factory-new board requires a separate provisioning procedure. See [build status](docs/BUILD.md), [installation](docs/INSTALLATION.md) and [release availability](docs/RELEASES.md).
+
+## Print the enclosure
+
+We physically fit-tested both frames (R5 and R6) and both rear covers (R3 and R4). Use the [case guide and STL files](hardware/case/README.md) to choose a revision. The meshes are available under CC BY 4.0, including commercial reuse with attribution. The OpenSCAD extension scripts use Apache-2.0. See the [case licence terms](hardware/case/LICENSING.md) and [module and assembly details](docs/HARDWARE.md).
+
+## Project resources
+
+- [Changelog](CHANGELOG.md) · [Release status](docs/READINESS.md) · [Windows helper notice](docs/USER_NOTICE.md)
+- [Risk information](DISCLAIMER.md) · [Report a vulnerability](SECURITY.md)
+- [Licence guide](docs/LICENSING.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [CAD rights](docs/CAD_REVIEW.md)
+- [Contributing](CONTRIBUTING.md) · [Governance](GOVERNANCE.md) · [Voluntary support](SPENDEN.md)
+- [Provider information](IMPRESSUM.md) · [Legal information](docs/COMPLIANCE.md)
+
+## Related website
+
+[BitNeryvo project website](https://crystallwalletug.com/bitneryvo/)

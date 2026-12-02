@@ -1,10 +1,8 @@
-# Testing and Limitations
+# Testing and evidence
 
-As of 2 December 2026. This summary uses existing RC3 reports bound to artifacts. It does not claim that tests were rerun as part of the documentation change.
+We tested firmware candidate **1.2.3-RC3** (`FW1.2.3-RC3-ReceiveQR-Single-USB-E9`). The table distinguishes tests on our signed wallet from emulation and software checks.
 
-## Artifact Binding
-
-Candidate: `FW1.2.3-RC3-ReceiveQR-Single-USB-E9`.
+## Artifact identity
 
 | Artifact | SHA-256 |
 | --- | --- |
@@ -13,33 +11,20 @@ Candidate: `FW1.2.3-RC3-ReceiveQR-Single-USB-E9`.
 | Signed UF2 | `7fa1099c5b92aecddf27a4b52bc8f980157cd1bf2cf23aac397aa8beac7acbaf` |
 | Package manifest | `2bcb8e7996eb3efc5f751912ed436f734177f619d91d0a4f72c5b4454fca60fa` |
 
-These checksums identify the examined files; they are not download approval or an independent guarantee of origin.
+## Results
 
-## Documented Results
-
-| Check | Documented result | Limit of claim |
+| Check | Recorded result | Evidence boundary |
 | --- | --- | --- |
-| Production and RAM-test builds | Successful local builds | No clean public rebuild; no hardware acceptance |
-| UI variants | 180 passed | Preview/software check |
-| QR from UI previews | 14 decoded | Not a substitute for camera/display tests |
-| Actually linked ARM QR code | 35 decoded; 6 invalid cases rejected | Emulated execution |
-| Linked ARM guard/MMIO | 916 cases passed | TrustZone TT result simulated; no physical attack test |
-| Signing negative checks | 18 cases rejected | Specific package/verifier check |
-| Separate internal, agent-assisted review | Package/source/hash binding checked | No external full audit |
-| Installed firmware region | Full readback of 1,040,384 bytes documented | Confirms written contents, not subsequent secure operation |
-| Normal startup and receive QR 0–4 | User confirmed on 2 December 2026; exact match with text | Not observed independently of the host |
-| Rollback level after restart | Open | Last read was E8; target E9 |
+| Production and RAM-test profiles | Local build reports passed | Not a clean public rebuild or hardware acceptance |
+| UI variants | 180 passed | Software preview |
+| QR from UI previews | 14 decoded | Not a camera/display hardware test |
+| Linked ARM QR | 35 decoded; 6 invalid cases rejected | Emulated execution |
+| Linked ARM guard/MMIO | 916 cases passed | TrustZone TT outcomes simulated; no physical attack test |
+| Signing negative checks | 18 cases rejected | Specific RC3 package/verifier |
+| Signed firmware readback | 1,040,384 bytes matched | Confirms written firmware contents, not secure runtime behavior |
+| Device startup and receive QR | On 2 December 2026 we restarted our signed wallet and scanned receiving addresses 0–4. All five matched the displayed text exactly | Physical display and camera check on our device |
+| Rollback counter | E8 read before the manual restart; no post-startup readback | Current counter is unknown; E9 is the image target, not a confirmed device reading |
 
-The linked ARM report confirms that security, crypto, and SD sources were unchanged relative to its review baseline; matching earlier checks are therefore reused, not counted as new RC3 test runs. The linker reports 8,784 bytes of Secure reserve and 16,384 bytes of reserved Secure stack. This is not a complete runtime demonstration of maximum stack use.
+The security, crypto and SD inputs covered by earlier tests are unchanged in this build. Those results belong to the earlier runs. The linker reports 8,784 bytes of Secure reserve and 16,384 bytes of reserved Secure stack. Peak stack use at runtime remains unmeasured.
 
-## Before the Next Release
-
-- Run targeted parser, cryptography, vault, USB, guard, and signing checks when their inputs change; reuse existing passing results only when artifact/source binding is identical.
-- Develop and accept changes first on the separately identified unsigned test board. For the existing RC3 transfer, an explicit exception was documented because no test board was available; this does not change the rule for future work.
-- Accept physical operation, touch/display, restart, interrupted writes, backup/recovery flow, and relevant USB cases on the intended profile.
-- Read back the current public rollback level during a separately authorized device operation. This documentation work does not initiate such an operation.
-- Check a publishable test environment from the sanitized source package. Test vectors must be clearly public/synthetic and must never protect real funds.
-
-Testnet/Regtest are preferable for suitable test procedures; this does not automatically make the current limited Mainnet signing path a supported testnet product. Do not move real funds for repository review.
-
-No external full audit, physical side-channel/glitch resistance, complete entropy qualification, or full hardware acceptance has been demonstrated. See [Security architecture](SECURITY_ARCHITECTURE.md).
+We have not completed physical side-channel or glitch evaluation, full entropy-source qualification, or an independent whole-device security audit. For other technical limits, see [build status](BUILD.md), [installation](INSTALLATION.md) and [security architecture](SECURITY_ARCHITECTURE.md).

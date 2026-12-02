@@ -2,13 +2,9 @@
 
 **Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS**
 
-Voluntary Bitcoin contributions support the development, testing and
-documentation of BitNeryvo. There is no minimum contribution and no reward.
-A contribution is not an order or a preorder for a device.
+We use voluntary Bitcoin contributions to support development, testing and documentation. You can contribute any amount. Contributions carry no reward and do not reserve a device.
 
-Choose **one** of the receiving addresses below. You do not need to split your
-contribution or send it to every address. Use Bitcoin Mainnet only. The same
-addresses are included in **DONATE** in the firmware updated for this feature.
+Choose one of our Bitcoin Mainnet receiving addresses below or open **DONATE** on the wallet to see the same addresses.
 
 ## Bitcoin Mainnet
 
@@ -30,8 +26,6 @@ bc1qvdusfsxhyqvvurs0vgmltnf8p3gxr22r2vegva
 bc1qm6lufpx3wa8ac6vgpjk4lry93dyn5stv0wfn7h
 ```
 
-## Availability, scope, and tax treatment
+## Terms
 
-Published source code, approved downloads, and published security updates are not conditional on payment. A contribution promises neither a return nor an ownership interest. No tax deductibility or donation receipt is promised. The recipient is the UG named above.
-
-A future sale of a case, kit, or device would be a separate offer with its own required information. A purchase price will not be described as a voluntary contribution. Provider information: [IMPRESSUM.md](IMPRESSUM.md).
+We make our public project materials available regardless of contributions. A contribution gives no ownership interest or entitlement to a return. We do not promise tax deductibility or a donation receipt. For the recipient's legal details, see our [provider information](IMPRESSUM.md).

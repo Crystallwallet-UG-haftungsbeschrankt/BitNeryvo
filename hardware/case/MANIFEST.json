@@ -3,11 +3,10 @@
   "attribution": "BitNeryvo Case – Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS",
   "geometry_licence": "CC-BY-4.0",
   "script_licence": "Apache-2.0",
-  "geometry_republication_authorized": true,
   "production_firmware_included": false,
   "third_party_module_geometry_included": false,
   "printer_profiles_included": false,
-  "new_physical_fit_test": false,
+  "physical_fit_test_confirmed": true,
   "licence_source": "https://creativecommons.org/licenses/by/4.0/legalcode.txt",
   "licence_text_sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
   "files": [
@@ -19,8 +18,8 @@
       "input_sha256": "1b3afac896ea50eadc7158d6e6f35a7cab72dcece8282c9ce0c6978d3a3767d8",
       "triangles": 3632,
       "conversion": "binary to ASCII; every normal and vertex preserved exactly",
-      "status": "existing-user-fit",
-      "new_physical_test": false
+      "status": "physically-fit-tested",
+      "physical_fit_test_confirmed": true
     },
     {
       "path": "extracted/deckel-original.stl",
@@ -30,8 +29,8 @@
       "input_sha256": "531e7a4c19468395a290fd5b9c2f06cf542f8761b25f8b2ad10b55b16c33cbff",
       "triangles": 2788,
       "conversion": "binary to ASCII; every normal and vertex preserved exactly",
-      "status": "existing-user-fit",
-      "new_physical_test": false
+      "status": "physically-fit-tested",
+      "physical_fit_test_confirmed": true
     },
     {
       "path": "candidate/01_Rahmen_R6_PASSPROBE.stl",
@@ -41,8 +40,8 @@
       "input_sha256": "aaa41f97ca355a4b3f9a3ec24eb5744bb9b4b2b6aa942ddb7f2e529699a5e39e",
       "triangles": 3648,
       "conversion": "none; existing ASCII STL retained byte-for-byte",
-      "status": "unverified-trial-fit",
-      "new_physical_test": false
+      "status": "physically-fit-tested",
+      "physical_fit_test_confirmed": true
     },
     {
       "path": "candidate/02_Rueckdeckel_R4_PASSPROBE.stl",
@@ -52,22 +51,22 @@
       "input_sha256": "85a9e4febc9f14e6fd0b48be8385ea98449441bce9253d57ef9bfadbd0eedbab",
       "triangles": 7268,
       "conversion": "none; existing ASCII STL retained byte-for-byte",
-      "status": "unverified-trial-fit",
-      "new_physical_test": false
+      "status": "physically-fit-tested",
+      "physical_fit_test_confirmed": true
     },
     {
       "path": "candidate/01_Rahmen_R6_PASSPROBE.scad",
       "licence": "Apache-2.0",
       "imported_mesh_licence": "CC-BY-4.0",
-      "sha256": "d7e1e5f9980b06afa193f8ef3e4d8b05a9dc0a335f1dfa9dbe93e4b73349e7e3",
-      "changes": "Documentation references and imported-geometry licence note; no construction change"
+      "sha256": "b1d7b03ed351f8f483bc395d42a1092f5daab9a544539ac3b637d6dc978bb0df",
+      "feature": "Display support on the microSD side"
     },
     {
       "path": "candidate/02_Rueckdeckel_R4_PASSPROBE.scad",
       "licence": "Apache-2.0",
       "imported_mesh_licence": "CC-BY-4.0",
-      "sha256": "9ad270b658bd6c932a8f0049f8b778f1b0f5914e62b259e4c3905873112a7056",
-      "changes": "Documentation references and imported-geometry licence note; no construction change"
+      "sha256": "d7388cb60539731daca534731d3763b7157ef08477225526489b9a18cf0de5f5",
+      "feature": "Four screw supports"
     }
   ]
 }

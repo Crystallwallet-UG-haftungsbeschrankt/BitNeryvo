@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Imported base geometry: CC-BY-4.0; see ../LICENSING.md.
 // Additive modification of the supplied R5 frame. Millimetres.
-// CAD-based trial fit, not physically approved. Module reference is separately
+// We physically fit-tested this revision. Module reference is separately
 // credited in ../README.md; it is not incorporated into this mesh.
 // Front is negative Z. Nominal glass underside Z=-5.65; clearance 0.20.
 glass_clearance = 0.20;
