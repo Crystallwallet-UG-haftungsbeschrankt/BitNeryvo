@@ -4,7 +4,7 @@ title: "[Bug] "
 body:
   - type: markdown
     attributes:
-      value: "Report security vulnerabilities privately through SECURITY.md. Do not attach wallet secrets or real backups."
+      value: "For a vulnerability, use our [private reporting channel](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/security/advisories/new)."
   - type: input
     id: version
     attributes:
@@ -15,7 +15,6 @@ body:
     id: hardware
     attributes:
       label: Hardware model, revision, and operating system
-      description: No serial number or private device identifier is required.
   - type: textarea
     id: reproduce
     attributes:
@@ -26,5 +25,5 @@ body:
   - type: textarea
     id: evidence
     attributes:
-      label: Sanitized diagnostics (optional)
-      description: Remove personal paths, wallet data, and credentials first.
+      label: Diagnostic code or error message
+      description: Enter the code exactly as it appears on the device.

@@ -1,16 +1,11 @@
-## Problem and change
+## Change
 
-Describe the reason for the change and the resulting behavior.
+What problem does this solve, and how does the behaviour change?
 
-## Checks
+## Tests
 
-- Which checks were actually performed, and what were their results?
-- Which checks or approvals are still outstanding?
-- For security changes: describe trust boundaries and review without disclosing unpublished exploitable details.
+Which checks did you run? For hardware tests, include the module revision and firmware version.
 
-## Provenance and release
+## Sources and licences
 
-- Identify sources and licenses for new components; preserve existing notices.
-- Do not attach secrets, real backups, or unsanitized logs.
-- Sign-offs must be personal and truthful, as described in CONTRIBUTING.md.
-- Treat documentation, firmware releases, and irreversible device changes separately.
+For new dependencies, assets or case models, give the upstream source and licence.

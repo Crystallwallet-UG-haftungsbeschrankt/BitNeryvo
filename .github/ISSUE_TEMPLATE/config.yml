@@ -2,4 +2,4 @@ blank_issues_enabled: false
 contact_links:
   - name: Report a security issue privately
     url: https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/security/advisories/new
-    about: Do not post exploitable details or wallet secrets publicly.
+    about: Send a confidential report to the BitNeryvo maintainers.

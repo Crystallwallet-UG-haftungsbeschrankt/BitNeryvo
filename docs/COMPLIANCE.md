@@ -1,12 +1,10 @@
 # Legal and regulatory information
 
-This page summarises selected legal frameworks relevant to BitNeryvo. It is general information, not legal advice or a determination that a particular product or activity is compliant. The applicable rules depend on what is offered, who offers it, where it is supplied, and when.
-
 ## Provider information and liability
 
 We provide BitNeryvo through **Crystallwallet UG (haftungsbeschränkt)**. Company and contact information is in our [legal notice](../IMPRESSUM.md). Section 5 of Germany's [Digitale-Dienste-Gesetz (DDG)](https://www.gesetze-im-internet.de/ddg/__5.html) sets information duties for covered business digital services, including provider identity, address, contact and register details, and applicable identification numbers where held.
 
-This project does not use this page or its [risk notice](../DISCLAIMER.md) to waive mandatory rights. German law limits advance exclusions of liability, including under [section 276(3) BGB](https://www.gesetze-im-internet.de/bgb/__276.html), and regulates standard terms under [sections 307](https://www.gesetze-im-internet.de/bgb/__307.html) and [309, point 7 BGB](https://www.gesetze-im-internet.de/bgb/__309.html). The terms governing any particular transaction must be assessed on their facts.
+German law limits advance exclusions of liability, including under [section 276(3) BGB](https://www.gesetze-im-internet.de/bgb/__276.html), and regulates standard terms under [sections 307](https://www.gesetze-im-internet.de/bgb/__307.html) and [309, point 7 BGB](https://www.gesetze-im-internet.de/bgb/__309.html).
 
 ## Product liability
 

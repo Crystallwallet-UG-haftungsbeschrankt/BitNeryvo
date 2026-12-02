@@ -1,6 +1,6 @@
 # BitNeryvo · DIY Bitcoin signing device
 
-We develop BitNeryvo at **Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS**. Our firmware runs on the Waveshare RP2350-Touch-LCD-3.5 touch module. You can receive bitcoin using an address or its QR code, review a transaction on the device before signing, and export a watch-only wallet for Sparrow.
+We develop BitNeryvo at **Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS**. Our firmware runs on the Waveshare RP2350-Touch-LCD-3.5 touch module. We keep transaction approval on the device and use Sparrow on the host computer.
 
 ## Using BitNeryvo
 
@@ -11,11 +11,11 @@ We develop BitNeryvo at **Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTI
 | Use Sparrow | Export the public wallet data over USB with the helper or to microSD. Sparrow can use the export to monitor addresses. Signing requires approval on BitNeryvo. |
 | Run diagnostics | Open **Entropy & Crypto** to run the functional and health checks. Physical qualification of the entropy source for 256 bits remains open. |
 
-Our interface supports English and German, with app tiles and an option to show text while typing.
+Choose English or German on the device. Passphrase fields have an option to show the characters as you type.
 
 ## Firmware and hardware
 
-Our current firmware candidate is **1.2.3-RC3** (`FW1.2.3-RC3-ReceiveQR-Single-USB-E9`). On our provisioned wallet we use signed USB firmware updates, Secure Boot and restricted debug access. We scanned the receive QR codes at address indices 0 through 4 on the signed device. Each decoded address matched its displayed text exactly. See our [test results](docs/TESTING.md) and [security architecture](docs/SECURITY_ARCHITECTURE.md).
+Our current firmware candidate is **1.2.3-RC3** (`FW1.2.3-RC3-ReceiveQR-Single-USB-E9`). On our provisioned wallet we use signed USB firmware updates, Secure Boot and restricted debug access. Our [device tests](docs/TESTING.md) cover QR scans of receiving addresses 0 through 4. See the [security architecture](docs/SECURITY_ARCHITECTURE.md) for the signing and storage design.
 
 We publish enclosure files and documentation here. The firmware source package, executable firmware and Windows helper are currently unavailable for download. Initial installation on a factory-new board requires a separate provisioning procedure. See [build status](docs/BUILD.md), [installation](docs/INSTALLATION.md) and [release availability](docs/RELEASES.md).
 
