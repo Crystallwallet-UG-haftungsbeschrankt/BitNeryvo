@@ -28,6 +28,8 @@ Lokale Originalstände sind Rahmen R5 und Rückdeckel R3; deren Passung wurde vo
 
 Die Modulreferenz stammt aus einem Community-Modell von Matrix Mole / Lapenas Solutions (OTP Gadget, CC BY-SA 4.0), nicht aus offiziellem Waveshare-CAD. Herkunft und Rechte der jeweiligen Geometrie müssen im Downloadpaket getrennt ausgewiesen werden; siehe [Dritthinweise](../THIRD_PARTY_NOTICES.md).
 
+Für die Veröffentlichungsprüfung wurde ein lokales Minimalpaket mit zwei unveränderten R5/R3-STLs, zwei ausdrücklich ungeprüften R6/R4-Passproben und ihren Apache-2.0-Ergänzungsskripten vorbereitet. Die vier kopierten Meshdateien sind bytegleich; Ausgangshashes, STL-Struktur und relative SCAD-Importe wurden geprüft. Originale Creality-Projekte, Druckerprofile und Community-Modulmodelle sind nicht enthalten. Die Geometrien bleiben bis zur konkreten Rechte-/Lizenzbestätigung unveröffentlicht. Das ist keine neue physische Passprobe; Einzelheiten unter [CAD-Prüfung](CAD_REVIEW.md).
+
 Eine belastbare Montageanleitung ist noch nicht freigegeben. Für die spätere Passprobe werden ein geeigneter 3D-Drucker/Slicer, Messmittel und zum bestätigten Schraubentyp passendes Werkzeug benötigt. Erst stromlos und ohne Kraft einsetzen; Displayglas, Anschlüsse und Tasten dürfen nicht verspannt werden. Vor endgültiger Montage sind Einbauhöhen, Schrauben, USB-/SD-Zugang und Schließung am konkreten Modul zu prüfen. Aus den vorhandenen Daten folgt kein zusätzlicher Löt- oder Verdrahtungsauftrag.
 
 Fertig-Kriterium für eine baureife Revision: geklärte Dateirechte, bereinigte Downloads, konkrete Stückliste, dokumentierte Druckparameter und erfolgreiche physische Passprobe. Firmwareinstallation ist ein gesonderter Schritt: [INSTALLATION.md](INSTALLATION.md).

@@ -11,7 +11,8 @@ Die aktuelle Repository-Veröffentlichung umfasst Dokumentation. Firmwarequellen
 | Windows-Helfer | Nicht pauschal durch eine auf das Firmwareverzeichnis begrenzte Erklärung erfasst. Öffentlichen Prüfer, Updatehelfer und interne Herstellerwerkzeuge trennen; Herkunft, Abhängigkeiten und vorhandene Lizenzvermerke dateibezogen freigeben. |
 | SDKs und Fremdbibliotheken | Siehe [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md). Mischlizenzen bleiben erhalten. |
 | Dokumentation | Bestehende Repository-Lizenz und konkrete Vermerke beachten. Fremde Abbildungen, eingebundene Texte und Herstellerunterlagen sind nicht automatisch eigene Dokumentation. |
-| Eigene CAD-/Gehäusedateien und Druckdateien | Ausdrückliche CAD-Lizenzentscheidung und Rechtekette noch offen. Keine stillschweigende Apache-2.0-Zuordnung. |
+| Gehäusegeometrie und Druckdateien | Ausdrückliche CAD-Lizenzentscheidung und Berechtigung zur öffentlichen Lizenzierung der ursprünglichen R5/R3-Meshes sowie R6/R4 noch offen. Keine stillschweigende Apache-2.0-Zuordnung. Siehe [CAD-Prüfung](CAD_REVIEW.md). |
+| SCAD-Ergänzungs- und Gehäuse-Hilfsskripte | Vorhandene Apache-2.0-Dateiköpfe gelten für den Skripttext. Die importierten ursprünglichen STL-Meshes werden dadurch nicht automatisch Apache-lizenziert. |
 | Community-Modulreferenz | OTP Gadget / Matrix Mole / Lapenas Solutions, nach vorhandener Rechteprüfung CC BY-SA 4.0; bei Weitergabe Herkunft, Änderungen und Share-Alike prüfen. Keine offizielle Waveshare-CAD-Datei. |
 | Schriften und generierte Glyphen | Noto unter SIL OFL 1.1; Lizenz und Herkunft auch für daraus erzeugte Assets erhalten. |
 | Bilder, Icons und Porträt | Einzelrechte und Weitergabebefugnis gesondert nachweisen. Eigene Softwarelizenz ersetzt keine Bild- oder Persönlichkeitsrechte. |
