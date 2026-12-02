@@ -1,16 +1,16 @@
 # Anbieterkennzeichnung
 
-**Crystallwallet UG (haftungsbeschränkt)**  
-Bismarckstraße 58  
-73728 Esslingen am Neckar  
+**Crystallwallet UG (haftungsbeschränkt)**
+Bismarckstraße 58
+73728 Esslingen am Neckar
 Deutschland
 
 Vertreten durch den Geschäftsführer **Theodosios Melidis**.
 
-E-Mail: [kontakt@crystallwalletug.com](mailto:kontakt@crystallwalletug.com)  
+E-Mail: [kontakt@crystallwalletug.com](mailto:kontakt@crystallwalletug.com)
 Telefon: +49 162 6693297
 
-Registergericht: Amtsgericht Stuttgart  
+Registergericht: Amtsgericht Stuttgart
 Handelsregister: HRB 805581
 
 Die UG ist nach der Projektzuordnung Anbieterin des offiziellen BitNeryvo-Projekts. Persönliche Accounts einzelner Mitwirkender werden dadurch nicht zu eigenständigen offiziellen Anbietern. Zuständigkeiten für Beiträge und Veröffentlichungen stehen in [GOVERNANCE.md](GOVERNANCE.md).
