@@ -1,27 +1,40 @@
-# BitNeryvo
+# BitNeryvo · DIY-Bitcoin-Signiergerät
 
-Bitcoin-only hardware wallet and DIY project by **Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS**, Stuttgart, Germany.
+Ein Projekt von **Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS**.
+BitNeryvo verbindet eine eigene Touch-Oberfläche mit lokaler Bitcoin-Transaktionsfreigabe und öffentlichen Wallet-Exporten für Sparrow. Die Hardwarebasis ist das zugekaufte **Waveshare RP2350-Touch-LCD-3.5**. Das Modul ist eine Entwicklung des Herstellers.
 
-## Deutsch
+## Veröffentlichungsstand
 
-BitNeryvo verbindet eine eigenständige Wallet-Oberfläche mit lokaler Transaktionsfreigabe und öffentlichen Wallet-Exporten für Sparrow. Die derzeitige Hardware basiert auf dem Waveshare RP2350-Touch-LCD-3.5-Modul.
+**Dieses Repository enthält Projektdokumentation, Beitragsregeln und öffentliche Unterstützungsadressen.** Der intern überprüfte Kandidat ist **1.2.3-RC3**. Firmwarequellen, ausführbare Firmware, Windows-Programme und Gehäusedateien sind in diesem Dokumentationsstand noch nicht veröffentlicht. Dieser PR enthält kein produktives Firmware-Release.
 
-Dieses Repository wird zum öffentlichen Einstieg für das DIY-Projekt aufgebaut. Aktuell enthält es die Projekt- und Lizenzinformationen sowie die [freiwillige Bitcoin-Unterstützung](SPENDEN.md). Der vollständige Firmwarequellcode, signierte Downloads, Buildanleitung und Gehäusedateien werden als zusammengehöriger, geprüfter Release ergänzt. In diesem Stand sind sie noch nicht veröffentlicht.
+Ziel ist ein nachvollziehbar nachbaubares DIY-Projekt. Ein vollständiges Open-Source-Gesamtpaket wird erst als solches bezeichnet, wenn Quellen, Buildweg und die Rechte aller Bestandteile geklärt sind. Eine fabrikneue Platine benötigt einen geprüften Erstinstallations- und Sicherheitseinrichtungsablauf; das bestehende Updatepaket ersetzt ihn nicht.
 
-Für die eigenen Softwarebeiträge gilt Apache-2.0; fremde Komponenten behalten ihre jeweiligen Bedingungen. Siehe [LICENSE](LICENSE) und [NOTICE](NOTICE). Hardware-/CAD-Dateien und Markenrechte sind davon getrennt.
+## Funktionen und Grenzen
 
-## English
+| Bereich | Aktueller interner Stand |
+| --- | --- |
+| Bedienung | Deutsch/Englisch, App-Kacheln, lokales Bestätigen, sichtbare Eingabe als umschaltbare Option |
+| Empfang | Abgeleitete Bitcoin-Adressen mit passendem QR-Code; Scans der Indizes 0–4 vom Nutzer als identisch bestätigt |
+| Signieren | Prüfung von Empfänger, Betrag und Gebühr am Gerät; lokaler Freigabeschritt |
+| Öffentlicher Export | USB mit Helfer oder microSD; Watch-only-Daten, keine Freigabe zur Signierung |
+| Aktualisierung | Signierte USB-Updates für das eingerichtete Produktionsprofil; **kein microSD-Firmware-Updater** |
+| Geräteschutz | Secure Boot, Debug-Sperre und weitere Schutzprüfungen im überprüften Geräteprofil; keine automatische Zusicherung für jeden Nachbau |
+| Entropie/Krypto | Funktions- und Gesundheitsprüfungen; kein abgeschlossener physikalischer 256-Bit-Entropienachweis |
 
-BitNeryvo combines a standalone wallet interface with local transaction approval and public wallet exports for Sparrow. The current hardware uses a Waveshare RP2350-Touch-LCD-3.5 module.
+Es liegt kein unabhängiger Gesamtaudit vor. Softwareprüfungen, Flash-Rücklesen und erfolgreiche Bedienung sind begrenzte Nachweise. Sie ersetzen weder eine physische Sicherheitsprüfung noch eine Kundenfreigabe.
 
-This repository is being prepared as the public home of the DIY project. It currently provides project and licensing information and [voluntary Bitcoin contribution addresses](SPENDEN.md). Firmware source, signed downloads, build instructions and enclosure files will be added together as a reviewed release. They are not yet published in this revision.
+## Orientierung
 
-Original software contributions use Apache-2.0; third-party components retain their own terms. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Hardware/CAD and trademark rights are separate.
+- [Hardware und Gehäuse](docs/HARDWARE.md) · [Buildstand](docs/BUILD.md) · [Installation](docs/INSTALLATION.md)
+- [Sicherheitsarchitektur](docs/SECURITY_ARCHITECTURE.md) · [Tests](docs/TESTING.md)
+- [Risiken](DISCLAIMER.md) · [Sicherheitsprobleme privat melden](SECURITY.md) · [Windows-Hinweise](docs/USER_NOTICE.md)
+- [Lizenzzuordnung](docs/LICENSING.md) · [Drittanbieterhinweise](THIRD_PARTY_NOTICES.md) · [Apache-2.0](LICENSE)
+- [Beiträge](CONTRIBUTING.md) · [Zuständigkeiten](GOVERNANCE.md) · [Releases](docs/RELEASES.md) · [Änderungen](CHANGELOG.md)
+- [Anbieterkennzeichnung](IMPRESSUM.md) · [Rechtliche Einordnung](docs/COMPLIANCE.md) · [Offene Freigabepunkte](docs/READINESS.md)
+- [Freiwillige Unterstützung](SPENDEN.md) · [Website](https://crystallwalletug.com/)
 
-## Release status / Veröffentlichungsstand
+Künftig freigegebene Downloads werden im [Releasebereich dieses Organisations-Repositories](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases) referenziert. Ohne passendes Release einschließlich Profil und Prüfinformationen ist kein öffentlicher Produktionsdownload freigegeben.
 
-The current internal candidate is **1.2.3-RC2**. Its software and device checks do not constitute an independent security certification or a qualified 256-bit physical entropy assessment. Public release review covers licensing, source/build completeness, supported device profiles and removal of private information.
+## English summary
 
-No private manufacturer signing keys, wallet seeds or personal wallet data belong in this repository. A voluntary contribution is not a purchase, preorder or promise of a device.
-
-Project website: [crystallwalletug.com](https://crystallwalletug.com/)
+BitNeryvo is a DIY Bitcoin signing-device project offered by Crystallwallet UG (haftungsbeschränkt), using a separately purchased Waveshare module. This repository publishes documentation and contribution information, **not firmware, source/build packages or enclosure files**. Internal candidate: 1.2.3-RC3. There is no independent whole-product security audit or completed physical 256-bit entropy qualification. Report vulnerabilities privately via [SECURITY.md](SECURITY.md). Voluntary support is not a device purchase or preorder.

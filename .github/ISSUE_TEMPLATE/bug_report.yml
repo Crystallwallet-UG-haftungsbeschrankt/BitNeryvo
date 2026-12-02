@@ -1,0 +1,30 @@
+name: Fehlerbericht
+description: Reproduzierbaren Funktions- oder Dokumentationsfehler melden
+title: "[Fehler] "
+body:
+  - type: markdown
+    attributes:
+      value: "Sicherheitslücken privat über SECURITY.md melden. Keine Wallet-Geheimnisse oder echten Sicherungen anhängen."
+  - type: input
+    id: version
+    attributes:
+      label: Version / Commit / Helferversion
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardwaremodell, Revision und Betriebssystem
+      description: Keine Seriennummer oder private Gerätekennung erforderlich.
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Schritte, erwartetes Verhalten und tatsächliches Ergebnis
+      description: Ausschließlich mit öffentlichen Testdaten beschreiben.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Bereinigte Diagnose (optional)
+      description: Persönliche Pfade, Wallet-Daten und Zugangsdaten vorher entfernen.

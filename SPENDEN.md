@@ -43,3 +43,9 @@ bc1qvdusfsxhyqvvurs0vgmltnf8p3gxr22r2vegva
 ```text
 bc1qm6lufpx3wa8ac6vgpjk4lry93dyn5stv0wfn7h
 ```
+
+## Zugang, Abgrenzung und steuerliche Einordnung
+
+Veröffentlichter Quellcode, freigegebene Downloads und veröffentlichte Sicherheitsupdates werden nicht von einer Zahlung abhängig gemacht. Unterstützung verspricht weder Rendite noch Beteiligung. Es wird keine steuerliche Absetzbarkeit oder Spendenbescheinigung zugesagt. Empfängerin ist die oben genannte UG.
+
+Ein späterer Gehäuse-, Kit- oder Geräteverkauf wäre ein gesondertes Angebot mit eigenen Pflichtinformationen. Ein Kaufpreis wird nicht als freiwillige Unterstützung bezeichnet. Anbieterangaben: [IMPRESSUM.md](IMPRESSUM.md).
