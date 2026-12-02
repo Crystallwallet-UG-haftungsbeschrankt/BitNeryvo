@@ -2,7 +2,7 @@
 
 ## Current status
 
-Our current candidate is **1.2.3-RC3** (`FW1.2.3-RC3-ReceiveQR-Single-USB-E9`). We publish [case files](../hardware/case/README.md) and documentation. A complete firmware source package and firmware binaries are currently unavailable.
+Our current candidate is **1.2.3-RC3** (`FW1.2.3-RC3-ReceiveQR-Single-USB-E9`). We publish the [Windows helper source](USER_NOTICE.md), [case files](../hardware/case/README.md) and documentation. A complete firmware source package and firmware binaries are currently unavailable.
 
 ## Download verification
 

@@ -1,6 +1,6 @@
 # Licences and attribution
 
-This repository includes project documentation and the [BitNeryvo Case package](../hardware/case/README.md). The root [Apache License 2.0](../LICENSE) applies to project material in its stated scope. Third-party works retain their own licences and notices; see [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+We license our original Windows helper code and project documentation under the [Apache License 2.0](../LICENSE). The [BitNeryvo Case package](../hardware/case/README.md) has separate terms for its geometry. See [third-party notices](../THIRD_PARTY_NOTICES.md) for the descriptor checksum code and external components.
 
 ## Case package
 
@@ -10,7 +10,7 @@ Attribution: **BitNeryvo Case – Crystallwallet UG (haftungsbeschränkt) · TED
 
 ## Software and other materials
 
-Our firmware and project contributions covered by the existing firmware allocation use Apache-2.0. The allocation also covers our explicitly identified startup and update contributions; it does not cover ROM code, SDK boot code, or third-party components. The Windows helper directory has a separate Apache-2.0 allocation. Component-specific terms are listed in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md); preserve the applicable original licence texts, notices, and attribution when redistributing those components.
+Our firmware contributions covered by the existing allocation use Apache-2.0, including our explicitly identified startup and update code. ROM code, SDK boot code and third-party components retain their own terms.
 
 The current firmware candidate is **1.2.3-RC3**, `FW1.2.3-RC3-ReceiveQR-Single-USB-E9`. It is not a generally released firmware package in this repository.
 
