@@ -18,7 +18,7 @@ Die Dokumentation enthält keine privaten Schlüssel, echten Seeds, Wallet-Backu
 | P1 vor CAD-Release | CAD-Rechte | Noch keine bestätigte Lizenz für eigene Gehäuseteile | Rechteinhaber entscheidet CAD-Lizenz; Referenzgeometrie separat zuordnen |
 | P1 vor Montageempfehlung | Mechanik | Schrauben, Revision und physische Passprobe der Änderungen offen | Hardwaredaten und reale Passprobe dokumentieren |
 | P1 vor Helfer-Release | Windows | Kundenpaket/Herkunftsprüfung und Hinweisdialog fehlen | Herstellerwerkzeuge trennen; vorbereiteten Hinweis vor Geräteaktionen integrieren und testen |
-| P1 vor Software-/Produktfreigabe | Rechtliche Einordnung | Konkreter Angebotsumfang, CRA-Rolle, endgültige Übergangsfassung und Firmenbelege benötigen Abschluss | COMPLIANCE-Freigabepunkte mit UG und qualifizierter Rechtsprüfung klären |
+| P1 vor Software-/Produktfreigabe | Rechtliche Einordnung | Konkreter Angebotsumfang, CRA-Rolle und Firmenbelege benötigen Abschluss | COMPLIANCE-Freigabepunkte mit UG und qualifizierter Rechtsprüfung klären; endgültiges BGBl wurde abgeglichen |
 | P2 vor Merge | Beitragsprozess | DCO vorbereitet, keine erfundenen Erklärungen | Einführung und Ausnahmen durch Maintainer bestätigen; bisherigen Commit nicht stellvertretend sign-offen |
 | P2 für Gerätestatus | Rollback | E9 im Paket, nach Nutzer-Kaltstart noch nicht zurückgelesen | Bei nächstem passenden Gerätetermin öffentlichen Zähler lesen; kein erfolgreicher Readback behauptet |
 | Separate Sicherheitsabnahme | Entropie/Physik | Kein vollständiger 256-Bit-Entropiequellennachweis, kein physischer Gesamtaudit | Mess-/Qualifikationsplan und unabhängige Prüfung durchführen; bis dahin keine entsprechende Marketingzusage |

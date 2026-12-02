@@ -15,7 +15,10 @@ Dependency-Meldungen benötigen tatsächlich erfasste Abhängigkeiten. Der aktue
 
 ## Branch-/Tagschutz und CI
 
-Die aktuellen Regeln und der verifizierte CI-Lauf werden vor Abschluss dieses PRs ergänzt. Erst ein erfolgreicher Lauf mit echtem Prüfnamen wird als verpflichtender Status eingetragen.
+- Hauptbranch: aktive Regel verlangt einen Pull Request, den erfolgreichen GitHub-Actions-Check **Repository checks**, aktuellen Bezug zum Hauptbranch und aufgelöste Reviewdiskussionen. Löschen und Force-Push sind gesperrt; keine Bypass-Akteure eingerichtet. Regel-ID 28555706 wurde per API zurückgelesen.
+- Wegen nur eines bestätigten Maintainers sind **null verpflichtende fremde Genehmigungen** eingestellt. Das ist keine unabhängige Sicherheitsfreigabe. CODEOWNERS benennt nur den bestätigten Administrator.
+- Release-Tags mit Präfix **v** dürfen nach Erstellung weder umgeschrieben noch gelöscht werden. Erstellung bleibt für berechtigte Maintainer möglich; Regel-ID 28555714 wurde per API zurückgelesen. Andere Tag-Namensmuster sind nicht erfasst.
+- Der reale Workflow **Repository checks** lief am 02.12.2026 erfolgreich; der erforderliche Check ist an die GitHub-Actions-App (15368) gebunden. [Erster erfolgreicher Lauf](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/actions/runs/46856979955). Weitere Commits lösen erneute Prüfungen aus; der aktuelle PR-Status ist maßgeblich.
 
 Der Workflow nutzt GitHub-gehostete Runner, ausschließlich lesende Inhaltsrechte, vollständigen Checkout-SHA und keine persistenten Checkout-Zugangsdaten. Er wird über pull_request/push ausgeführt, nicht über pull_request_target; keine Produktionssignierung, kein Deployment, keine Produktionsgeheimnisse. Die Tests prüfen lokale Dokumentenlinks, Veröffentlichungsgrenzen und den Prüfer selbst. Sie bauen oder zertifizieren keine Firmware.
 
