@@ -21,19 +21,28 @@ HERE = Path(__file__).resolve().parent
 HELPER = HERE.parent
 REPO = HERE.parents[2]
 NAME = "BitNeryvo-Firmware-Update"
-CRYPTO_VERSIONS = {"cryptography": "46.0.3", "cffi": "2.1.1", "pycparser": "3.12"}
+CRYPTO_PACKAGES = ("cryptography", "cffi", "pycparser")
 NATIVE_PINS = {
     "picotool-reader.exe": "cc6024ab4b75279c2079f74cab2a351df75659ecf7e605cc136f0ec14351ca19",
     "picotool-protected-writer.exe": "875c9407e2b2cdddd77573fcc85bb6f5996fecf238fcf377bb4a98df942d33f5",
 }
 
 
+def check_crypto_runtime() -> None:
+    requirements = HELPER / "requirements-update-runtime.txt"
+    pins = {
+        line.split()[0] for line in requirements.read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.lstrip().startswith("#")
+    }
+    installed = {f"{name}=={metadata.version(name)}" for name in CRYPTO_PACKAGES}
+    if installed != pins:
+        raise RuntimeError(f"Installed updater dependencies differ from {requirements.name}")
+
+
 def build(output: Path, *, local_reader: Path | None = None,
           local_writer: Path | None = None) -> None:
     check_runtime()
-    for package, version in CRYPTO_VERSIONS.items():
-        if metadata.version(package) != version:
-            raise RuntimeError(f"Expected {package}=={version}")
+    check_crypto_runtime()
     if output.exists() and any(output.iterdir()):
         raise RuntimeError("Output directory must be new or empty")
     output.mkdir(parents=True, exist_ok=True)
@@ -93,7 +102,7 @@ def build(output: Path, *, local_reader: Path | None = None,
         from bundle import bundle_notices
         bundle_notices(package / "licenses")
         from license_bundle import copy_distribution_licenses
-        for package_name in CRYPTO_VERSIONS:
+        for package_name in CRYPTO_PACKAGES:
             copied = copy_distribution_licenses(
                 metadata.distribution(package_name), package / "licenses", package_name)
             if not copied:
