@@ -37,8 +37,10 @@ class PublicationTests(unittest.TestCase):
 
     def test_only_exact_artwork_paths_and_hashes_allowed(self):
         names = ["artwork/interface/boot.png", "artwork/interface/portrait.png",
-                 "artwork/interface/emblem.png"]
+                 "artwork/interface/emblem.png", "artwork/gallery/bitneryvo-rc4.png"]
         self.assertEqual(set(names), set(APPROVED_ARTWORK_SHA256))
+        for name in names:
+            self.assertTrue(approved_artwork(name, (ROOT / name).read_bytes()), name)
         images = {name: b"\x89PNG\r\n\x1a\n" + bytes([i]) for i, name in enumerate(names)}
         digests = {name: hashlib.sha256(data).hexdigest() for name, data in images.items()}
         with mock.patch.dict(APPROVED_ARTWORK_SHA256, digests, clear=True):

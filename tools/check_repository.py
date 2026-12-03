@@ -20,6 +20,7 @@ SECRET_PATTERNS = {
 }
 BANNED_SUFFIXES = {".pem", ".key", ".p12", ".pfx", ".hc", ".uf2", ".bin", ".elf", ".3mf", ".zip", ".png", ".ttf"}
 APPROVED_ARTWORK_SHA256 = {
+    "artwork/gallery/bitneryvo-rc4.png": "ce1e6d807584ee1c3a515db0a0fefc2727070b9018889d94aab80895b00fd514",
     "artwork/interface/boot.png": "3966240de16a769f0f26f659f008495d722defdf1f97139ace6237db45d16400",
     "artwork/interface/portrait.png": "3da3def0f2c38aaa9c57d831c23d03fc3e247d62ebcb643c425e6a7f8876346e",
     "artwork/interface/emblem.png": "8a34917d8f1c974e93ec84bad366e5719cbad16bd3d57a1fd10e2752e9d65fb2",
