@@ -4,6 +4,12 @@ We develop BitNeryvo at **Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTI
 
 [Order the reference module from Waveshare or Amazon.de](docs/HARDWARE.md#supported-reference-module)
 
+## Device views
+
+[![BitNeryvo from the front, from the left and from the rear. The board is visible through the closed orange cover, with one screw in each corner.](artwork/gallery/bitneryvo-rc4.png)](artwork/gallery/bitneryvo-rc4.png)
+
+Our 1.2.3-RC4 home screen and More menu are shown on the left and in the middle. Four M2 × 6 mm screws secure the transparent R4 cover to the module inside our R6 frame. [Case files and mounting screws](hardware/case/README.md#mounting-screws) · [Image credits and licences](artwork/gallery/CREDITS.md)
+
 ## Start here
 
 | Your starting point | Next step |
