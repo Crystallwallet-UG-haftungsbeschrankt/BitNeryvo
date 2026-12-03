@@ -21,7 +21,7 @@ Our **1.2.3-RC4 DIY** firmware reads the public chip identifier from each suppor
 
 [**Download the 1.2.3-RC4 DIY firmware sources (.zip)**](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc4-diy-source/BitNeryvo-1.2.3-RC4-DIY-source.zip) · [Browse the source and tests](firmware/README.md)
 
-The download contains code for review and host testing. A signed DIY installer for new boards is unavailable. Our [device test results](docs/TESTING.md) identify the signed reference build used for the five receive-QR scans. We also provide [Windows downloads and source](docs/USER_NOTICE.md) for Sparrow Export and PSBT Signer.
+The download contains code for review and host testing. Our [device test results](docs/TESTING.md) identify the signed reference build used for the five receive-QR scans. We also provide [Windows downloads and source](docs/USER_NOTICE.md) for Sparrow Export and PSBT Signer.
 
 ## Print the enclosure
 

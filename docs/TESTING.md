@@ -4,7 +4,7 @@
 
 We tested the DIY chip policy with two distinct, simulated chip identifiers. Both passed. The test rejected zero and all-ones identifiers, an incomplete ROM response, incorrect response flags and a modified partition layout. In the reference profile the same two unlisted identifiers were rejected. Physical acceptance of the RC4 DIY profile is outstanding.
 
-We cross-compiled `FW1.2.3-RC4-ReceiveQR-DIY-Single-USB-DEV` for the RP2350. The unsigned raw ELF has SHA-256 `01c61d1272661bcaa6f7c7987f2fd18a2ebede3e6aaf76225c72939aba1c2e96`. The built image contains the RC4 DIY label. Configuration checks rejected combinations with PRESTAGE and the R5 A/B layout.
+We cross-compiled `FW1.2.3-RC4-ReceiveQR-DIY-Single-USB-DEV` for the RP2350. The compiler output (raw ELF) has SHA-256 `01c61d1272661bcaa6f7c7987f2fd18a2ebede3e6aaf76225c72939aba1c2e96`. The built image contains the RC4 DIY label. Configuration checks rejected combinations with PRESTAGE and the R5 A/B layout.
 
 ## 1.2.3-RC3 signed reference wallet
 
