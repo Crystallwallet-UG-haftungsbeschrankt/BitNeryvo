@@ -18,9 +18,22 @@ We physically fit-tested all four parts on our module: frames R5 and R6, and rea
 
 Keep the `extracted/` and `candidate/` directories together when opening the SCAD files so their base meshes load.
 
+## Mounting screws
+
+We used **four M2 × 6 mm metric machine screws** to secure the rear cover to the module. Insert one screw from the outside of the cover into each of the module's four M2 threaded mounts. The 6 mm length is measured from the underside of the head.
+
+Both rear covers have a flat-bottomed recess for each screw head, nominally 4.3 mm in diameter and 1.2 mm deep. The following order options are matched to those dimensions.
+
+| Where to order | Screw head | Fit in the recess (nominal) |
+| --- | --- | --- |
+| [Accu · NBK SSHS-M2-6](https://accu-components.com/de/zylinderkopfschrauben-mit-extrem-niedriger-buchse/1007112-NBK-SSHS-M2-6) | Ultra-low head, 4.0 mm diameter, 1.1 mm high | Sits 0.1 mm below the cover surface. |
+| [NormReich · M2 × 6 mm, sold individually](https://www.normreich.de/1x-Linsenkopfschraube-M2x6-ISO-7380-1-ISK-A2) | Button head, 3.4 mm diameter, 1.3 mm high | Projects 0.1 mm above the cover surface. |
+
+Both options take a 1.3 mm hex key.
+
 ## Printing and assembly
 
-All dimensions are in **millimetres**. The R6 support is nominally 18 mm long, 1.2 mm thick, and projects 1.5 mm inward. R4 ring supports are nominally 2.0 mm high, 4.0 mm in outside diameter, with 2.4 mm through-holes. These design values do not define universal clearances or screw lengths.
+All dimensions are in **millimetres**. The R6 support is nominally 18 mm long, 1.2 mm thick, and projects 1.5 mm inward. R4 ring supports are nominally 2.0 mm high, 4.0 mm in outside diameter, with 2.4 mm through-holes.
 
 Check the module revision and inspect the sliced parts using settings suitable for your printer and material. The original project names mention PETG; no universal material or print profile is qualified. Trial-fit the unpowered module without force. Check all four supports, closure, buttons, USB and microSD access. Do not stress the display glass or use screw tension to compensate for an incorrect support height.
 
