@@ -1,0 +1,38 @@
+; SPDX-License-Identifier: Apache-2.0
+; Adapted from Waveshare RP2350-Touch-LCD-3.5 C/03_ES8311/lib/audio_pio/
+; audio_pio.pio, commit c82c14715b03e32ed1ccc57703ce079ba88e9b59.
+; Copyright 2026 Waveshare (repository LICENSE). Local copy of license:
+; ../../vendor/waveshare/LICENSE relative to this file.
+
+.program audio_lab_mclk
+.wrap_target
+mclk_loop:
+    set pins, 1
+    nop
+    set pins, 0
+    nop
+    jmp mclk_loop
+.wrap
+
+; ES8311 drives BCLK/LRCLK as I2S master. RP2350 only drives DSDIN.
+.program audio_lab_dout
+    wait 1 gpio 15
+.wrap_target
+    pull block
+    wait 0 gpio 15
+    wait 1 gpio 16
+    set x, 15
+left_bits:
+    wait 0 gpio 16
+    out pins, 1
+    wait 1 gpio 16
+    jmp x-- left_bits
+    wait 1 gpio 15
+    wait 1 gpio 16
+    set x, 15
+right_bits:
+    wait 0 gpio 16
+    out pins, 1
+    wait 1 gpio 16
+    jmp x-- right_bits
+.wrap

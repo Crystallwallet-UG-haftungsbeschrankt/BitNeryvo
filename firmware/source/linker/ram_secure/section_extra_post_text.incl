@@ -1,0 +1,18 @@
+/* Mutable UI/session/vault state uses the existing Secure scratch-X window.
+ * It is explicitly zeroed by runtime_vectors.c before any application use.
+ * No image constants/code move, and no additional file-backed LOAD is needed.
+ * Preserve at least 2 KiB below the unchanged Core0 stack/stackguard region. */
+SECTIONS
+{
+    .secure_state ORIGIN(SCRATCH_X) (NOLOAD) : ALIGN(8)
+    {
+        __bw_secure_state_start = .;
+        KEEP(*wallet_hd_main.c.obj(.bss.ui .bss.session))
+        KEEP(*wallet_storage.c.obj(.bss.storage))
+        . = ALIGN(8);
+        __bw_secure_state_end = .;
+    } > SCRATCH_X
+    ASSERT(__bw_secure_state_start == 0x2003a000, "Secure state start changed")
+    ASSERT(SIZEOF(.secure_state) > 0, "Secure state objects missing")
+    ASSERT(__bw_secure_state_end <= 0x2003b800, "Secure state exceeds 6 KiB")
+}

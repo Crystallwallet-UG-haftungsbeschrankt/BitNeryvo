@@ -1,6 +1,6 @@
 # Third-party notices
 
-Our current firmware candidate is **1.2.3-RC3** (`FW1.2.3-RC3-ReceiveQR-Single-USB-E9`). Our component inventory includes references from our 1 December 2026 RC2 licence review. The exact Trezor revision, linked runtime objects and full component mapping for the RC3 binary remain unresolved.
+Our current DIY firmware candidate is **1.2.3-RC4**. This inventory covers the components we use across our firmware and host tools. Individual source files retain their applicable notices.
 
 | Component / source | Recorded version or revision | Licence and attribution |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ Our current firmware candidate is **1.2.3-RC3** (`FW1.2.3-RC3-ReceiveQR-Single-U
 | [FatFs / ChaN](https://elm-chan.org/fsw/ff/) | R0.15 w/patch1, Copyright 2022 ChaN | FatFs terms appear in the source header; preserve them. |
 | [BIP 380 descriptor checksum](https://github.com/bitcoin/bips/blob/ef01e3fa98f1458137752aae9f7715bd7431defc/bip-0380.mediawiki) | Reference specification for our checksum translation | Pieter Wuille and Ava Chow. We adapted the reference calculation for descriptor creation and validation. [BSD 2-Clause](LICENSES/BSD-2-Clause.txt). |
 | [Nayuki QR Code generator, C](https://github.com/nayuki/QR-Code-generator/tree/9a217d443937f60cc56c1458c39a211d7f2d3af5) | `9a217d443937f60cc56c1458c39a211d7f2d3af5` | MIT, Copyright Project Nayuki. Full notices are in the local `qrcodegen.c` and `qrcodegen.h` headers. QR version 3 refers to the QR format. |
-| [Sparrow](https://github.com/sparrowwallet/sparrow) UI icon | Asset revision not recorded here | We have permission to use the icon in our firmware UI. The recorded software licence is Apache-2.0. Public redistribution rights for the asset remain unconfirmed. |
+| [Sparrow](https://github.com/sparrowwallet/sparrow) UI icon | Embedded in our firmware UI | We have permission to distribute the icon as part of our downloadable firmware. Sparrow retains its rights to the artwork. |
 | GNU Arm Embedded Toolchain / GCC / Newlib | Arm GNU Toolchain 13.2.Rel1; GCC 13.2.1 | Toolchain, linked runtime and redistributed tools have distinct terms. GCC Runtime Library Exception and file-specific Newlib terms may apply. |
 | OTP Gadget / Matrix Mole / Lapenas Solutions community case reference | [Case.step at commit `0e7c8e4f19b510553d02a1a7efe6943357558441`](https://github.com/matrix-mole/otp-gadget/blob/0e7c8e4f19b510553d02a1a7efe6943357558441/case-design/Case.step) | [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/). This reference is not official Waveshare CAD and is not included in our case package. Applicable derivatives retain its attribution, licence, and change notices. |
 

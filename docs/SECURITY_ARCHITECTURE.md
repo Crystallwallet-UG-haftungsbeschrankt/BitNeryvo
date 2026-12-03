@@ -1,6 +1,6 @@
 # Security architecture
 
-We use the following architecture in **1.2.3-RC3** (`FW1.2.3-RC3-ReceiveQR-Single-USB-E9`) on our provisioned wallet.
+Our **1.2.3-RC4 DIY** profile reads the board's public identifier from the RP2350 ROM. Chip identification and vault encryption serve different purposes. We use a storage passphrase and a random salt for the vault key. The public identifier is outside this key derivation.
 
 ## Wallet and key handling
 
@@ -16,7 +16,7 @@ The vault uses two flash slots with commit and readback steps to limit incomplet
 
 ## Boot, updates, and transaction review
 
-RC3 uses the `PRODUCTION`, Legacy PT0 profile with persistent vault, USB PSBT signing, and rollback target E9. The R5-A/B profile is disabled. Boot and debug checks are implemented in `boot_policy*.c` and `glitch_guard*.c`. The signed reference device is already provisioned; these settings are not automatically established on a factory-new DIY board.
+The DIY production profile requires Secure Boot, locked debug access and the Legacy PT0 layout before using the persistent wallet. Our original reference profile also checks a fixed chip allowlist. The DIY profile accepts a valid identifier on each compatible board. Provisioning and physical [test evidence](TESTING.md) are specific to each board and release.
 
 On first boot the RP2350 can permanently raise the rollback floor. See our [device test results](TESTING.md) and [recovery limits](INSTALLATION.md).
 

@@ -1,8 +1,16 @@
 # Testing and evidence
 
-We tested firmware candidate **1.2.3-RC3** (`FW1.2.3-RC3-ReceiveQR-Single-USB-E9`). The table distinguishes tests on our signed wallet from emulation and software checks.
+## 1.2.3-RC4 DIY
 
-## Artifact identity
+We tested the DIY chip policy with two distinct, simulated chip identifiers. Both passed. The test rejected zero and all-ones identifiers, an incomplete ROM response, incorrect response flags and a modified partition layout. In the reference profile the same two unlisted identifiers were rejected. Physical acceptance of the RC4 DIY profile is outstanding.
+
+We cross-compiled `FW1.2.3-RC4-ReceiveQR-DIY-Single-USB-DEV` for the RP2350. The unsigned raw ELF has SHA-256 `01c61d1272661bcaa6f7c7987f2fd18a2ebede3e6aaf76225c72939aba1c2e96`. The built image contains the RC4 DIY label. Configuration checks rejected combinations with PRESTAGE and the R5 A/B layout.
+
+## 1.2.3-RC3 signed reference wallet
+
+The following artifacts and results belong to `FW1.2.3-RC3-ReceiveQR-Single-USB-E9`.
+
+### Artifact identity
 
 | Artifact | SHA-256 |
 | --- | --- |
@@ -11,7 +19,7 @@ We tested firmware candidate **1.2.3-RC3** (`FW1.2.3-RC3-ReceiveQR-Single-USB-E9
 | Signed UF2 | `7fa1099c5b92aecddf27a4b52bc8f980157cd1bf2cf23aac397aa8beac7acbaf` |
 | Package manifest | `2bcb8e7996eb3efc5f751912ed436f734177f619d91d0a4f72c5b4454fca60fa` |
 
-## Results
+### Results
 
 | Check | Recorded result | Evidence boundary |
 | --- | --- | --- |

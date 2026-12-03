@@ -1,6 +1,6 @@
 # Licences and attribution
 
-We license our original Windows helper code and project documentation under the [Apache License 2.0](../LICENSE). The [BitNeryvo Case package](../hardware/case/README.md) has separate terms for its geometry. See [third-party notices](../THIRD_PARTY_NOTICES.md) for the descriptor checksum code and external components.
+We license our original [published firmware modules](../firmware/README.md), Windows helper code and project documentation under the [Apache License 2.0](../LICENSE). The [BitNeryvo Case package](../hardware/case/README.md) has separate terms for its geometry. See [third-party notices](../THIRD_PARTY_NOTICES.md) for external components.
 
 ## Case package
 
@@ -12,7 +12,7 @@ Attribution: **BitNeryvo Case – Crystallwallet UG (haftungsbeschränkt) · TED
 
 Our firmware contributions covered by the existing allocation use Apache-2.0, including our explicitly identified startup and update code. ROM code, SDK boot code and third-party components retain their own terms.
 
-The current firmware candidate is **1.2.3-RC3**, `FW1.2.3-RC3-ReceiveQR-Single-USB-E9`. It is not a generally released firmware package in this repository.
+We may distribute the Sparrow icon, TEDDYSOLUTIONS portrait and emblem embedded in our downloadable firmware. Standalone artwork and trademark use require separate permission.
 
 The CC BY 4.0 case grant does not grant trademark, patent, image, portrait, or endorsement rights. The BitNeryvo name and logo, manufacturer materials, and third-party imagery remain subject to their own rights. The separate community case reference retains its CC BY-SA 4.0 terms and is not included in our case package.
 

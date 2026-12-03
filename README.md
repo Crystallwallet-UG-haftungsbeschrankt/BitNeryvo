@@ -17,9 +17,11 @@ Choose English or German on the device. Passphrase fields have an option to show
 
 ## Firmware and hardware
 
-Our current firmware candidate is **1.2.3-RC3** (`FW1.2.3-RC3-ReceiveQR-Single-USB-E9`). On our provisioned wallet we use signed USB firmware updates, Secure Boot and restricted debug access. Our [device tests](docs/TESTING.md) cover QR scans of receiving addresses 0 through 4. See the [security architecture](docs/SECURITY_ARCHITECTURE.md) for the signing and storage design.
+Our **1.2.3-RC4 DIY** firmware reads the public chip identifier from each supported RP2350B. You can use the same firmware source for different boards. The protected wallet profile requires Secure Boot, locked debug access and the matching flash layout. See [installation and hardware requirements](docs/INSTALLATION.md).
 
-We provide [Windows downloads and source](docs/USER_NOTICE.md) for Sparrow Export and PSBT Signer alongside the enclosure files and documentation. A complete firmware source package, firmware binary and installer for factory-new boards are currently unavailable. See [build status](docs/BUILD.md), [installation](docs/INSTALLATION.md) and [release availability](docs/RELEASES.md).
+[**Download the 1.2.3-RC4 DIY firmware sources (.zip)**](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc4-diy-source/BitNeryvo-1.2.3-RC4-DIY-source.zip) · [Browse the source and tests](firmware/README.md)
+
+The download contains code for review and host testing. A signed DIY installer for new boards is unavailable. Our [device test results](docs/TESTING.md) identify the signed reference build used for the five receive-QR scans. We also provide [Windows downloads and source](docs/USER_NOTICE.md) for Sparrow Export and PSBT Signer.
 
 ## Print the enclosure
 

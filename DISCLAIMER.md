@@ -1,6 +1,6 @@
 # Risks and limitations
 
-Our firmware candidate **1.2.3-RC3** targets our provisioned Waveshare device. A fault in the random-number generator or key derivation can compromise a wallet even when receiving addresses display correctly. Our [test results](docs/TESTING.md) distinguish device checks, emulation and the outstanding physical security assessments.
+Our **1.2.3-RC4 DIY** firmware targets compatible Waveshare modules with the required security configuration. A fault in the random-number generator or key derivation can compromise a wallet even when receiving addresses display correctly. Our [test results](docs/TESTING.md) identify the versions and boards we tested.
 
 - Before signing, compare the recipient, amount and network fee on the device with the payment you intended. A compromised host can supply a different transaction.
 - Before a firmware update, check the device profile and rollback target. The first boot can permanently prevent an older signed image from running. See [installation and recovery](docs/INSTALLATION.md).

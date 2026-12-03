@@ -1,0 +1,36 @@
+BitNeryvo RP2350 Touch - Softwarelizenz
+Stand: 12.11.2026
+
+Die eigenen Softwarebeitraege des BitNeryvo-Projekts in diesem Verzeichnis
+sind unter Apache License, Version 2.0 lizenziert. Den vollstaendigen Text
+enthaelt LICENSE.txt. Es werden keine zusaetzlichen Einschraenkungen fuer
+kommerzielle Nutzung oder Weitergabe hinzugefuegt.
+
+Ausnahmen und Herkunft
+- Abweichende Lizenz- und Copyrightvermerke in Dateien haben fuer die
+  betreffenden Fremdanteile Vorrang. Diese werden nicht umetikettiert.
+- vendor/, tools/**/upstream/ sowie eingebundene SDK-/Toolchain-Komponenten
+  behalten ihre jeweiligen Lizenzen. Das gilt auch fuer kopierte oder
+  generierte Ableitungen, etwa den bearbeiteten TinyUSB-Treiber.
+- Dritttexte und ihre Herkunft stehen in third-party-notices/ und den
+  urspruenglichen Komponentenverzeichnissen. Das Manifest benennt offene
+  Zuordnungen; es ist noch keine vollstaendige Release-Freigabe.
+- Schriften und daraus erzeugte Schriftbestandteile behalten ihre OFL-
+  Bedingungen; siehe assets/fonts/ und assets/premium/OFL.txt.
+- Bilder, Portraits, Logos, Marken, Fotos und Hardwarezeichnungen sind
+  nicht durch diese Apache-Lizenzierung des eigenen Softwarecodes erfasst.
+  Vorhandene gesonderte Drittbedingungen gelten weiter. Markenrechte
+  werden durch Apache-2.0 nicht allgemein eingeraeumt (Abschnitt 6).
+- build/, backups/ und persoenliche bzw. geraetespezifische Daten sind
+  keine pauschal zur Veroeffentlichung vorgesehenen Quellbestandteile.
+
+Sicherheit und Stand
+Die Lizenz betrifft Nutzungsrechte, nicht die Freigabe eines Firmwareimages.
+Private Hersteller-Signierschluessel und Wallet-Seeds werden nicht verteilt.
+Die geplante Signaturpruefung auf Originalgeraeten ist von dieser Lizenz
+getrennt. Keine Pflicht zur Herstellersignierung fremder Firmware wird zugesagt.
+Sicherheitsabnahme, Lizenzabdeckung aller Fremdanteile und Rechte an Assets
+sind vor einer Kundenauslieferung getrennt abzuschliessen.
+
+Diese Datei erlaeutert die Zuordnung; sie aendert weder Apache-2.0 noch die
+Lizenzbedingungen der Drittbestandteile. Bestehende Urhebervermerke bleiben erhalten.

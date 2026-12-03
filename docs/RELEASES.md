@@ -2,7 +2,7 @@
 
 ## Current status
 
-Our current firmware candidate is **1.2.3-RC3** (`FW1.2.3-RC3-ReceiveQR-Single-USB-E9`). A complete firmware source package and firmware binaries are currently unavailable.
+**[BitNeryvo 1.2.3-RC4 DIY firmware sources](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4-diy-source)** contains the published sources, licence notices and portable tests. We publish the SHA-256 digest alongside the archive. Our [build guide](BUILD.md) describes the device-build inputs. Hardware acceptance and a signed DIY installer are outstanding.
 
 **Windows apps 0.1.0-rc2** packages our Sparrow Export and PSBT Signer desktop apps. The [download guide](USER_NOTICE.md) covers extraction, checksum verification and using each app. We publish the [Windows build recipe](../helpers/windows/packaging/BUILD.md) with the source.
 
