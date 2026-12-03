@@ -35,6 +35,10 @@ We physically fit-tested both frames (R5 and R6) and both rear covers (R3 and R4
 - [Contributing](CONTRIBUTING.md) · [Governance](GOVERNANCE.md) · [Voluntary support](SPENDEN.md)
 - [Provider information](IMPRESSUM.md) · [Legal information](docs/COMPLIANCE.md)
 
+## Deutsch
+
+Wir entwickeln BitNeryvo als Bitcoin-Signiergerät zum Selbstbau. **1.2.3-RC4 DIY** liest die individuelle Chipkennung kompatibler RP2350B-Module aus. Der Quellcode ist als [ZIP-Datei](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc4-diy-source/BitNeryvo-1.2.3-RC4-DIY-source.zip) verfügbar. Wir haben die Erkennung am Rechner geprüft. Der Gerätetest steht aus.
+
 ## Related website
 
 [BitNeryvo project website](https://crystallwalletug.com/bitneryvo/)
