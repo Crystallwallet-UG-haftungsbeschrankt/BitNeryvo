@@ -1,5 +1,9 @@
 # Changelog
 
+## Windows apps · 0.1.0-rc2
+
+We provide Sparrow Export and PSBT Signer as two portable Windows x64 downloads. Each opens directly to its task after the startup notice. The notice and app windows open larger and adjust to the available screen space. [Downloads and instructions](docs/USER_NOTICE.md)
+
 ## Current firmware candidate · 1.2.3-RC3
 
 Our build `FW1.2.3-RC3-ReceiveQR-Single-USB-E9` displays a QR code for each derived receiving address. On 2 December 2026 we scanned addresses 0 through 4 on the signed wallet. All five scans matched the displayed address text. The image targets rollback epoch E9. See [firmware test results](docs/TESTING.md).

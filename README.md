@@ -17,7 +17,7 @@ Choose English or German on the device. Passphrase fields have an option to show
 
 Our current firmware candidate is **1.2.3-RC3** (`FW1.2.3-RC3-ReceiveQR-Single-USB-E9`). On our provisioned wallet we use signed USB firmware updates, Secure Boot and restricted debug access. Our [device tests](docs/TESTING.md) cover QR scans of receiving addresses 0 through 4. See the [security architecture](docs/SECURITY_ARCHITECTURE.md) for the signing and storage design.
 
-We publish our [Windows helper as Python source](docs/USER_NOTICE.md) alongside the enclosure files and documentation. A complete firmware source package, firmware binary and installer for factory-new boards are currently unavailable. See [build status](docs/BUILD.md), [installation](docs/INSTALLATION.md) and [release availability](docs/RELEASES.md).
+We provide [Windows downloads and source](docs/USER_NOTICE.md) for Sparrow Export and PSBT Signer alongside the enclosure files and documentation. A complete firmware source package, firmware binary and installer for factory-new boards are currently unavailable. See [build status](docs/BUILD.md), [installation](docs/INSTALLATION.md) and [release availability](docs/RELEASES.md).
 
 ## Print the enclosure
 

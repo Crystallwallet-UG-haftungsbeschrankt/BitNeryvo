@@ -2,7 +2,9 @@
 
 ## Current status
 
-Our current candidate is **1.2.3-RC3** (`FW1.2.3-RC3-ReceiveQR-Single-USB-E9`). We publish the [Windows helper source](USER_NOTICE.md), [case files](../hardware/case/README.md) and documentation. A complete firmware source package and firmware binaries are currently unavailable.
+Our current firmware candidate is **1.2.3-RC3** (`FW1.2.3-RC3-ReceiveQR-Single-USB-E9`). A complete firmware source package and firmware binaries are currently unavailable.
+
+**Windows apps 0.1.0-rc2** packages our Sparrow Export and PSBT Signer desktop apps. The [download guide](USER_NOTICE.md) covers extraction, checksum verification and using each app. We publish the [Windows build recipe](../helpers/windows/packaging/BUILD.md) with the source.
 
 ## Download verification
 

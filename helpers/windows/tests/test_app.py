@@ -210,10 +210,10 @@ class AppTests(unittest.TestCase):
             self.assertEqual(main.main(["--mode", "export", "--watch", "--out-root",
                                         str(root)]), 0)
             consent.assert_called_once_with()
-            gui.assert_called_once_with("export", root, watch=True)
+            gui.assert_called_once_with("export", root, watch=True, standalone=False)
             gui.reset_mock()
             self.assertEqual(main.main(["--mode", "sign", "--out-root", str(root)]), 0)
-            gui.assert_called_once_with("sign", root, watch=False)
+            gui.assert_called_once_with("sign", root, watch=False, standalone=False)
             with self.assertRaises(SystemExit):
                 main.main(["--mode", "sign", "--watch"])
 
@@ -228,6 +228,22 @@ class AppTests(unittest.TestCase):
             self.assertEqual(consent.call_count, 3)  # No persisted acknowledgement.
             gui.assert_not_called()
             load.assert_not_called()
+
+    def test_desktop_entries_require_acknowledgement_and_lock_the_mode(self):
+        root = Path.cwd()
+        for mode in ("export", "sign"):
+            with self.subTest(mode=mode), mock.patch.object(
+                    main, "single_instance", return_value=nullcontext()), mock.patch.object(
+                    main, "run_gui") as gui, mock.patch.object(
+                    main, "show_notice", side_effect=[False, True]):
+                self.assertEqual(main.desktop_main(mode, ["--out-root", str(root)]), 1)
+                gui.assert_not_called()
+                self.assertEqual(main.desktop_main(mode, ["--out-root", str(root)]), 0)
+                gui.assert_called_once_with(mode, root, watch=False, standalone=True)
+                with self.assertRaises(SystemExit):
+                    main.desktop_main(mode, ["--mode", "sign"])
+                with self.assertRaises(SystemExit):
+                    main.desktop_main(mode, ["--watch"])
 
     def test_notice_copy_covers_both_languages_and_security_limits(self):
         for copy in (notice.NOTICE_DE, notice.NOTICE_EN):

@@ -1,10 +1,19 @@
-# Windows helper
+# Windows apps for Sparrow
 
-We provide the [Windows helper as Python source](../helpers/windows). It receives a watch-only account for Sparrow and transfers a partially signed Bitcoin transaction (PSBT) to BitNeryvo for review.
+We provide two portable apps for 64-bit Windows. Download the ZIP for the task you want from the [Windows apps release](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v0.1.0-rc2-windows-helpers).
+
+| App | Open after extracting the entire ZIP | What it does |
+| --- | --- | --- |
+| Sparrow Export | `BitNeryvo-Sparrow-Export.exe` | Receives a watch-only account over USB after you approve the export on your wallet. |
+| PSBT Signer | `BitNeryvo-PSBT-Signer.exe` | Sends an unsigned Bitcoin transaction to the wallet for review and checks the signatures it returns. |
+
+Keep the EXE, `_internal` and `licenses` together. Double-click the EXE in File Explorer to open the graphical interface. You can also create a desktop shortcut to the EXE. Close one app before opening the other. We include the Python runtime, so you can run either app as a regular Windows user.
+
+The ZIP files have SHA-256 checksums on the release page. In PowerShell, run `Get-FileHash .\BitNeryvo-Sparrow-Export-Windows-x64.zip` or `Get-FileHash .\BitNeryvo-PSBT-Signer-Windows-x64.zip` and compare the result for that filename. The executables in this preview have no Authenticode publisher signature. Windows may show an unknown-publisher warning.
 
 ## Run from source
 
-Use 64-bit Windows with Python 3.14 and Tcl/Tk installed. We tested on Python 3.14.10. From the repository root, run these commands in PowerShell. The installation downloads the pinned build tool and two runtime packages.
+Our [source implementation](../helpers/windows) also provides both workflows in one window. Use 64-bit Windows with Python 3.14 and Tcl/Tk installed. We tested on Python 3.14.10. From the repository root, run these commands in PowerShell. The installation downloads the pinned build tool and two runtime packages.
 
 ```powershell
 cd helpers/windows

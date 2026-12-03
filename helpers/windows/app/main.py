@@ -27,6 +27,7 @@ if __package__:
     from .instance import AlreadyRunning, single_instance
     from .notice import show_notice
     from .settings import load_output_root, save_output_root
+    from .window import configure_window
 else:  # PyInstaller can use this file directly as its entry script.
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     from app import backend
@@ -34,6 +35,7 @@ else:  # PyInstaller can use this file directly as its entry script.
     from app.instance import AlreadyRunning, single_instance
     from app.notice import show_notice
     from app.settings import load_output_root, save_output_root
+    from app.window import configure_window
 
 
 def _open_folder(path: Path) -> None:
@@ -75,24 +77,30 @@ def self_test() -> None:
         raise RuntimeError("altered PSBT signature accepted")
 
 
-def run_gui(mode: str, output_root: Path, *, watch: bool = False) -> None:
+def run_gui(mode: str, output_root: Path, *, watch: bool = False, standalone: bool = False) -> None:
     import tkinter as tk
     from tkinter import filedialog, messagebox, ttk
 
     root = tk.Tk()
-    root.title("BitNeryvo PC-Helfer")
-    root.geometry("760x560")
-    root.minsize(680, 500)
+    title = "BitNeryvo PC-Helfer"
+    description = "Öffentliche Kontodaten empfangen oder eine PSBT am Wallet signieren."
+    if standalone:
+        if mode == "export":
+            title = "BitNeryvo – Sparrow Export"
+            description = "Öffentliche Kontodaten über USB empfangen und in Sparrow importieren."
+        else:
+            title = "BitNeryvo – PSBT Signer"
+            description = "Eine Transaktion aus Sparrow am Wallet prüfen und zur Signierung freigeben."
+    root.title(title)
+    wrap_width = configure_window(root)
     controller = Controller(output_root)
     export_folder = None
     sign_folder = None
 
     outer = ttk.Frame(root, padding=16)
     outer.pack(fill="both", expand=True)
-    ttk.Label(outer, text="BitNeryvo PC-Helfer", font=("Segoe UI", 17, "bold")).pack(anchor="w")
-    ttk.Label(outer, text="Öffentliche Kontodaten empfangen oder eine PSBT lokal signieren. "
-              "Sparrow bleibt unverändert; keine Transaktion wird ins Bitcoin-Netz gesendet.",
-              wraplength=690).pack(anchor="w", pady=(3, 12))
+    ttk.Label(outer, text=title, font=("Segoe UI", 21, "bold")).pack(anchor="w")
+    ttk.Label(outer, text=description, wraplength=wrap_width).pack(anchor="w", pady=(3, 12))
 
     folder_row = ttk.Frame(outer)
     folder_row.pack(fill="x", pady=(0, 10))
@@ -121,8 +129,10 @@ def run_gui(mode: str, output_root: Path, *, watch: bool = False) -> None:
     tabs = ttk.Notebook(outer)
     tabs.pack(fill="both", expand=True)
     export_tab, sign_tab = ttk.Frame(tabs, padding=15), ttk.Frame(tabs, padding=15)
-    tabs.add(export_tab, text="XPub empfangen")
-    tabs.add(sign_tab, text="PSBT signieren")
+    if not standalone or mode == "export":
+        tabs.add(export_tab, text="XPub empfangen")
+    if not standalone or mode == "sign":
+        tabs.add(sign_tab, text="PSBT signieren")
     tabs.select(sign_tab if mode == "sign" else export_tab)
 
     ttk.Label(export_tab, text="1. XPub-Empfang starten.\n"
@@ -130,9 +140,9 @@ def run_gui(mode: str, output_root: Path, *, watch: bool = False) -> None:
               "3. Nach dem Empfang den angezeigten Ordner öffnen. Dort liegen die "
               "Sparrow-Datei und die öffentlichen Einfügewerte.\n"
               "4. Gerät vor einem weiteren Export abziehen und neu verbinden.",
-              justify="left", wraplength=650).pack(anchor="w", pady=(0, 15))
+              justify="left", wraplength=wrap_width).pack(anchor="w", pady=(0, 15))
     export_status = tk.StringVar(value="Empfang aus. Keine Geräteverbindung aktiv.")
-    ttk.Label(export_tab, textvariable=export_status, wraplength=650).pack(anchor="w", pady=8)
+    ttk.Label(export_tab, textvariable=export_status, wraplength=wrap_width).pack(anchor="w", pady=8)
     last_export_var = tk.StringVar(value="Letzter Export: noch keiner angezeigt.")
     ttk.Label(export_tab, textvariable=last_export_var).pack(anchor="w", pady=3)
     export_buttons = ttk.Frame(export_tab)
@@ -159,7 +169,7 @@ def run_gui(mode: str, output_root: Path, *, watch: bool = False) -> None:
               "Signaturprüfung gespeichert. Sie wird nicht automatisch gesendet.\n"
               "PC-Abbruch nach der Übertragung beendet die Prüfung am Gerät nicht: "
               "gegebenenfalls dort ebenfalls abbrechen.",
-              justify="left", wraplength=650).pack(anchor="w", pady=(0, 13))
+              justify="left", wraplength=wrap_width).pack(anchor="w", pady=(0, 13))
     source_var = tk.StringVar()
     file_row = ttk.Frame(sign_tab)
     file_row.pack(fill="x", pady=5)
@@ -175,7 +185,7 @@ def run_gui(mode: str, output_root: Path, *, watch: bool = False) -> None:
 
     ttk.Button(file_row, text="PSBT-Datei auswählen", command=choose_psbt).pack(side="left", padx=8)
     sign_status = tk.StringVar(value="Keine Signierung aktiv.")
-    ttk.Label(sign_tab, textvariable=sign_status, wraplength=650).pack(anchor="w", pady=8)
+    ttk.Label(sign_tab, textvariable=sign_status, wraplength=wrap_width).pack(anchor="w", pady=8)
     sign_buttons = ttk.Frame(sign_tab)
     sign_buttons.pack(anchor="w", pady=8)
 
@@ -195,7 +205,7 @@ def run_gui(mode: str, output_root: Path, *, watch: bool = False) -> None:
     ttk.Button(sign_tab, text="Ergebnisordner öffnen", command=open_sign).pack(anchor="w", pady=10)
 
     ttk.Label(outer, text="Keine PIN- oder Seed-Eingabe. Keine automatische Freigabe, "
-              "Netzwerkverbindung oder Bitcoin-Übertragung.", wraplength=690).pack(
+              "Netzwerkverbindung oder Bitcoin-Übertragung.", wraplength=wrap_width).pack(
         anchor="w", pady=(10, 0))
 
     def refresh():
@@ -236,11 +246,21 @@ def run_gui(mode: str, output_root: Path, *, watch: bool = False) -> None:
     root.mainloop()
 
 
-def main(argv: list[str] | None = None) -> int:
+def desktop_main(mode: str, argv: list[str] | None = None) -> int:
+    """Open one desktop app with its dedicated device workflow."""
+    if mode not in ("export", "sign"):
+        raise ValueError("unknown desktop app")
+    return main(argv, desktop_mode=mode)
+
+
+def main(argv: list[str] | None = None, *, desktop_mode: str | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", choices=("export", "sign"), default="export")
-    parser.add_argument("--watch", action="store_true",
-                        help="start BNV1 receiving after opening the export GUI")
+    if desktop_mode is None:
+        parser.add_argument("--mode", choices=("export", "sign"), default="export")
+        parser.add_argument("--watch", action="store_true",
+                            help="start BNV1 receiving after opening the export GUI")
+    else:
+        parser.set_defaults(mode=desktop_mode, watch=False)
     parser.add_argument("--self-test", action="store_true",
                         help="check bundled imports without GUI or hardware")
     parser.add_argument("--out-root", type=Path, help="override saved output location")
@@ -262,14 +282,15 @@ def main(argv: list[str] | None = None) -> int:
         with single_instance():
             if not show_notice():
                 return 1
-            run_gui(args.mode, args.out_root or load_output_root(), watch=args.watch)
+            run_gui(args.mode, args.out_root or load_output_root(), watch=args.watch,
+                    standalone=desktop_mode is not None)
     except AlreadyRunning:
         import tkinter as tk
         from tkinter import messagebox
         dialog = tk.Tk()
         dialog.withdraw()
-        messagebox.showinfo("BitNeryvo", "BitNeryvo PC-Helfer läuft bereits. "
-                            "Bitte das vorhandene Fenster verwenden.")
+        messagebox.showinfo("BitNeryvo", "Ein BitNeryvo-Helfer ist bereits geöffnet. "
+                            "Bitte dieses Fenster zuerst schließen, um den anderen Helfer zu öffnen.")
         dialog.destroy()
         return 1
     return 0

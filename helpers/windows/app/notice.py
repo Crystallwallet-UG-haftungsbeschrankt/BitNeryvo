@@ -4,6 +4,10 @@
 
 from __future__ import annotations
 
+import sys
+
+from .window import configure_window
+
 
 NOTICE_DE = (
     "Wir entwickeln BitNeryvo als DIY-Bitcoin-Wallet. Hardware, Firmware und "
@@ -37,29 +41,46 @@ def show_notice() -> bool:
 
     root = tk.Tk()
     root.title("BitNeryvo – Hinweise / Notice")
-    root.geometry("800x680")
-    root.minsize(650, 540)
+    configure_window(root)
     accepted = False
     acknowledged = tk.BooleanVar(master=root, value=False)
 
     outer = ttk.Frame(root, padding=16)
     outer.pack(fill="both", expand=True)
     ttk.Label(outer, text="Hinweise vor der Nutzung / Notice before use",
-              font=("Segoe UI", 15, "bold")).pack(anchor="w", pady=(0, 10))
+              font=("Segoe UI", 19, "bold")).pack(anchor="w", pady=(0, 10))
 
     body = ttk.Frame(outer)
     body.pack(fill="both", expand=True)
-    text = tk.Text(body, wrap="word", padx=12, pady=10, font=("Segoe UI", 10))
+    text = tk.Text(body, wrap="word", padx=12, pady=10, font="TkDefaultFont")
     scrollbar = ttk.Scrollbar(body, orient="vertical", command=text.yview)
     text.configure(yscrollcommand=scrollbar.set)
     text.pack(side="left", fill="both", expand=True)
     scrollbar.pack(side="right", fill="y")
-    text.insert("end", "DEUTSCH\n\n" + NOTICE_DE + "\n\nENGLISH\n\n" + NOTICE_EN)
+    de, en = NOTICE_DE, NOTICE_EN
+    label = "Ich habe die Hinweise zur Kenntnis genommen. / I acknowledge the notice."
+    if getattr(sys, "frozen", False):
+        de += ("\n\nMicrosoft-Laufzeit. Für die mitgelieferten Microsoft-Komponenten gelten "
+               "die Windows-Bedingungen im Ordner licenses. Belassen Sie alle Schutzvermerke, "
+               "verwenden Sie Microsoft-Marken weder im Programmnamen noch in einer Weise, "
+               "die eine Empfehlung durch Microsoft nahelegt, und geben Sie "
+               "die Komponenten nur für Microsoft-Plattformen weiter. Verwenden Sie sie nicht "
+               "in schädlicher, täuschender oder rechtswidriger Software. Verpflichten Sie bei "
+               "Weitergabe Ihre Empfänger auf dieselben Schutzbedingungen.")
+        en += ("\n\nMicrosoft runtime. The Windows terms in the licenses folder apply to the "
+               "bundled Microsoft components. Retain all proprietary notices, avoid using "
+               "Microsoft marks in program names or implying endorsement, and distribute the "
+               "components only for Microsoft platforms. Do not include them in malicious, "
+               "deceptive or unlawful software. Require recipients to agree to the same "
+               "protections if you redistribute them.")
+        label = ("Risiken zur Kenntnis genommen. Microsoft-Laufzeitbedingungen akzeptiert.\n"
+                 "I acknowledge the risks and accept the Microsoft runtime terms.")
+    text.insert("end", "DEUTSCH\n\n" + de + "\n\nENGLISH\n\n" + en)
     text.configure(state="disabled")
 
     checkbox = ttk.Checkbutton(
         outer,
-        text="Ich habe die Hinweise zur Kenntnis genommen. / I acknowledge the notice.",
+        text=label,
         variable=acknowledged,
     )
     checkbox.pack(anchor="w", pady=(12, 8))
