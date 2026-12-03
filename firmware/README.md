@@ -15,6 +15,6 @@ We read the individual chip identifier from each compatible RP2350B in our DIY p
 
 From this directory, run `python source/tests/run_tests.py`. Use Python 3 and a C11 compiler (GCC, Clang or Visual Studio C tools). These tests run on your computer.
 
-We built `FW1.2.3-RC4-ReceiveQR-DIY-Single-USB-DEV` for the RP2350. This source package includes our wallet logic, device profile, USB and microSD code, and portable tests. The tagged RC4 source archive supports code review and host testing. A full device build also requires generated display assets and platform startup files absent from that archive. Our [three original interface images](../artwork/interface/README.md) are available separately as PNGs.
+The [RC4 DIY build guide](../docs/BUILD.md) explains how to build `FW1.2.3-RC4-ReceiveQR-DIY-Single-USB-DEV` from these sources. The build combines the Secure wallet, its Nonsecure USB service, microSD export and display data. Our [three original interface images](../artwork/interface/README.md) are included. The build uses a separate copy of the Sparrow icon from the upstream project.
 
 Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS licenses our original code, including our microSD export implementation, under Apache-2.0. The Trezor components, FatFs, QR encoder, font data and board driver retain their respective notices. See the [component licences](THIRD-PARTY-NOTICES.md).

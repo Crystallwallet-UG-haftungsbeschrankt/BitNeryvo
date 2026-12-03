@@ -4,14 +4,13 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-/* Bring-up only: unsigned RAM image, no keys, no signing service, no NS USB.
+/* Secure-side initialisation and diagnostics for the isolated Nonsecure USB service.
  * Call init once on core 0, from privileged Secure Thread mode.
  * Keep DMA/PIO/core 1 unused after init. Do not use the normal multicore API.
  */
 #define BW_TZ_BENIGN_RESULT UINT32_C(0x5a)
 bool bw_tz_init(void);
 uint32_t bw_tz_benign_probe(void);
-void bw_tz_attack_probe(void);
 
 /* Live register validation, not a hardware certification. */
 bool bw_tz_readback_ok(void);
@@ -67,14 +66,9 @@ extern volatile uint32_t bw_tz_diag_fpccr;
 extern volatile uint32_t bw_tz_diag_ns_msp;
 extern volatile uint32_t bw_tz_diag_control;
 
-/* Public test diagnostics only. An arbitrary fault is NOT a successful test.
- * attack_blocked is true only for an armed canary test with AUVIOL and valid
- * matching SFAR, after the benign cross-world call has returned successfully.
- */
+/* SecureFault status and address captured for the stop screen. */
 extern volatile uint32_t bw_tz_last_sfsr;
 extern volatile uint32_t bw_tz_last_sfar;
-extern volatile bool bw_tz_attack_blocked;
-extern volatile bool bw_tz_unexpected_return;
 
 /* Application callback: exception context, must not return or wait for USB,
  * interrupts, DMA, locks held by interrupted code, or sleep timer callbacks.
