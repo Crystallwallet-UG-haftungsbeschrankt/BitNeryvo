@@ -2,7 +2,12 @@
 
 ## Supported reference module
 
-Our firmware targets the separately purchased **Waveshare RP2350-Touch-LCD-3.5**, using RP2350B and 16 MiB flash as specified by `board/bitneryvo_touch_lab.h`. Product markings and revisions can vary; check the module and pin assignment before assembly. Compatibility with every commercial revision has not been established. See the [manufacturer reference](https://www.waveshare.com/wiki/RP2350-Touch-LCD-3.5).
+We use the **Waveshare RP2350-Touch-LCD-3.5** in our printed enclosure. Order the **standard version without case or camera**, Waveshare SKU **33894**. It has a 3.5-inch 320 × 480 touchscreen, an RP2350B and 16 MiB of flash. Check the module marking before assembly. [Manufacturer specifications](https://docs.waveshare.com/RP2350-Touch-LCD-3.5)
+
+| Where to order | Module |
+| --- | --- |
+| [Waveshare official store](https://www.waveshare.com/product/rp2350-touch-lcd-3.5.htm) | Select **Standard Ver** (SKU **33894**). |
+| [Amazon.de](https://www.amazon.de/dp/B0GQFWFBKP) | Standard module, ASIN **B0GQFWFBKP**. |
 
 The Waveshare module is the manufacturer's design. The documented USB connection requires a data cable; charge-only cables do not carry data. The confirmed hardware description does not specify a battery, additional soldering or wiring, screw type or length, or a qualified print material and profile. Do not infer these from the enclosure files.
 

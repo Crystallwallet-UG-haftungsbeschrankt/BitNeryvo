@@ -2,6 +2,8 @@
 
 We develop BitNeryvo at **Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS**. Our firmware runs on the Waveshare RP2350-Touch-LCD-3.5 touch module. We keep transaction approval on the device and use Sparrow on the host computer.
 
+[Order the reference module from Waveshare or Amazon.de](docs/HARDWARE.md#supported-reference-module)
+
 ## Using BitNeryvo
 
 | Task | On the device |
