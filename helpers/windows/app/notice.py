@@ -7,6 +7,7 @@ from __future__ import annotations
 import sys
 
 from .window import configure_window
+from .update_notices import load_online_enabled, save_online_enabled
 
 
 NOTICE_DE = (
@@ -41,9 +42,11 @@ def show_notice() -> bool:
 
     root = tk.Tk()
     root.title("BitNeryvo – Hinweise / Notice")
-    configure_window(root)
+    wrap_width = configure_window(root)
     accepted = False
     acknowledged = tk.BooleanVar(master=root, value=False)
+    saved_online = load_online_enabled()
+    online = tk.BooleanVar(master=root, value=saved_online)
 
     outer = ttk.Frame(root, padding=16)
     outer.pack(fill="both", expand=True)
@@ -84,6 +87,15 @@ def show_notice() -> bool:
         variable=acknowledged,
     )
     checkbox.pack(anchor="w", pady=(12, 8))
+    ttk.Label(outer, text=(
+        "Optional: Der Helfer kann einen festen öffentlichen Versionsfeed bei GitHub abrufen. "
+        "GitHub erhält dabei die technische Verbindungsadresse, aber keine Wallet- oder USB-Daten. "
+        "Es wird keine App-Datei heruntergeladen oder installiert. Jederzeit abschaltbar.\n"
+        "Optional: the helper can check a fixed public version feed at GitHub. GitHub receives "
+        "the connection address, but no wallet or USB data. No app file is downloaded or installed. "
+        "You can turn this off anytime."), wraplength=wrap_width).pack(anchor="w", pady=(0, 5))
+    ttk.Checkbutton(outer, text="Online-Prüfung erlauben / Allow online checks",
+                    variable=online).pack(anchor="w", pady=(0, 8))
     buttons = ttk.Frame(outer)
     buttons.pack(anchor="e")
 
@@ -93,6 +105,12 @@ def show_notice() -> bool:
     def continue_to_helper() -> None:
         nonlocal accepted
         if acknowledged.get():
+            if online.get() != saved_online:
+                try:
+                    save_online_enabled(online.get())
+                except OSError:
+                    # The app still opens in the previously saved mode.
+                    online.set(saved_online)
             accepted = True
             root.destroy()
 

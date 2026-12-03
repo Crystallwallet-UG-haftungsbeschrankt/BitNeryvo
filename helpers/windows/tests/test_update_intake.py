@@ -61,6 +61,8 @@ class IntakeTests(unittest.TestCase):
     def test_gui_has_disabled_install_action(self):
         import tkinter as tk
         from tkinter import ttk
+        import sys
+        from types import SimpleNamespace
 
         observed = []
 
@@ -72,13 +74,19 @@ class IntakeTests(unittest.TestCase):
                 stack.extend(widget.winfo_children())
                 if isinstance(widget, ttk.Button):
                     buttons.append(widget)
-            install = next(button for button in buttons if button.cget("text") == "Übertragung bestätigen / Confirm transfer")
+            install = next(button for button in buttons if button.cget("text") == "4 · Übertragung bestätigen")
             self.assertTrue(install.instate(["disabled"]))
             self.assertIn("Firmware-Update", root.title())
             observed.append(root.winfo_geometry())
             root.destroy()
 
-        with mock.patch.object(tk.Tk, "mainloop", inspect_window):
+        def fake_notice(parent, component, language):
+            self.assertEqual((component, language), ("firmware", "de"))
+            return SimpleNamespace(frame=ttk.Frame(parent), set_language=lambda _lang: None,
+                                   start=lambda: None)
+
+        with mock.patch.dict(sys.modules, {"app.update_notices": SimpleNamespace(install_update_notice=fake_notice)}), \
+             mock.patch.object(tk.Tk, "mainloop", inspect_window):
             update_main.run_gui(backend=object(), transport_factory=lambda: object())
         self.assertEqual(len(observed), 1)
 

@@ -23,7 +23,7 @@ HERE = Path(__file__).resolve().parent
 HELPER = HERE.parent
 APP = HELPER / "app"
 REPO = HERE.parents[2]
-VERSION = "0.1.0-rc2"
+VERSION = "0.1.0-rc3"
 APPS = (
     ("BitNeryvo-Sparrow-Export", "export_launcher.py"),
     ("BitNeryvo-PSBT-Signer", "sign_launcher.py"),

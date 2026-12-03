@@ -6,6 +6,14 @@ We provide BitNeryvo through **Crystallwallet UG (haftungsbeschränkt)**. Compan
 
 German law limits advance exclusions of liability, including under [section 276(3) BGB](https://www.gesetze-im-internet.de/bgb/__276.html), and regulates standard terms under [sections 307](https://www.gesetze-im-internet.de/bgb/__307.html) and [309, point 7 BGB](https://www.gesetze-im-internet.de/bgb/__309.html).
 
+## Downloads and safety information
+
+Our RC4 firmware is an update for a compatible, provisioned Waveshare module. Our Windows tools run on the host computer. We identify the provider, firmware version, hardware profile and installation risks in the download information. For Germany, our firmware package includes instructions and safety information in German as well as English. The European Commission's [product safety guidelines, section 2.1](https://eur-lex.europa.eu/eli/C/2025/6233/oj/eng) cover apps and software. Where the General Product Safety Regulation applies, [section 6 ProdSG](https://www.gesetze-im-internet.de/prodsg_2021/__6.html) sets German-language requirements.
+
+## Optional Windows version checks
+
+Enabling version notices lets the desktop helper request our public version list from GitHub. GitHub receives the connection IP address, request time and app version. The switch is stored on the computer and can be turned off in the app. We link to the [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) in our [Windows instructions](USER_NOTICE.md).
+
 ## Product liability
 
 [Directive (EU) 2024/2853 on liability for defective products](https://eur-lex.europa.eu/eli/dir/2024/2853/oj) includes software and certain digital manufacturing files within its scope. Its rules and exceptions depend on the product, its supply and the parties' roles; free availability alone does not determine the result.

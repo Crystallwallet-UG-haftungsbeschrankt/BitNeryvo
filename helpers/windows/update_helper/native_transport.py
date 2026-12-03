@@ -20,8 +20,8 @@ from .backend_core import (DeviceSnapshot,UpdateError,VerifiedPackage,need,regul
 from .public_rom_readonly import WinUsbPicoboot
 
 PINS={
-    'picotool-reader.exe':'7c1bf5b49b3b1c3b8094ca300c9aac45d15d205adbc54fcc6d6d209f6f69e60d',
-    'picotool-protected-writer.exe':'6f00f051611c1acc6877512d7db6d22131c106bac3db42813768570ce2dc6a91',
+    'picotool-reader.exe':'cc6024ab4b75279c2079f74cab2a351df75659ecf7e605cc136f0ec14351ca19',
+    'picotool-protected-writer.exe':'875c9407e2b2cdddd77573fcc85bb6f5996fecf238fcf377bb4a98df942d33f5',
 }
 
 

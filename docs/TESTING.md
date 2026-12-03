@@ -2,7 +2,7 @@
 
 ## 1.2.3-RC4 DIY
 
-We tested the DIY chip policy with two distinct, simulated chip identifiers. Both passed. The test rejected zero and all-ones identifiers, an incomplete ROM response, incorrect response flags and a modified partition layout. In the reference profile the same two unlisted identifiers were rejected. Physical acceptance of the RC4 DIY profile is outstanding.
+We tested the DIY chip policy with two distinct, simulated chip identifiers. Both passed. The test rejected zero and all-ones identifiers, an incomplete ROM response, incorrect response flags and a modified partition layout. In the reference profile the same two unlisted identifiers were rejected. On 3 December 2026 we installed the production-signed RC4/E10 image on our provisioned reference wallet and verified all 1,040,384 bytes of its firmware area by USB readback. The signed UF2 has SHA-256 `eb2515454946a616e275c4be43ea5882f94b12cb9b9e30656c4b3c64ba4b788f`. We then started the wallet normally and checked that the firmware ran normally on the device. E10 is the image’s target. We did not independently read the hardware rollback counter after startup.
 
 We cross-compiled `FW1.2.3-RC4-ReceiveQR-DIY-Single-USB-DEV` for the RP2350. The compiler output (raw ELF) has SHA-256 `01c61d1272661bcaa6f7c7987f2fd18a2ebede3e6aaf76225c72939aba1c2e96`. The built image contains the RC4 DIY label. Configuration checks rejected combinations with PRESTAGE and the R5 A/B layout.
 

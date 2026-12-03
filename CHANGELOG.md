@@ -2,7 +2,11 @@
 
 ## DIY firmware · 1.2.3-RC4
 
-We read the individual chip identifier from the RP2350 ROM. The DIY profile accepts valid identifiers on compatible, provisioned boards. It checks the board, flash layout and security settings before opening the persistent vault. [DIY source and tests](firmware/README.md)
+We read the individual chip identifier from the RP2350 ROM. The DIY profile accepts valid identifiers on compatible, provisioned boards. It checks the board, flash layout and security settings before opening the persistent vault. [Signed RC4/E10 firmware](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4) · [DIY source and tests](firmware/README.md)
+
+## Windows apps · 0.1.0-rc3
+
+Our three portable helpers show optional version and security notices with a link to the official GitHub release. The firmware updater guides you through selecting the signed UF2, checking the connected board and confirming the transfer. [Downloads and instructions](docs/USER_NOTICE.md)
 
 ## Windows apps · 0.1.0-rc2
 

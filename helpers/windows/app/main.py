@@ -26,6 +26,7 @@ if __package__:
     from .controller import Controller
     from .instance import AlreadyRunning, single_instance
     from .notice import show_notice
+    from .update_notices import install_update_notice
     from .settings import load_output_root, save_output_root
     from .window import configure_window
 else:  # PyInstaller can use this file directly as its entry script.
@@ -34,6 +35,7 @@ else:  # PyInstaller can use this file directly as its entry script.
     from app.controller import Controller
     from app.instance import AlreadyRunning, single_instance
     from app.notice import show_notice
+    from app.update_notices import install_update_notice
     from app.settings import load_output_root, save_output_root
     from app.window import configure_window
 
@@ -101,6 +103,8 @@ def run_gui(mode: str, output_root: Path, *, watch: bool = False, standalone: bo
     outer.pack(fill="both", expand=True)
     ttk.Label(outer, text=title, font=("Segoe UI", 21, "bold")).pack(anchor="w")
     ttk.Label(outer, text=description, wraplength=wrap_width).pack(anchor="w", pady=(3, 12))
+    update_notice = install_update_notice(outer, "export" if mode == "export" else "psbt")
+    update_notice.frame.pack(fill="x", pady=(0, 10))
 
     folder_row = ttk.Frame(outer)
     folder_row.pack(fill="x", pady=(0, 10))
@@ -204,8 +208,8 @@ def run_gui(mode: str, output_root: Path, *, watch: bool = False, standalone: bo
 
     ttk.Button(sign_tab, text="Ergebnisordner öffnen", command=open_sign).pack(anchor="w", pady=10)
 
-    ttk.Label(outer, text="Keine PIN- oder Seed-Eingabe. Keine automatische Freigabe, "
-              "Netzwerkverbindung oder Bitcoin-Übertragung.", wraplength=wrap_width).pack(
+    ttk.Label(outer, text="Keine PIN- oder Seed-Eingabe. Keine automatische Freigabe "
+              "oder Bitcoin-Übertragung. Online-Prüfung nur, wenn eingeschaltet.", wraplength=wrap_width).pack(
         anchor="w", pady=(10, 0))
 
     def refresh():
@@ -241,6 +245,7 @@ def run_gui(mode: str, output_root: Path, *, watch: bool = False, standalone: bo
 
     root.protocol("WM_DELETE_WINDOW", close)
     refresh()
+    root.after(0, update_notice.start)
     if watch:
         root.after(0, start_export)
     root.mainloop()

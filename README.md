@@ -19,9 +19,9 @@ Choose English or German on the device. Passphrase fields have an option to show
 
 Our **1.2.3-RC4 DIY** firmware reads the public chip identifier from each supported RP2350B. You can use the same firmware source for different boards. The protected wallet profile requires Secure Boot, locked debug access and the matching flash layout. See [installation and hardware requirements](docs/INSTALLATION.md).
 
-[**Download the 1.2.3-RC4 DIY firmware sources (.zip)**](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc4-diy-source/BitNeryvo-1.2.3-RC4-DIY-source.zip) · [Browse the source and tests](firmware/README.md)
+[**Download signed RC4/E10 firmware**](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4) · [**Download the 1.2.3-RC4 DIY firmware sources (.zip)**](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc4-diy-source/BitNeryvo-1.2.3-RC4-DIY-source.zip) · [Browse the source and tests](firmware/README.md)
 
-The download contains code for review and host testing. Our [device test results](docs/TESTING.md) identify the signed reference build used for the five receive-QR scans. We also provide [Windows downloads and source](docs/USER_NOTICE.md) for Sparrow Export and PSBT Signer.
+The download contains code for review and host testing. Our [device test results](docs/TESTING.md) identify the signed reference build used for the five receive-QR scans. We also provide [Windows downloads and source](docs/USER_NOTICE.md) for Firmware Update, Sparrow Export and PSBT Signer.
 
 ## Print the enclosure
 
@@ -37,7 +37,7 @@ We physically fit-tested both frames (R5 and R6) and both rear covers (R3 and R4
 
 ## Deutsch
 
-Wir entwickeln BitNeryvo als Bitcoin-Signiergerät zum Selbstbau. **1.2.3-RC4 DIY** liest die individuelle Chipkennung kompatibler RP2350B-Module aus. Der Quellcode ist als [ZIP-Datei](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc4-diy-source/BitNeryvo-1.2.3-RC4-DIY-source.zip) verfügbar. Wir haben die Erkennung am Rechner geprüft. Der Gerätetest steht aus.
+Wir entwickeln BitNeryvo als Bitcoin-Signiergerät zum Selbstbau. **1.2.3-RC4 DIY** liest die individuelle Chipkennung kompatibler RP2350B-Module aus. [Signierte RC4-Firmware und Installationshinweise](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4). Der Quellcode ist als [ZIP-Datei](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc4-diy-source/BitNeryvo-1.2.3-RC4-DIY-source.zip) verfügbar. Wir haben die Chiperkennung am Rechner getestet und die signierte RC4 auf unserem Referenzgerät installiert. Beim Zurücklesen stimmte der gesamte Firmwarebereich überein. Anschließend startete das Wallet normal.
 
 ## Related website
 

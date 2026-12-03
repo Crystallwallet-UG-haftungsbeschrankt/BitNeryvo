@@ -23,8 +23,8 @@ REPO = HERE.parents[2]
 NAME = "BitNeryvo-Firmware-Update"
 CRYPTO_VERSIONS = {"cryptography": "46.0.3", "cffi": "2.1.1", "pycparser": "3.12"}
 NATIVE_PINS = {
-    "picotool-reader.exe": "7c1bf5b49b3b1c3b8094ca300c9aac45d15d205adbc54fcc6d6d209f6f69e60d",
-    "picotool-protected-writer.exe": "6f00f051611c1acc6877512d7db6d22131c106bac3db42813768570ce2dc6a91",
+    "picotool-reader.exe": "cc6024ab4b75279c2079f74cab2a351df75659ecf7e605cc136f0ec14351ca19",
+    "picotool-protected-writer.exe": "875c9407e2b2cdddd77573fcc85bb6f5996fecf238fcf377bb4a98df942d33f5",
 }
 
 
@@ -47,7 +47,8 @@ def build(output: Path, *, local_reader: Path | None = None,
                 target = stage / folder / source.relative_to(HELPER / folder)
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source, target)
-        for filename in ("__init__.py", "notice.py", "window.py"):
+        for filename in ("__init__.py", "notice.py", "window.py",
+                         "settings.py", "update_notices.py"):
             target = stage / "app" / filename
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(HELPER / "app" / filename, target)
@@ -98,7 +99,7 @@ def build(output: Path, *, local_reader: Path | None = None,
             if not copied:
                 raise RuntimeError("Missing cryptographic runtime licence: " + package_name)
         (package / "BUILD-INFO.json").write_text(json.dumps({
-            "name": NAME, "version": "0.1.0-rc4-preview", "published": False,
+            "name": NAME, "version": "0.1.0-rc3", "published": False,
             "codesigned": False, "native_updater_bundled": bool(native_files),
             "local_only_redistribution_review_required": bool(native_files),
             "update_requires_signed_release_and_live_device_checks": True,

@@ -1,12 +1,16 @@
 # Releases and verification
 
-## Current status
+## Current downloads
+
+**[Signed BitNeryvo 1.2.3-RC4 DIY (E10)](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4)** updates compatible, provisioned Waveshare modules over USB. Extract the firmware ZIP. Open the Windows updater and select `C-PRODUCTION.signed.uf2`. A first normal start can permanently raise the minimum rollback level to E10.
 
 **[BitNeryvo 1.2.3-RC4 DIY firmware sources](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4-diy-source)** contains the published sources, licence notices and portable tests. We publish the SHA-256 digest alongside the archive. Our [build guide](BUILD.md) describes the device-build inputs. Device results are listed by firmware version in our [test report](TESTING.md).
 
-**Windows apps 0.1.0-rc2** packages our Sparrow Export and PSBT Signer desktop apps. The [download guide](USER_NOTICE.md) covers extraction, checksum verification and using each app. We publish the [Windows build recipe](../helpers/windows/packaging/BUILD.md) with the source.
+**[Windows apps 0.1.0-rc3](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4)** include Firmware Update, Sparrow Export and PSBT Signer for Windows x64. With online checks enabled, each app shows available updates and links to our GitHub release. Download and extract the ZIP for the app you use. Our [Windows guide](USER_NOTICE.md) covers each app and checksum verification. The [firmware updater](../helpers/windows/packaging/UPDATE-CHECK.md) verifies the signed RC4/E10 image and compares the complete firmware area after transfer. Its ZIP includes the corresponding sources and relinking materials for the native USB tools.
 
-Our [Windows firmware updater](../helpers/windows/packaging/UPDATE-CHECK.md) checks signed RC4/E10 images, verifies the connected wallet and confirms the transfer by reading back the complete firmware area.
+## Publishing Windows version notices
+
+Publish the app ZIP and its checksum on our GitHub release before changing `releases/windows-updates.json` on `main`. Each entry refers to one Windows application. Use `firmware` for Firmware Update, `export` for Sparrow Export and `psbt` for PSBT Signer. Set `latest` to the app version and `release_tag` to the GitHub tag that contains its ZIP. Increase `minimum_safe` only when a security fix requires older installations to update. The initial value `0.0.0` means no mandatory minimum has been declared. Each app builds the release link from our repository name and the tag.
 
 ## Download verification
 
