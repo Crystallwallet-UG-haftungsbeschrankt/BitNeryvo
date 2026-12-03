@@ -12,9 +12,11 @@ Attribution: **BitNeryvo Case – Crystallwallet UG (haftungsbeschränkt) · TED
 
 Our firmware contributions covered by the existing allocation use Apache-2.0, including our explicitly identified startup and update code. ROM code, SDK boot code and third-party components retain their own terms.
 
-We may distribute the Sparrow icon, TEDDYSOLUTIONS portrait and emblem embedded in our downloadable firmware. Standalone artwork and trademark use require separate permission.
+We license our [startup graphic, TEDDYSOLUTIONS portrait and emblem](../artwork/interface/README.md) under CC BY 4.0, including commercial reuse and adaptations. Credit **Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS**, link the licence, preserve the supplied notices and indicate changes. Trademark rights are separate.
 
-The CC BY 4.0 case grant does not grant trademark, patent, image, portrait, or endorsement rights. The BitNeryvo name and logo, manufacturer materials, and third-party imagery remain subject to their own rights. The separate community case reference retains its CC BY-SA 4.0 terms and is not included in our case package.
+Sparrow gave us permission to use its icon to identify **Sparrow Export** in our commercial wallet and to show that screen in product photos, on our website and in documentation. Separate distribution of the Sparrow logo as an image for other projects falls outside this permission.
+
+The CC BY 4.0 case grant does not grant trademark, patent, image, portrait, or endorsement rights. Manufacturer materials and third-party imagery retain their own terms. The separate community case reference retains its CC BY-SA 4.0 terms and is not included in our case package.
 
 If a distributed firmware package includes code under GPLv3, section 6 of the [GNU General Public License, version 3](https://www.gnu.org/licenses/gpl-3.0.html) may require corresponding source and, for a covered User Product, Installation Information. The [GCC Runtime Library Exception 3.1](https://www.gnu.org/licenses/gcc-exception-3.1.html) can affect how GCC runtime code is treated. The actual component and distribution must be assessed; these terms do not by themselves establish that the firmware as a whole is GPLv3.
 

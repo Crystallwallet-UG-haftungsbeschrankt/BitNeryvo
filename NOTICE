@@ -10,7 +10,8 @@ No ownership of third-party implementations, fonts, icons or CAD is claimed.
 The Windows helper includes a translation of the BIP 380 descriptor checksum
 algorithm by Pieter Wuille and Ava Chow. Its BSD 2-Clause terms appear in
 LICENSES/BSD-2-Clause.txt. Our case geometry uses CC BY 4.0 as described in
-hardware/case/LICENSING.md.
+hardware/case/LICENSING.md. Our three original interface images are available
+under CC BY 4.0 as described in artwork/interface/README.md.
 
 The software license does not grant general permission to use project or
 third-party trademarks, portraits, logos or other personality rights.

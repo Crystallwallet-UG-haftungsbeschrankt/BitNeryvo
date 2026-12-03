@@ -1,11 +1,17 @@
 # Copyright 2026 Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS
 # SPDX-License-Identifier: Apache-2.0
 import tempfile
+import hashlib
+import io
 import json
 import shutil
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
-from tools.check_repository import content_issues, path_issues, missing_links, ALLOWED_ADDRESSES, case_package_issues, ROOT
+from unittest import mock
+from tools.check_repository import (content_issues, path_issues, missing_links,
+                                    ALLOWED_ADDRESSES, APPROVED_ARTWORK_SHA256,
+                                    approved_artwork, case_package_issues, ROOT, run)
 
 class PublicationTests(unittest.TestCase):
     def test_detects_private_key_without_echo(self):
@@ -27,6 +33,48 @@ class PublicationTests(unittest.TestCase):
     def test_safe_paths_allowed(self):
         self.assertFalse(path_issues("docs/SECURITY_ARCHITECTURE.md"))
         self.assertFalse(path_issues(".env.example"))
+
+    def test_only_exact_artwork_paths_and_hashes_allowed(self):
+        names = ["artwork/interface/boot.png", "artwork/interface/portrait.png",
+                 "artwork/interface/emblem.png"]
+        self.assertEqual(set(names), set(APPROVED_ARTWORK_SHA256))
+        images = {name: b"\x89PNG\r\n\x1a\n" + bytes([i]) for i, name in enumerate(names)}
+        digests = {name: hashlib.sha256(data).hexdigest() for name, data in images.items()}
+        with mock.patch.dict(APPROVED_ARTWORK_SHA256, digests, clear=True):
+            for name, data in images.items():
+                self.assertTrue(path_issues(name))
+                self.assertTrue(approved_artwork(name, data))
+                self.assertFalse(approved_artwork(name, data + b"changed"))
+                self.assertFalse(approved_artwork("private/" + Path(name).name, data))
+                self.assertFalse(approved_artwork("artwork/interface/copy.png", data))
+            for name, other in zip(names, names[1:] + names[:1]):
+                self.assertFalse(approved_artwork(name, images[other]))
+        self.assertTrue(path_issues("artwork/interface/other.png"))
+        self.assertTrue(path_issues("firmware.bin"))
+
+    def test_history_checks_same_blob_at_each_path(self):
+        name = "artwork/interface/boot.png"
+        data = b"\x89PNG\r\n\x1a\nsynthetic"
+        tree = ("100644 blob 1234\t" + name + "\0"
+                "100644 blob 1234\tartwork/interface/copy.png\0").encode()
+        def fake_git(*args):
+            if args == ("ls-files", "-z", "--cached", "--others", "--exclude-standard"):
+                return b""
+            if args == ("rev-list", "--all"):
+                return b"abcd\n"
+            if args == ("ls-tree", "-r", "-z", "abcd"):
+                return tree
+            if args == ("cat-file", "blob", "1234"):
+                return data
+            raise AssertionError(args)
+        output = io.StringIO()
+        with mock.patch.dict(APPROVED_ARTWORK_SHA256, {name: hashlib.sha256(data).hexdigest()}, clear=True), \
+             mock.patch("tools.check_repository.git", side_effect=fake_git), \
+             mock.patch("tools.check_repository.case_package_issues", return_value=[]), \
+             redirect_stdout(output):
+            self.assertEqual(1, run(history=True))
+        self.assertIn("history:artwork/interface/copy.png", output.getvalue())
+        self.assertNotIn("FAIL history:" + name, output.getvalue())
 
     def test_links_and_escape(self):
         with tempfile.TemporaryDirectory() as tmp:
