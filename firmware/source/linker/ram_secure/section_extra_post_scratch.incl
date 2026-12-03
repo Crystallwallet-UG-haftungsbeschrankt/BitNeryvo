@@ -1,0 +1,51 @@
+SECTIONS
+{
+    .ns_probe ORIGIN(NS_CODE) : ALIGN(32)
+    {
+        __bw_ns_code_start = .;
+        KEEP(*(.ns_probe))
+        . = ALIGN(32);
+        __bw_ns_code_used_end = .;
+        . = ORIGIN(NS_CODE) + LENGTH(NS_CODE);
+    } > NS_CODE =0x00
+    __bw_ns_code_source = LOADADDR(.ns_probe);
+    .ns_stack ORIGIN(NS_STACK) (NOLOAD) : ALIGN(32)
+    {
+        __bw_ns_stack_bottom = .;
+        . += LENGTH(NS_STACK);
+        __bw_ns_stack_top = .;
+    } > NS_STACK
+    __bw_ns_code_limit = ORIGIN(NS_CODE) + LENGTH(NS_CODE) - 1;
+    __bw_ns_stack_limit = ORIGIN(NS_STACK) + LENGTH(NS_STACK) - 1;
+    .secure_ui_buffers ORIGIN(SECURE_UI) (NOLOAD) : ALIGN(32)
+    {
+        __bw_secure_ui_start = .;
+        KEEP(*(.secure_ui_buffers))
+        __bw_secure_ui_end = .;
+    } > SECURE_UI
+    /* Public PSBT input copy; separate lifetime from framebuffer wipes.
+     * Same existing SAU-default Secure SRAM, never a ROM load-map payload. */
+    .secure_psbt_input (NOLOAD) : ALIGN(32)
+    {
+        __bw_psbt_input_start = .;
+        KEEP(*(.bw_secure_psbt_input))
+        __bw_psbt_input_end = .;
+    } > SECURE_UI
+    .secure_transport ORIGIN(SECURE_TRANSPORT) (NOLOAD) : ALIGN(32)
+    {
+        __bw_transport_start = .;
+        KEEP(*(.bw_secure_sign_transport))
+        __bw_transport_end = .;
+    } > SECURE_TRANSPORT
+    ASSERT(__bw_ns_code_used_end > __bw_ns_code_start, "NS leaf missing")
+    ASSERT(SIZEOF(.ns_probe) == 0x1000, "NS page must be ROM-loaded in full")
+    ASSERT(__bw_ns_stack_top == 0x20042000, "Unexpected NS probe stack")
+    ASSERT(__bw_secure_ui_start == 0x2005c000, "Secure UI start changed")
+    ASSERT(__bw_secure_ui_end <= 0x2007d000, "Secure framebuffer overlaps transport")
+    ASSERT(__bw_psbt_input_start >= __bw_secure_ui_end, "PSBT input overlaps framebuffer")
+    ASSERT(__bw_psbt_input_end <= 0x2007d000, "PSBT input overlaps transport")
+    ASSERT(SIZEOF(.secure_psbt_input) == 0 || SIZEOF(.secure_psbt_input) == 0x4000,
+           "Expected absent or 16 KiB PSBT input")
+    ASSERT(__bw_transport_start == 0x2007d000, "Secure transport base changed")
+    ASSERT(__bw_transport_end <= 0x20082000, "Secure transport outside physical SRAM")
+}

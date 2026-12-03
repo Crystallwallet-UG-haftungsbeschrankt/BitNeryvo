@@ -1,0 +1,47 @@
+# BitNeryvo Case
+
+**Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS**
+
+Two-piece enclosure for the [Waveshare RP2350-Touch-LCD-3.5](https://www.waveshare.com/wiki/RP2350-Touch-LCD-3.5). The case geometry is licensed under **[CC BY 4.0](../../LICENSES/CC-BY-4.0.txt)**, including commercial reuse with attribution. The extension scripts retain **[Apache-2.0](../../LICENSE)**. See [LICENSING](LICENSING.md) for scope and attribution requirements.
+
+## Frames and rear covers
+
+We physically fit-tested all four parts on our module: frames R5 and R6, and rear covers R3 and R4.
+
+| File | Description |
+| --- | --- |
+| [Frame R5](extracted/rahmen-original.stl) | Original frame geometry. |
+| [Rear cover R3](extracted/deckel-original.stl) | Original rear-cover geometry. |
+| [Frame R6](candidate/01_Rahmen_R6_PASSPROBE.stl) | Adds a short display support on the microSD side. |
+| [Rear cover R4](candidate/02_Rueckdeckel_R4_PASSPROBE.stl) | Adds four screw supports. |
+| [Frame extension source](candidate/01_Rahmen_R6_PASSPROBE.scad) · [Cover extension source](candidate/02_Rueckdeckel_R4_PASSPROBE.scad) | Additions to the imported base STLs, not the complete original parametric source for R5/R3. |
+
+Keep the `extracted/` and `candidate/` directories together when opening the SCAD files so their base meshes load.
+
+## Printing and assembly
+
+All dimensions are in **millimetres**. The R6 support is nominally 18 mm long, 1.2 mm thick, and projects 1.5 mm inward. R4 ring supports are nominally 2.0 mm high, 4.0 mm in outside diameter, with 2.4 mm through-holes. These design values do not define universal clearances or screw lengths.
+
+Check the module revision and inspect the sliced parts using settings suitable for your printer and material. The original project names mention PETG; no universal material or print profile is qualified. Trial-fit the unpowered module without force. Check all four supports, closure, buttons, USB and microSD access. Do not stress the display glass or use screw tension to compensate for an incorrect support height.
+
+## Provenance and package contents
+
+R5/R3 are our original case meshes; R6/R4 add supports to them. A community module reference informed an earlier dimensional comparison: [OTP Gadget / Matrix Mole / Lapenas Solutions](https://github.com/matrix-mole/otp-gadget/blob/0e7c8e4f19b510553d02a1a7efe6943357558441/case-design/Case.step), documented under [CC BY-SA 4.0](https://www.matrixmole.com/otp-gadget/docs/case). We did not incorporate its enclosure geometry. The reference model, derived module parts and comparison scenes are not included; the reference is not official Waveshare CAD.
+
+The download contains four case meshes and two extension scripts. It does not include a print profile or the module's CAD design.
+
+## Verify the files
+
+The [manifest](MANIFEST.json) lists file revisions, licences and mesh hashes. From the repository root, verify the package with GNU Coreutils:
+
+```sh
+sha256sum --check hardware/case/SHA256SUMS
+```
+
+See the [hardware guide](../../docs/HARDWARE.md) for assembly information and [CAD review](../../docs/CAD_REVIEW.md) for mesh provenance.
+
+## Attribution example
+
+> BitNeryvo Case – Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS. Geometry licensed under CC BY 4.0. Source: https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo. Changes: describe your modifications, or state that the geometry is unchanged.
+
+Link to [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and retain supplied notices. Do not imply that modified or commercially supplied products are endorsed or certified by the project.

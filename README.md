@@ -1,22 +1,62 @@
-# BitNeryvo
+# BitNeryvo · DIY Bitcoin signing device
 
-We develop this Bitcoin signing device at **Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS** in Stuttgart, Germany. We use a Waveshare RP2350-Touch-LCD-3.5, review transactions on its touchscreen and export public wallet data for Sparrow over USB or microSD.
+We develop BitNeryvo at **Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS**. Our firmware runs on the Waveshare RP2350-Touch-LCD-3.5 touch module. We keep transaction approval on the device and use Sparrow on the host computer.
 
-## Firmware 1.2.3-RC4 DIY
+[Order the reference module from Waveshare or Amazon.de](docs/HARDWARE.md#supported-reference-module)
 
-Our DIY profile reads each compatible RP2350B board's own chip identifier. The protected wallet requires Secure Boot, locked debug access and the supported flash layout. We built RC4 for the RP2350 and tested the chip policy on the host. We verified the complete firmware area on our provisioned reference wallet after installing the signed RC4/E10 image. The device then started normally. First boot can permanently raise the rollback floor to E10.
+## Start here
 
-[**Download signed firmware and Windows tools**](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4) · [**Download RC4 DIY firmware sources (.zip)**](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc4-diy-source/BitNeryvo-1.2.3-RC4-DIY-source.zip) · [Release and checksums](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4-diy-source) · [Browse the source](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/tree/v1.2.3-rc4-diy-source/firmware)
+| Your starting point | Next step |
+| --- | --- |
+| Factory-new reference module | Check the [module and enclosure guide](docs/HARDWARE.md). Initial Secure Boot, debug-lock and flash setup needs a separately tested provisioning procedure. **There is no approved first-time installer yet; do not use the signed update ZIP to set up a new module.** You can inspect the [DIY source and portable tests](firmware/README.md) while that procedure is prepared. |
+| Already provisioned BitNeryvo wallet | Check the [device requirements and rollback warning](docs/INSTALLATION.md), then use the [official signed RC4 release](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4) and its Windows Firmware Update guide. Compare the download's SHA-256 with `SHA256SUMS.txt` before updating. |
+| Wallet running the supported firmware | Use the [Windows app guide](docs/USER_NOTICE.md) for Sparrow export or PSBT signing. App version checks are optional; downloads and firmware transfers require your action and confirmation. |
 
-## Build and use
+The [source archive](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4-diy-source) supports review and portable tests. It does not yet contain every input needed to build a complete device image; see [build status](docs/BUILD.md).
 
-- [Order the standard Waveshare module (SKU 33894) from Waveshare or Amazon.de](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/blob/v1.2.3-rc4-diy-source/docs/HARDWARE.md#supported-reference-module).
-- [Print the fit-tested R5/R6 frames and R3/R4 rear covers](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/tree/v1.2.3-rc4-diy-source/hardware/case). We license the geometry under CC BY 4.0.
-- [Download our Windows x64 apps for firmware updates, Sparrow export and PSBT signing](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4). Signing a transaction requires confirmation on the device.
-- [Read our project licence](LICENSE) and [third-party notices](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/blob/v1.2.3-rc4-diy-source/THIRD_PARTY_NOTICES.md).
+## Using BitNeryvo
+
+| Task | On the device |
+| --- | --- |
+| Receive bitcoin | Open **Addresses** and select a receiving address. The QR code encodes the address shown alongside it. |
+| Sign a transaction | Review the recipient address, amount and network fee on the touchscreen, then approve locally. |
+| Use Sparrow | Export the public wallet data over USB with the helper or to microSD. Sparrow can use the export to monitor addresses. Signing requires approval on BitNeryvo. |
+| Run diagnostics | Open **Entropy & Crypto** to run the functional and health checks. Physical qualification of the entropy source for 256 bits remains open. |
+
+Choose English or German on the device. Passphrase fields have an option to show the characters as you type.
+
+## Firmware and hardware
+
+Our **1.2.3-RC4 DIY** firmware reads the public chip identifier from each supported RP2350B. You can use the same firmware source for different boards. The protected wallet profile requires Secure Boot, locked debug access and the matching flash layout. See [installation and hardware requirements](docs/INSTALLATION.md).
+
+[**Download signed RC4/E10 firmware and Windows apps**](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4) · [**Download the 1.2.3-RC4 DIY firmware sources (.zip)**](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc4-diy-source/BitNeryvo-1.2.3-RC4-DIY-source.zip) · [Browse the source and tests](firmware/README.md)
+
+The source archive includes our portable tests. We installed signed RC4 on our provisioned reference wallet and checked that it started normally. First boot can permanently raise the rollback floor to E10. Our [device test results](docs/TESTING.md) identify the signed reference build used for the five receive-QR scans. We also provide [Windows downloads and source](docs/USER_NOTICE.md) for Firmware Update, Sparrow Export and PSBT Signer.
+
+## Print the enclosure
+
+We physically fit-tested both frames (R5 and R6) and both rear covers (R3 and R4). Use the [case guide and STL files](hardware/case/README.md) to choose a revision. The meshes are available under CC BY 4.0, including commercial reuse with attribution. The OpenSCAD extension scripts use Apache-2.0. See the [case licence terms](hardware/case/LICENSING.md) and [module and assembly details](docs/HARDWARE.md).
+
+## Project resources
+
+- [Changelog](CHANGELOG.md) · [Release status](docs/READINESS.md)
+- [Risk information](DISCLAIMER.md) · [Report a vulnerability](SECURITY.md)
+- [Licence guide](docs/LICENSING.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [CAD rights](docs/CAD_REVIEW.md)
+- [Contributing](CONTRIBUTING.md) · [Governance](GOVERNANCE.md) · [Voluntary support](SPENDEN.md)
+- [Provider information](IMPRESSUM.md) · [Legal information](docs/COMPLIANCE.md)
 
 ## Deutsch
 
-Wir entwickeln BitNeryvo als Bitcoin-Signiergerät zum Selbstbau. **1.2.3-RC4 DIY** liest die individuelle Chipkennung jedes kompatiblen Moduls aus. Für den geschützten Walletbetrieb muss die Platine mit Secure Boot, gesperrtem Debug-Zugriff und passendem Speicherlayout eingerichtet sein. Wir haben RC4 für den RP2350 gebaut und die Erkennung am Rechner getestet. Wir haben die signierte Firmware auf unserem Referenzgerät installiert und den gesamten Firmwarebereich zurückgelesen. Das Wallet startete anschließend normal. Beim ersten normalen Start kann die Mindeststufe dauerhaft auf E10 steigen.
+Wir entwickeln BitNeryvo als Bitcoin-Signiergerät zum Selbstbau. **1.2.3-RC4 DIY** liest die individuelle Chipkennung kompatibler RP2350B-Module aus.
 
-[**Signierte RC4-Firmware und Windows-Helfer**](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4) · [RC4-Quellcode herunterladen](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc4-diy-source/BitNeryvo-1.2.3-RC4-DIY-source.zip) · [Modul bei Waveshare oder Amazon.de bestellen](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/blob/v1.2.3-rc4-diy-source/docs/HARDWARE.md#supported-reference-module) · [Projektwebsite](https://crystallwalletug.com/bitneryvo/) · [Freiwillige Bitcoin-Spenden](SPENDEN.md)
+| Dein Ausgangspunkt | Nächster Schritt |
+| --- | --- |
+| Fabrikneues Referenzmodul | Prüfe [Modul und Gehäuse](docs/HARDWARE.md). Die erste Einrichtung von Secure Boot, Debug-Sperre und Flash benötigt einen gesondert getesteten Ablauf. **Ein freigegebener Erstinstaller fehlt noch; das signierte Update-ZIP richtet kein neues Modul ein.** Du kannst inzwischen den [Quellcode und die portablen Tests](firmware/README.md) prüfen. |
+| Bereits eingerichtetes BitNeryvo-Wallet | Prüfe [Geräteanforderungen und Rollback-Hinweis](docs/INSTALLATION.md). Lade danach [signierte RC4-Firmware und Windows-Updater](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4) aus dem offiziellen Release und vergleiche die SHA-256-Prüfsumme mit `SHA256SUMS.txt`. Beim ersten normalen Start kann die Mindeststufe dauerhaft auf E10 steigen. |
+| Wallet mit unterstützter Firmware | Die [Windows-Anleitung](docs/USER_NOTICE.md) erklärt Sparrow-Export und PSBT-Signierung. Versionsprüfungen sind optional; Download und Firmwareübertragung erfolgen nur nach deiner Aktion und Bestätigung. |
+
+Der [DIY-Quellcode als ZIP](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc4-diy-source/BitNeryvo-1.2.3-RC4-DIY-source.zip) enthält portable Tests, aber noch nicht alle Eingaben für einen vollständigen Geräte-Build. Die signierte RC4 startet auf unserem eingerichteten Referenzgerät; siehe [Build-Stand](docs/BUILD.md) und [Gerätetests](docs/TESTING.md).
+
+## Related website
+
+[BitNeryvo project website](https://crystallwalletug.com/bitneryvo/)

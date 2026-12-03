@@ -1,0 +1,29 @@
+name: Bug report
+description: Report a reproducible functional or documentation bug
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "For a vulnerability, use our [private reporting channel](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/security/advisories/new)."
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit / helper version
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware model, revision, and operating system
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps, expected behavior, and actual result
+      description: Describe using public test data only.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Diagnostic code or error message
+      description: Enter the code exactly as it appears on the device.
