@@ -18,7 +18,12 @@ SECRET_PATTERNS = {
     "public-wallet-export": re.compile(r"\b(?:xpub|ypub|zpub|tpub)[1-9A-HJ-NP-Za-km-z]{70,}\b"),
     "local-user-path": re.compile(r"(?i)(?:[A-Z]:[\\/](?:Users|Benutzer)[\\/]|[/](?:home|Users)/)"),
 }
-BANNED_SUFFIXES = {".pem", ".key", ".p12", ".pfx", ".hc", ".uf2", ".bin", ".elf", ".3mf", ".zip"}
+BANNED_SUFFIXES = {".pem", ".key", ".p12", ".pfx", ".hc", ".uf2", ".bin", ".elf", ".3mf", ".zip", ".png"}
+APPROVED_ARTWORK_SHA256 = {
+    "artwork/interface/boot.png": "3966240de16a769f0f26f659f008495d722defdf1f97139ace6237db45d16400",
+    "artwork/interface/portrait.png": "3da3def0f2c38aaa9c57d831c23d03fc3e247d62ebcb643c425e6a7f8876346e",
+    "artwork/interface/emblem.png": "8a34917d8f1c974e93ec84bad366e5719cbad16bd3d57a1fd10e2752e9d65fb2",
+}
 ALLOWED_ADDRESSES = {
     "bc1qpxhvfcplw4zgph9xplev63yuy7ltax73l72a5x",
     "bc1qvdusfsxhyqvvurs0vgmltnf8p3gxr22r2vegva",
@@ -37,6 +42,11 @@ def path_issues(path):
     return (p.suffix.lower() in BANNED_SUFFIXES or p.name == ".env"
             or p.name.startswith(".env.") and p.name != ".env.example"
             or any(part.lower() in {"private", "secrets"} for part in p.parts))
+
+
+def approved_artwork(name, data):
+    digest = APPROVED_ARTWORK_SHA256.get(name)
+    return digest is not None and hashlib.sha256(data).hexdigest() == digest
 
 def missing_links(text, source, root):
     result = []
@@ -106,6 +116,8 @@ def run(history=False):
         if not p.is_file():
             failures.append((name, "missing-file"))
             continue
+        if name in APPROVED_ARTWORK_SHA256 and approved_artwork(name, p.read_bytes()):
+            continue
         if path_issues(name):
             failures.append((name, "blocked-file-type-or-path"))
             continue
@@ -120,18 +132,24 @@ def run(history=False):
     historical = 0
     if history:
         seen = set()
+        seen_oids = set()
         for rev in git("rev-list", "--all").decode().splitlines():
             for record in git("ls-tree", "-r", "-z", rev).decode().split("\0"):
                 if not record: continue
                 metadata, name = record.split("\t", 1)
                 mode, kind, oid = metadata.split()
-                if kind != "blob" or oid in seen: continue
-                seen.add(oid)
-                historical += 1
+                if kind != "blob" or (oid, name) in seen: continue
+                seen.add((oid, name))
+                if oid not in seen_oids:
+                    seen_oids.add(oid)
+                    historical += 1
+                data = git("cat-file", "blob", oid)
+                if approved_artwork(name, data):
+                    continue
                 if path_issues(name):
                     failures.append(("history:" + name, "blocked-file-type-or-path"))
                 try:
-                    text = git("cat-file", "blob", oid).decode("utf-8-sig")
+                    text = data.decode("utf-8-sig")
                 except UnicodeError:
                     failures.append(("history:" + name, "non-text-content"))
                     continue

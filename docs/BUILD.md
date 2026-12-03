@@ -10,4 +10,4 @@ For RC4 DIY we enable `BWT_DIY_CHIPID_PRODUCTION=ON`, `BWT_BOOT_POLICY_MODE=PROD
 
 ## Public build status
 
-The [source archive](../firmware/README.md) includes portable host tests. The device build also uses embedded artwork, generated image inputs and platform-specific startup code. A full device image cannot currently be built from the public archive alone. See our [version-specific test results](TESTING.md).
+The [source archive](../firmware/README.md) includes portable host tests. Our [three original interface images](../artwork/interface/README.md) are available separately as PNGs. The tagged RC4 source archive still lacks generated display inputs and platform startup files required for a full device build. See our [version-specific test results](TESTING.md).

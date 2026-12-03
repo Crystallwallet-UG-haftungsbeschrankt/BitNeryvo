@@ -13,4 +13,4 @@ We license our original firmware and microSD export code under Apache-2.0. The s
 | Pico SDK and linker scripts | The SDK and SDK-derived linker code retain [Raspberry Pi's BSD terms](licenses/Pico-SDK-LICENSE.TXT). The CMSIS headers have [Apache-2.0 terms](licenses/CMSIS-Apache-2.0.txt). |
 | USB | TinyUSB is an external dependency. [MIT licence](licenses/TinyUSB-MIT.txt) and [file-level notices](licenses/TinyUSB-NS-FILE-NOTICES.txt) apply to the components used by our Nonsecure USB service. |
 
-The Sparrow icon, TEDDYSOLUTIONS portrait and emblem have permission for distribution embedded in firmware. This archive contains the UI code and the redistributable font data.
+Sparrow permits us to use its icon on our Sparrow Export screen and to show that screen in product photos, on our website and in documentation. Our [startup graphic, TEDDYSOLUTIONS portrait and emblem](../artwork/interface/README.md) are available separately under CC BY 4.0.

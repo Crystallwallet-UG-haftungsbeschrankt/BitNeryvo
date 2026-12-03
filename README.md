@@ -25,6 +25,8 @@ The [source archive](https://github.com/Crystallwallet-UG-haftungsbeschrankt/Bit
 
 Choose English or German on the device. Passphrase fields have an option to show the characters as you type.
 
+For your own interface, you can reuse, adapt or replace our [startup graphic, TEDDYSOLUTIONS portrait and emblem](artwork/interface/README.md). We publish the three PNG files under CC BY 4.0.
+
 ## Firmware and hardware
 
 Our **1.2.3-RC4 DIY** firmware reads the public chip identifier from each supported RP2350B. You can use the same firmware source for different boards. The protected wallet profile requires Secure Boot, locked debug access and the matching flash layout. See [installation and hardware requirements](docs/INSTALLATION.md).
@@ -56,6 +58,8 @@ Wir entwickeln BitNeryvo als Bitcoin-Signiergerät zum Selbstbau. **1.2.3-RC4 DI
 | Wallet mit unterstützter Firmware | Die [Windows-Anleitung](docs/USER_NOTICE.md) erklärt Sparrow-Export und PSBT-Signierung. Versionsprüfungen sind optional; Download und Firmwareübertragung erfolgen nur nach deiner Aktion und Bestätigung. |
 
 Der [DIY-Quellcode als ZIP](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc4-diy-source/BitNeryvo-1.2.3-RC4-DIY-source.zip) enthält portable Tests, aber noch nicht alle Eingaben für einen vollständigen Geräte-Build. Die signierte RC4 startet auf unserem eingerichteten Referenzgerät; siehe [Build-Stand](docs/BUILD.md) und [Gerätetests](docs/TESTING.md).
+
+Für deine eigene Oberfläche kannst du unsere [Startgrafik, unser TEDDYSOLUTIONS-Porträt und unser Emblem](artwork/interface/README.md) übernehmen, bearbeiten oder durch eigene Bilder ersetzen. Die drei PNG-Dateien stehen unter CC BY 4.0.
 
 ## Related website
 
