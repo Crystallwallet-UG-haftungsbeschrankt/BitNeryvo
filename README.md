@@ -14,7 +14,7 @@ Our 1.2.3-RC4 home screen and More menu are shown on the left and in the middle.
 
 | Your starting point | Next step |
 | --- | --- |
-| Factory-new reference module | Check the [module and enclosure guide](docs/HARDWARE.md). Initial Secure Boot, debug-lock and flash setup needs a separately tested provisioning procedure. **There is no approved first-time installer yet; do not use the signed update ZIP to set up a new module.** You can inspect the [DIY source and portable tests](firmware/README.md) while that procedure is prepared. |
+| Factory-new reference module | A new board needs our flash layout and must be set up to trust our firmware signing key. **Our signed RC4 download is currently for updates to configured wallets.** See [first installation on a new module](docs/INSTALLATION.md#factory-new-reference-module) for installer availability. |
 | Already provisioned BitNeryvo wallet | Check the [device requirements and rollback warning](docs/INSTALLATION.md), then use the [official signed RC4 release](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4) and its Windows Firmware Update guide. Compare the download's SHA-256 with `SHA256SUMS.txt` before updating. |
 | Wallet running the supported firmware | Use the [Windows app guide](docs/USER_NOTICE.md) for Sparrow export or PSBT signing. App version checks are optional; downloads and firmware transfers require your action and confirmation. |
 
@@ -59,7 +59,7 @@ Wir entwickeln BitNeryvo als Bitcoin-Signiergerät zum Selbstbau. **1.2.3-RC4 DI
 
 | Dein Ausgangspunkt | Nächster Schritt |
 | --- | --- |
-| Fabrikneues Referenzmodul | Prüfe [Modul und Gehäuse](docs/HARDWARE.md). Die erste Einrichtung von Secure Boot, Debug-Sperre und Flash benötigt einen gesondert getesteten Ablauf. **Ein freigegebener Erstinstaller fehlt noch; das signierte Update-ZIP richtet kein neues Modul ein.** Du kannst inzwischen den [Quellcode und die portablen Tests](firmware/README.md) prüfen. |
+| Fabrikneues Referenzmodul | Ein neues Modul braucht unsere Speicheraufteilung und muss unserem Firmware-Signierschlüssel vertrauen. **Unser signierter RC4-Download ist derzeit für Updates auf bereits eingerichteten Wallets freigegeben.** Den Stand des Erstinstallers erklären wir unter [Ersteinrichtung eines neuen Moduls](docs/INSTALLATION.md#ersteinrichtung-eines-neuen-moduls). |
 | Bereits eingerichtetes BitNeryvo-Wallet | Prüfe [Geräteanforderungen und Rollback-Hinweis](docs/INSTALLATION.md). Lade danach [signierte RC4-Firmware und Windows-Updater](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4) aus dem offiziellen Release und vergleiche die SHA-256-Prüfsumme mit `SHA256SUMS.txt`. Beim ersten normalen Start kann die Mindeststufe dauerhaft auf E10 steigen. |
 | Wallet mit unterstützter Firmware | Die [Windows-Anleitung](docs/USER_NOTICE.md) erklärt Sparrow-Export und PSBT-Signierung. Versionsprüfungen sind optional; Download und Firmwareübertragung erfolgen nur nach deiner Aktion und Bestätigung. |
 
