@@ -49,6 +49,9 @@ jobs:
       - name: Install firmware updater dependencies
         run: >-
           python -m pip install --only-binary=:all: --require-hashes -r requirements-update-runtime.txt
+      - name: Verify the updater packager accepts the installed dependencies
+        working-directory: helpers/windows/packaging
+        run: python -c "from build_update_check import check_crypto_runtime; check_crypto_runtime()"
       - name: Run offline self-test
         run: python -m app.main --self-test
       - name: Test Windows helper
