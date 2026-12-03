@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "components": {
+    "firmware": {
+      "latest": "0.1.0-rc3",
+      "minimum_safe": "0.0.0",
+      "release_tag": "v1.2.3-rc4"
+    },
+    "export": {
+      "latest": "0.1.0-rc3",
+      "minimum_safe": "0.0.0",
+      "release_tag": "v1.2.3-rc4"
+    },
+    "psbt": {
+      "latest": "0.1.0-rc3",
+      "minimum_safe": "0.0.0",
+      "release_tag": "v1.2.3-rc4"
+    }
+  }
+}
