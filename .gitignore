@@ -1,0 +1,27 @@
+# Copyright 2026 Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS
+# SPDX-License-Identifier: Apache-2.0
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.hc
+*wallet-backup*
+*wallet-dump*
+*memory-dump*
+*flash-dump*
+*.uf2
+*.elf
+*.bin
+*.map
+build/
+dist/
+private/
+secrets/
+logs/
+__pycache__/
+*.py[cod]
+.venv/
