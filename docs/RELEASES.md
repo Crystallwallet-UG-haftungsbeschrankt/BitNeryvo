@@ -6,6 +6,8 @@
 
 **Windows apps 0.1.0-rc2** packages our Sparrow Export and PSBT Signer desktop apps. The [download guide](USER_NOTICE.md) covers extraction, checksum verification and using each app. We publish the [Windows build recipe](../helpers/windows/packaging/BUILD.md) with the source.
 
+Our [Windows firmware updater](../helpers/windows/packaging/UPDATE-CHECK.md) checks signed RC4/E10 images, verifies the connected wallet and confirms the transfer by reading back the complete firmware area.
+
 ## Download verification
 
 Use the [official project repository](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo) and its listed releases. Check the firmware version, profile, hardware revision and rollback target before installation. Verify its signature with the release's trusted public verification information, then compare the supplied manifest and SHA-256 checksums.

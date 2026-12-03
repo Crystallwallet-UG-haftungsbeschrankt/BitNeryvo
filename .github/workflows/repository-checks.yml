@@ -46,7 +46,11 @@ jobs:
         run: python -m pip install --no-cache-dir --require-hashes -r requirements-bootstrap.txt
       - name: Install runtime dependencies
         run: python -m pip install --no-cache-dir --no-build-isolation --require-hashes -r requirements-runtime.txt
+      - name: Install firmware updater dependencies
+        run: python -m pip install --only-binary=:all: --require-hashes -r requirements-update-runtime.txt
       - name: Run offline self-test
         run: python -m app.main --self-test
       - name: Test Windows helper
         run: python -m unittest discover -s tests
+      - name: Test signed firmware and device policy with a simulated wallet
+        run: python -m unittest discover -s update_helper/tests
