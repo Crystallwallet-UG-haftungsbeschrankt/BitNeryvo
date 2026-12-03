@@ -1,0 +1,27 @@
+# Copyright 2026 Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS
+# SPDX-License-Identifier: Apache-2.0
+name: Repository checks
+on:
+  pull_request:
+  push:
+    branches: [main, docs/open-source-readiness]
+permissions:
+  contents: read
+concurrency:
+  group: docs-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  repository-checks:
+    name: Repository checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, resolved 2026-12-02
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check documentation and publication boundary
+        run: python3 tools/check_repository.py --history
+      - name: Test the checker
+        run: python3 -m unittest discover -s tests -p 'test_*.py'

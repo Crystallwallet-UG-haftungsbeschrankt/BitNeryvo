@@ -1,27 +1,22 @@
 # BitNeryvo
 
-Bitcoin-only hardware wallet and DIY project by **Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS**, Stuttgart, Germany.
+We develop this Bitcoin signing device at **Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS** in Stuttgart, Germany. We use a Waveshare RP2350-Touch-LCD-3.5, review transactions on its touchscreen and export public wallet data for Sparrow over USB or microSD.
+
+## Firmware 1.2.3-RC4 DIY
+
+Our DIY profile reads each compatible RP2350B board's own chip identifier. The protected wallet requires Secure Boot, locked debug access and the supported flash layout. We built RC4 for the RP2350 and tested the chip policy on the host. Device acceptance is pending. The current download contains source code.
+
+[**Download RC4 DIY firmware sources (.zip)**](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc4-diy-source/BitNeryvo-1.2.3-RC4-DIY-source.zip) · [Release and checksums](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4-diy-source) · [Browse the source](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/tree/v1.2.3-rc4-diy-source/firmware)
+
+## Build and use
+
+- [Order the standard Waveshare module (SKU 33894) from Waveshare or Amazon.de](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/blob/v1.2.3-rc4-diy-source/docs/HARDWARE.md#supported-reference-module).
+- [Print the fit-tested R5/R6 frames and R3/R4 rear covers](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/tree/v1.2.3-rc4-diy-source/hardware/case). We license the geometry under CC BY 4.0.
+- [Download our Windows apps for Sparrow export and PSBT signing](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v0.1.0-rc2-windows-helpers). Signing a transaction requires confirmation on the device.
+- [Read our project licence](LICENSE) and [third-party notices](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/blob/v1.2.3-rc4-diy-source/THIRD_PARTY_NOTICES.md).
 
 ## Deutsch
 
-BitNeryvo verbindet eine eigenständige Wallet-Oberfläche mit lokaler Transaktionsfreigabe und öffentlichen Wallet-Exporten für Sparrow. Die derzeitige Hardware basiert auf dem Waveshare RP2350-Touch-LCD-3.5-Modul.
+Wir entwickeln BitNeryvo als Bitcoin-Signiergerät zum Selbstbau. **1.2.3-RC4 DIY** liest die individuelle Chipkennung jedes kompatiblen Moduls aus. Für den geschützten Walletbetrieb muss die Platine mit Secure Boot, gesperrtem Debug-Zugriff und passendem Speicherlayout eingerichtet sein. Wir haben RC4 für den RP2350 gebaut und die Erkennung am Rechner getestet. Der Gerätetest steht aus.
 
-Dieses Repository wird zum öffentlichen Einstieg für das DIY-Projekt aufgebaut. Aktuell enthält es die Projekt- und Lizenzinformationen sowie die [freiwillige Bitcoin-Unterstützung](SPENDEN.md). Der vollständige Firmwarequellcode, signierte Downloads, Buildanleitung und Gehäusedateien werden als zusammengehöriger, geprüfter Release ergänzt. In diesem Stand sind sie noch nicht veröffentlicht.
-
-Für die eigenen Softwarebeiträge gilt Apache-2.0; fremde Komponenten behalten ihre jeweiligen Bedingungen. Siehe [LICENSE](LICENSE) und [NOTICE](NOTICE). Hardware-/CAD-Dateien und Markenrechte sind davon getrennt.
-
-## English
-
-BitNeryvo combines a standalone wallet interface with local transaction approval and public wallet exports for Sparrow. The current hardware uses a Waveshare RP2350-Touch-LCD-3.5 module.
-
-This repository is being prepared as the public home of the DIY project. It currently provides project and licensing information and [voluntary Bitcoin contribution addresses](SPENDEN.md). Firmware source, signed downloads, build instructions and enclosure files will be added together as a reviewed release. They are not yet published in this revision.
-
-Original software contributions use Apache-2.0; third-party components retain their own terms. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Hardware/CAD and trademark rights are separate.
-
-## Release status / Veröffentlichungsstand
-
-The current internal candidate is **1.2.3-RC2**. Its software and device checks do not constitute an independent security certification or a qualified 256-bit physical entropy assessment. Public release review covers licensing, source/build completeness, supported device profiles and removal of private information.
-
-No private manufacturer signing keys, wallet seeds or personal wallet data belong in this repository. A voluntary contribution is not a purchase, preorder or promise of a device.
-
-Project website: [crystallwalletug.com](https://crystallwalletug.com/)
+[RC4-Quellcode herunterladen](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc4-diy-source/BitNeryvo-1.2.3-RC4-DIY-source.zip) · [Modul bei Waveshare oder Amazon.de bestellen](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/blob/v1.2.3-rc4-diy-source/docs/HARDWARE.md#supported-reference-module) · [Projektwebsite](https://crystallwalletug.com/bitneryvo/) · [Freiwillige Bitcoin-Spenden](SPENDEN.md)
