@@ -18,11 +18,17 @@ SECRET_PATTERNS = {
     "public-wallet-export": re.compile(r"\b(?:xpub|ypub|zpub|tpub)[1-9A-HJ-NP-Za-km-z]{70,}\b"),
     "local-user-path": re.compile(r"(?i)(?:[A-Z]:[\\/](?:Users|Benutzer)[\\/]|[/](?:home|Users)/)"),
 }
-BANNED_SUFFIXES = {".pem", ".key", ".p12", ".pfx", ".hc", ".uf2", ".bin", ".elf", ".3mf", ".zip", ".png"}
+BANNED_SUFFIXES = {".pem", ".key", ".p12", ".pfx", ".hc", ".uf2", ".bin", ".elf", ".3mf", ".zip", ".png", ".ttf"}
 APPROVED_ARTWORK_SHA256 = {
     "artwork/interface/boot.png": "3966240de16a769f0f26f659f008495d722defdf1f97139ace6237db45d16400",
     "artwork/interface/portrait.png": "3da3def0f2c38aaa9c57d831c23d03fc3e247d62ebcb643c425e6a7f8876346e",
     "artwork/interface/emblem.png": "8a34917d8f1c974e93ec84bad366e5719cbad16bd3d57a1fd10e2752e9d65fb2",
+}
+APPROVED_FONTS_SHA256 = {
+    # notofonts/noto-fonts commit ffebf8c1ee449e544955a7e813c54f9b73848eac,
+    # hinted/ttf/NotoSans; hashes checked against the official GitHub blobs.
+    "firmware/source/assets/premium/NotoSans-Regular.ttf": "b85c38ecea8a7cfb39c24e395a4007474fa5a4fc864f6ee33309eb4948d232d5",
+    "firmware/source/assets/premium/NotoSans-Bold.ttf": "c976e4b1b99edc88775377fcc21692ca4bfa46b6d6ca6522bfda505b28ff9d6a",
 }
 ALLOWED_ADDRESSES = {
     "bc1qpxhvfcplw4zgph9xplev63yuy7ltax73l72a5x",
@@ -46,6 +52,10 @@ def path_issues(path):
 
 def approved_artwork(name, data):
     digest = APPROVED_ARTWORK_SHA256.get(name)
+    return digest is not None and hashlib.sha256(data).hexdigest() == digest
+
+def approved_font(name, data):
+    digest = APPROVED_FONTS_SHA256.get(name)
     return digest is not None and hashlib.sha256(data).hexdigest() == digest
 
 def missing_links(text, source, root):
@@ -116,7 +126,8 @@ def run(history=False):
         if not p.is_file():
             failures.append((name, "missing-file"))
             continue
-        if name in APPROVED_ARTWORK_SHA256 and approved_artwork(name, p.read_bytes()):
+        if (name in APPROVED_ARTWORK_SHA256 and approved_artwork(name, p.read_bytes())
+                or name in APPROVED_FONTS_SHA256 and approved_font(name, p.read_bytes())):
             continue
         if path_issues(name):
             failures.append((name, "blocked-file-type-or-path"))
@@ -144,7 +155,7 @@ def run(history=False):
                     seen_oids.add(oid)
                     historical += 1
                 data = git("cat-file", "blob", oid)
-                if approved_artwork(name, data):
+                if approved_artwork(name, data) or approved_font(name, data):
                     continue
                 if path_issues(name):
                     failures.append(("history:" + name, "blocked-file-type-or-path"))

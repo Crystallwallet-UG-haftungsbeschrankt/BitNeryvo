@@ -11,7 +11,8 @@ from pathlib import Path
 from unittest import mock
 from tools.check_repository import (content_issues, path_issues, missing_links,
                                     ALLOWED_ADDRESSES, APPROVED_ARTWORK_SHA256,
-                                    approved_artwork, case_package_issues, ROOT, run)
+                                    APPROVED_FONTS_SHA256, approved_artwork,
+                                    approved_font, case_package_issues, ROOT, run)
 
 class PublicationTests(unittest.TestCase):
     def test_detects_private_key_without_echo(self):
@@ -74,6 +75,44 @@ class PublicationTests(unittest.TestCase):
              redirect_stdout(output):
             self.assertEqual(1, run(history=True))
         self.assertIn("history:artwork/interface/copy.png", output.getvalue())
+        self.assertNotIn("FAIL history:" + name, output.getvalue())
+
+    def test_only_exact_noto_font_paths_and_upstream_hashes_allowed(self):
+        names = {
+            "firmware/source/assets/premium/NotoSans-Regular.ttf",
+            "firmware/source/assets/premium/NotoSans-Bold.ttf",
+        }
+        self.assertEqual(names, set(APPROVED_FONTS_SHA256))
+        for name in names:
+            data = (ROOT / name).read_bytes()
+            self.assertTrue(path_issues(name))
+            self.assertTrue(approved_font(name, data))
+            self.assertFalse(approved_font(name, data + b"changed"))
+            self.assertFalse(approved_font("private/" + Path(name).name, data))
+            self.assertFalse(approved_font("firmware/source/assets/premium/copy.ttf", data))
+        self.assertTrue(path_issues("firmware/source/assets/premium/other.ttf"))
+
+    def test_history_rejects_same_font_blob_at_other_path(self):
+        name = "firmware/source/assets/premium/NotoSans-Regular.ttf"
+        data = (ROOT / name).read_bytes()
+        tree = ("100644 blob 1234\t" + name + "\0"
+                "100644 blob 1234\tfirmware/source/assets/premium/copy.ttf\0").encode()
+        def fake_git(*args):
+            if args == ("ls-files", "-z", "--cached", "--others", "--exclude-standard"):
+                return b""
+            if args == ("rev-list", "--all"):
+                return b"abcd\n"
+            if args == ("ls-tree", "-r", "-z", "abcd"):
+                return tree
+            if args == ("cat-file", "blob", "1234"):
+                return data
+            raise AssertionError(args)
+        output = io.StringIO()
+        with mock.patch("tools.check_repository.git", side_effect=fake_git), \
+             mock.patch("tools.check_repository.case_package_issues", return_value=[]), \
+             redirect_stdout(output):
+            self.assertEqual(1, run(history=True))
+        self.assertIn("history:firmware/source/assets/premium/copy.ttf", output.getvalue())
         self.assertNotIn("FAIL history:" + name, output.getvalue())
 
     def test_links_and_escape(self):
