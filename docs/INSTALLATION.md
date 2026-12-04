@@ -16,6 +16,8 @@ Check the flash variant before enabling Secure Boot. Our reference wallet has fl
 
 We verified the signatures on the RC4 application and its partition table. The complete first installation through to a protected cold start is still unverified. **We have not released a first-time installer.** Our [signed release](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4) updates an already configured, compatible wallet.
 
+On our separate test board, the flash compatibility check for **1.2.3-RC5** recognized the `852018` chip. This read-only check ran in RAM. A first installation of signed RC5 through to a protected cold start on a new module remains unverified.
+
 ## Ersteinrichtung eines neuen Moduls
 
 Das signierte RC4/E10-Update enthält die Wallet-Anwendung. Für den geschützten Betrieb braucht ein neues Waveshare RP2350-Touch-LCD-3.5 zusätzlich unsere signierte Partitionstabelle. Bei der Ersteinrichtung werden die Fingerabdrücke der vertrauenswürdigen öffentlichen Boot-Schlüssel im Chip hinterlegt, Secure Boot aktiviert und der Debug-Zugriff gesperrt. Diese Einstellungen gelten auch für spätere Updates. Der Windows-Updater prüft sie vor der Übertragung.
@@ -23,6 +25,8 @@ Das signierte RC4/E10-Update enthält die Wallet-Anwendung. Für den geschützte
 Prüfe die Flash-Variante vor dem Aktivieren von Secure Boot. Unser Referenz-Wallet hat die Flash-Kennung `204018`. Auf einem zweiten Waveshare-Modul haben wir `852018` gemessen, obwohl Prozessor- und ROM-Revision übereinstimmen. RC4 prüft die Kennung beim Öffnen des Wallet-Speichers und akzeptiert ausschließlich `204018`. Zeigt dein Modul `852018`, lass die Sicherheitseinstellungen im Auslieferungszustand. Die beiden Varianten tragen dieselbe Modulbezeichnung.
 
 Wir haben die Signaturen der RC4-Anwendung und der zugehörigen Partitionstabelle geprüft. Die vollständige Erstinstallation bis zum geschützten Kaltstart steht noch aus. **Ein Erstinstaller ist noch nicht freigegeben.** Für ein bereits eingerichtetes, kompatibles Wallet gibt es das [signierte RC4-Update](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4).
+
+Auf unserer separaten Testplatine hat die Flash-Prüfung für **1.2.3-RC5** den Baustein `852018` erkannt. Die Prüfung lief im RAM und hat den Flash nur ausgelesen. Die Erstinstallation der signierten RC5 bis zum geschützten Kaltstart auf einem neuen Modul ist noch ungeprüft.
 
 ## First boot and recovery
 

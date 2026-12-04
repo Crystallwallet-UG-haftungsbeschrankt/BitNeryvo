@@ -12,6 +12,8 @@ Our 1.2.3-RC4 home screen and More menu are shown on the left and in the middle.
 
 ## Start here
 
+**Physical security.** We designed BitNeryvo for use while you control physical access to the device. The wallet encrypts its stored secrets. We have not demonstrated resistance to physical key extraction. [External flash, side channels and fault injection](docs/SECURITY_ARCHITECTURE.md#physical-access)
+
 | Your starting point | Next step |
 | --- | --- |
 | Factory-new reference module | A new board needs our flash layout and must be set up to trust our firmware signing key. **Our signed RC4 download is currently for updates to configured wallets.** See [first installation on a new module](docs/INSTALLATION.md#factory-new-reference-module) for installer availability. |
@@ -56,6 +58,8 @@ We physically fit-tested both frames (R5 and R6) and both rear covers (R3 and R4
 ## Deutsch
 
 Wir entwickeln BitNeryvo als Bitcoin-Signiergerät zum Selbstbau. **1.2.3-RC4 DIY** liest die individuelle Chipkennung kompatibler RP2350B-Module aus.
+
+**Physischer Schutz.** Wir setzen voraus, dass du den physischen Zugriff auf dein Gerät kontrollierst. Die Wallet verschlüsselt ihre gespeicherten Geheimnisse. Die Widerstandsfähigkeit gegen das physische Auslesen von Schlüsseln ist ungeprüft. [Externer Flash, Seitenkanäle und Fehlereinspeisung](docs/SECURITY_ARCHITECTURE.md#physischer-zugriff)
 
 | Dein Ausgangspunkt | Nächster Schritt |
 | --- | --- |

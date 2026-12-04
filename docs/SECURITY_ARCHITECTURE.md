@@ -29,8 +29,20 @@ The Windows helper receives public account data and transfers PSBTs over USB. Lo
 | Compromised host | Local device review, USB boundary, and helper signature checks | The host can withhold data or expose privacy-sensitive account and transaction information; users must verify the device display |
 | Malformed PSBT or USB data | Bounded parsers, state machines, and rejection of unsupported cases | Coverage is limited to the supported BIP84/Mainnet signing path |
 | Modified firmware | Signature checks, configured Secure Boot, and rollback policy | Requires trusted provisioning and protected signing keys |
-| Physical access | Debug-lock policy, software guards, encrypted vault | No confirmed resistance to invasive attacks, side channels, or fault injection |
+| Physical access | Locked debug interface and encrypted wallet record | See [physical access](#physical-access) for the limits of these controls |
 | Entropy or key-handling failure | Health checks, conditioning, error rejection, and software tests | Tests do not replace physical source qualification or external cryptographic review |
 | Supply chain and backups | Version/hash binding and separate backup practices | SDK, compiler, module, host, and backup retention remain relevant |
 
 [Firmware test results](TESTING.md) · [Report a vulnerability](../SECURITY.md)
+
+## Physical access
+
+The reference module stores the encrypted wallet record on a separate flash chip. Someone with physical access to the board can copy that record. Its contents are protected by ChaCha20-Poly1305. The storage passphrase and a public salt determine the encryption key. Someone who has a copy can test candidate passphrases offline, beyond the reach of the wallet’s PIN lockout. Use a long, randomly generated storage passphrase. [Vault implementation](../firmware/source/src/wallet_vault.c)
+
+While the wallet unlocks or signs, it processes secrets inside the RP2350. Measurements of power consumption or electromagnetic emissions can target that computation. A voltage or clock glitch can disturb its execution. We have not established how resistant the assembled wallet is to these attacks or how much effort recovering a key would take.
+
+## Physischer Zugriff
+
+Unser Referenzmodul speichert den verschlüsselten Wallet-Datensatz in einem separaten Flash-Chip. Wer physischen Zugriff auf die Platine hat, kann diesen Datensatz kopieren. ChaCha20-Poly1305 schützt seinen Inhalt. Der Schlüssel wird aus dem Speicherpasswort und einem öffentlichen Zufallswert (Salt) abgeleitet. An einer Kopie lassen sich mögliche Passwörter offline prüfen. Die PIN-Sperre am Gerät greift dabei nicht. Verwende ein langes, zufällig erzeugtes Speicherpasswort. [Implementierung der Wallet-Verschlüsselung](../firmware/source/src/wallet_vault.c)
+
+Beim Entsperren und Signieren verarbeitet der RP2350 Geheimnisse. In diesen Phasen können Seitenkanalangriffe beim Stromverbrauch oder bei elektromagnetischen Abstrahlungen ansetzen. Kurze Störungen der Versorgungsspannung oder des Takts (Glitches) können den Programmablauf beeinflussen. Wie widerstandsfähig das zusammengebaute Wallet dagegen ist und wie aufwendig die Gewinnung eines Schlüssels wäre, haben wir nicht nachgewiesen.
