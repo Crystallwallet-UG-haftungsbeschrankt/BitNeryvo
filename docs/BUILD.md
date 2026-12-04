@@ -1,6 +1,6 @@
-# Build the BitNeryvo RC4 DIY firmware
+# Build the BitNeryvo RC5 DIY firmware
 
-Use the [RC4 build-source ZIP](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc4-diy-source/BitNeryvo-1.2.3-RC4-DIY-build-source.zip) or this repository. Open a terminal in the directory containing `firmware`, `artwork` and `hardware`. The output is a locally compiled ARM ELF for the Waveshare RP2350-Touch-LCD-3.5. To print the frame and rear cover, see the [case files and assembly guide](../hardware/case/README.md).
+Use this repository checkout for **RC5**. No RC5 source ZIP or installer asset is linked here before publication. The existing RC4 download remains a historical source snapshot and builds RC4. Open a terminal in the directory containing `firmware`, `artwork` and `hardware`. The output is a locally compiled ARM ELF for the supported Waveshare RP2350-Touch-LCD-3.5 profile; it is not signed and is not an installation package.
 
 ## Tools and external inputs
 
@@ -24,17 +24,19 @@ git clone --depth 1 --branch 2.3.1 https://github.com/raspberrypi/pico-sdk.git .
 git -C ../pico-sdk submodule update --init --depth 1 lib/tinyusb
 python -m venv ../bn-build-env
 ../bn-build-env/Scripts/python.exe -m pip install --only-binary=:all: Pillow==13.0.0
-../bn-build-env/Scripts/python.exe firmware/build_diy.py --sdk ../pico-sdk --toolchain-dir ../arm-gnu-toolchain --picotool-dir ../pico-tools/picotool --pioasm-dir ../pico-tools/pioasm --sparrow-png ../sparrow-icon.png --out-dir ../bn-rc4-build
+../bn-build-env/Scripts/python.exe firmware/build_diy.py --sdk ../pico-sdk --toolchain-dir ../arm-gnu-toolchain --picotool-dir ../pico-tools/picotool --pioasm-dir ../pico-tools/pioasm --sparrow-png ../sparrow-icon.png --out-dir ../bn-rc5-build
 ```
 
 Choose a new, empty output directory. The script generates the display headers there, builds the Nonsecure USB service, tests its embedded image, then links the Secure wallet. It prints the path and SHA-256 of `main-build/bitneryvo_wallet_ram_candidate.raw.elf`. On other platforms, use the Python interpreter and matching native Pico tools for your host. See `python firmware/build_diy.py --help` for alternative tool paths.
 
 ## What the build covers
 
-We build the RC4 DIY production policy for ARM with the Legacy PT0 layout, persistent encrypted wallet storage, native USB, PSBT signing and microSD public export. The Secure target uses the reference CMake configuration named `Debug`. Device debug access is controlled separately by the chip's security configuration.
+We build the RC5 DIY production policy for ARM with the Legacy PT0 layout, persistent encrypted wallet storage, native USB, PSBT signing and microSD public export. The Secure target uses the reference CMake configuration named `Debug`. Device debug access is controlled separately by the chip's security configuration.
 
-We built the ARM ELF from the public inputs. The USB service matches the reference binary (SHA-256 `6e7d0d178e6f9ac596babde893e15eeee36d8760eaa80e1b353288aec51f3b8f`). The generator verifies the original startup graphic and both display headers used by this profile. The public source omits an unused laboratory diagnostic. In a comparison of the seven loadable ELF segments, the first and fourth differed from our original RC4 reference build. The signed release has its own hardware test record. The [portable firmware tests](../firmware/README.md) run separately with a host C11 compiler.
+The source adds the RC5 bounded SFDP parser and fixed read-only adapter to the real vault path, retaining the existing hardware guards, partitions and watchdog. The compact glyph metrics reconstruct all original offsets and fields without changing bitmap pixels. See the [profile and limitations](../firmware/FLASH-PROFILE.md).
 
-The historical `firmware/SOURCE-MANIFEST.json` describes the earlier portable-test archive. The [build-source ZIP checksum](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc4-diy-source/BitNeryvo-1.2.3-RC4-DIY-build-source.zip.sha256) identifies this build-source download.
+The repository preserves the public-source adaptations already used for RC4: explicit DIY-only selection, no unused laboratory diagnostic, public synthetic protocol fixtures, portable artwork generation and licence annotations. Consequently the locally rebuilt ELF must not be presented as byte-identical to the private reference ELF or as carrying its signature. The [RC5 source evidence](../firmware/RC5-SOURCE-EVIDENCE.json) identifies the reviewed reference inputs and the scope of the public rebuild. Host tests run separately with `python firmware/source/tests/run_tests.py`.
 
-Building the sources requires no connected wallet. A board provisioned for our production signing key requires the [official signed RC4/E10 update](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4). Factory-new boards still need a separately validated first-time setup for Secure Boot, debug locking and the flash layout. See [installation](INSTALLATION.md) and [device test results](TESTING.md).
+The historical `firmware/SOURCE-MANIFEST.json` describes the earlier RC4 portable-test archive; it is not a manifest of this RC5 tree. The [RC4 source release](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4-diy-source) remains available for that version.
+
+Building requires no connected wallet or private signing key. A production-provisioned board requires an appropriately signed image. Do not load a locally built unsigned ELF as an update. First normal boot of an RC5 image signed for E11 can permanently advance rollback to E11. Factory-new boards still require separate acceptance of the full partition/flash/OTP/first-boot workflow. See [installation](INSTALLATION.md) and [test results](TESTING.md).

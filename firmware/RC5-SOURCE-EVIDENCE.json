@@ -1,0 +1,39 @@
+{
+  "schema": "rc5-public-source-evidence-v1",
+  "profile": "FW1.2.3-RC5-FlashCompat-E11",
+  "reference_raw_elf_sha256": "9d79d26feb456a9557bb5a0e6b91b8a776fcfc3cb942b1f83dc33dd164aa8537",
+  "reference_authenticated_image_digest": "a7fec38967df1ab733a92140123b48cbfdf4593dca0616e114126cbd9d1f4038",
+  "public_rebuild_raw_elf_sha256": "b22d907fb21f7d68337fca1d4588ba5f23fe54bae769e129e27f60bee79a553c",
+  "public_rebuild": "PASS",
+  "signing_performed": false,
+  "device_operations": false,
+  "new_device_acceptance": "PENDING",
+  "public_rebuild_byte_identical_to_reference": false,
+  "loadable_segments": [
+    {
+      "index": 0,
+      "public_address": "0x20000000",
+      "public_size": 215268,
+      "same_as_reference": false
+    },
+    {
+      "index": 1,
+      "public_address": "0x20040000",
+      "public_size": 4096,
+      "same_as_reference": false
+    }
+  ],
+  "nonsecure_sha256": "6e7d0d178e6f9ac596babde893e15eeee36d8760eaa80e1b353288aec51f3b8f",
+  "compact_glyph_metrics_text_matches_reference": true,
+  "host_suite": "PASS: wallet core, receive QR, public protocol 20870 checks, framebuffer, SFDP 16675 checks, reference/DIY chip policy",
+  "toolchain": "Arm GNU 13.2.Rel1; Pico SDK 2.3.1; Pillow 13.0.0; local host MSVC C11",
+  "scope": "Public-source build preserves prior sanitization and artwork generators. Not a signed release, bit-identical reference claim, hardware acceptance, or whole-device security audit.",
+  "new_runtime_files_reference_equal_after_line_ending_normalization": {
+    "src/wallet_vault_rp2350.c": true,
+    "src/wallet_vault_rp2350.h": true,
+    "src/wallet_visuals.h": true,
+    "src/bn_flash_profile.c": true,
+    "src/bn_flash_profile.h": true,
+    "src/bn_sfdp_rp2350.c": true
+  }
+}

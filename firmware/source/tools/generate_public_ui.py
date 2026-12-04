@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS
 # SPDX-License-Identifier: Apache-2.0
-"""Generate RC4 UI headers in an isolated source copy from reviewed inputs."""
+"""Generate RC5 UI headers in an isolated source copy from reviewed inputs."""
 
 import argparse
 import hashlib
@@ -62,7 +62,7 @@ def main():
                         help="assets directory of an isolated build source copy")
     args = parser.parse_args()
     if PIL.__version__ != "13.0.0":
-        parser.error(f"Pillow 13.0.0 required for RC4 pixel identity; found {PIL.__version__}")
+        parser.error(f"Pillow 13.0.0 required for RC5 pixel identity; found {PIL.__version__}")
     assets = args.out_dir.resolve()
     script_assets = Path(__file__).resolve().parents[1] / "assets"
     if assets == script_assets:
@@ -81,6 +81,7 @@ def main():
     shutil.copyfile(sources["boot.png"], assets / "brand_boot_user.png")
     subprocess.run([sys.executable, str(assets / "generate_brand_boot.py")], check=True, cwd=assets)
     subprocess.run([sys.executable, str(assets / "generate_premium.py")], check=True, cwd=assets)
+    subprocess.run([sys.executable, str(assets / "pack_glyph_metrics.py")], check=True, cwd=assets)
     emblem_header(sources["emblem.png"], assets / "brand_emblem_46x51.h")
     outputs = {name: sha(assets / name) for name in
                ("brand_boot_user_288.h", "bw_premium_assets.h", "bw_packed_visuals.h", "brand_emblem_46x51.h")}
@@ -90,7 +91,7 @@ def main():
         "bw_packed_visuals.h": "c43d66eb42a1600be6ae8232b7a2222a1a73c0d62c19485c0dbf6c1a4cfe40c4",
     }.items():
         if outputs[name] != expected:
-            raise ValueError(f"RC4 UI output differs: {name}: {outputs[name]}")
+            raise ValueError(f"RC5 UI output differs: {name}: {outputs[name]}")
     print(json.dumps({"input_sha256": digests, "generated_sha256": outputs}, indent=2))
 
 

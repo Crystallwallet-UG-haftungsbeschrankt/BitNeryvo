@@ -1,4 +1,5 @@
 #include "wallet_vault_rp2350.h"
+#include "bn_flash_profile.h"
 #include <string.h>
 
 #if !defined(BWT_TEST_ONLY) || BWT_TEST_ONLY != 1
@@ -45,9 +46,11 @@ _Static_assert(FLASH_PAGE_SIZE==256 && FLASH_SECTOR_SIZE==4096,"Unexpected geome
 #define RAMFUNC(name) __no_inline_not_in_flash_func(name)
 #endif
 
-enum {OP_IDENTIFY,OP_ERASE,OP_PROGRAM};
+enum {OP_IDENTIFY,OP_ERASE,OP_PROGRAM,OP_SFDP};
 static bw_vault_hw_report report;
 static uint8_t stage[256];
+static bn_sfdp_capture sfdp_capture;
+static bn_sfdp_status sfdp_status;
 static uint8_t erased,written;
 static bool busy;
 static bool platform_guard(void);
@@ -77,6 +80,7 @@ static bool RAMFUNC(guard_check)(bw_vault_guard_code code,uint32_t actual,
 #define GUARD(code,actual,expected) guard_check(BW_VAULT_GUARD_##code,(actual),(expected),GUARD_EQUAL)
 static bool fail(bw_vault_hw_error error) {
     report.ready=false;report.failed=true;report.error=error;
+    wipe(&sfdp_capture,sizeof sfdp_capture);
     wipe(stage,sizeof stage);erased=written=0;busy=false;return false;
 }
 void bw_vault_rp2350_disable(void) {(void)fail(BW_VAULT_HW_DISABLED);}
@@ -142,10 +146,20 @@ bool bw_vault_rp2350_init(bw_vault_io *out) {
     busy=true;bool ok=platform_operation(OP_IDENTIFY,0,id);busy=false;
     report.jedec_id=(uint32_t)id[1]<<16|(uint32_t)id[2]<<8|id[3];wipe(id,sizeof id);
     if(!ok)return fail(BW_VAULT_HW_WATCHDOG);
-    /* Measured on this serial-bound board. XMC XM25QH128C/D share RDID204018
-     * and the validated 24-bit/256B PP02/4KiB SE20/RDSR05-WIP0 profile.
-     * RDID does not identify the C/D suffix. No status-register writes. */
-    if(report.jedec_id!=UINT32_C(0x204018))return fail(BW_VAULT_HW_IDENTITY);
+    if(report.jedec_id==0 || report.jedec_id==UINT32_C(0xffffff))return fail(BW_VAULT_HW_IDENTITY);
+    /* Public capability discovery, not a manufacturer allowlist. Collection
+     * stays inside the existing Secure/IRQ-off/live-watchdog boundary; parser
+     * runs after XIP restoration. No status-register or addressing-mode writes. */
+    sfdp_status=BN_SFDP_IO;
+    busy=true;ok=platform_operation(OP_SFDP,0,(uint8_t *)&sfdp_capture);busy=false;
+    if(!ok)return fail(BW_VAULT_HW_WATCHDOG);
+    bn_flash_profile qualified;
+    memset(&qualified,0,sizeof qualified);
+    if(sfdp_status==BN_SFDP_OK)
+        sfdp_status=bn_sfdp_validate(&sfdp_capture,report.jedec_id,&qualified);
+    wipe(&sfdp_capture,sizeof sfdp_capture);
+    wipe(&qualified,sizeof qualified);
+    if(sfdp_status!=BN_SFDP_OK)return fail(BW_VAULT_HW_IDENTITY);
     if(!platform_guard())return fail(BW_VAULT_HW_BOUNDARY);
     report.ready=true;
     *out=(bw_vault_io){&report,read_slot,erase_slot,program_slot,random_bytes};return true;
@@ -230,6 +244,7 @@ static bool platform_firmware(void) {
         (uintptr_t)__data_end__<=UINT32_C(0x2003a000) &&
         code_ram((uintptr_t)platform_operation) && code_ram((uintptr_t)quiet_hardware) &&
         code_ram((uintptr_t)flash_range_erase) && code_ram((uintptr_t)flash_range_program) &&
+        code_ram((uintptr_t)bn_sfdp_collect) && code_ram((uintptr_t)bn_sfdp_rp2350_read) &&
         code_ram((uintptr_t)flash_do_cmd_cs) && bw_firmware_check_run(&fw);
     wipe(&fw,sizeof fw);return ok;
 }
@@ -289,8 +304,9 @@ static bool RAMFUNC(platform_operation)(unsigned op,uint32_t offset,uint8_t *dat
     extra_erase=offset==BW_ATTEMPT_SECTOR0_OFFSET || offset==BW_ATTEMPT_SECTOR1_OFFSET;
     extra_program=offset>=BW_ATTEMPT_SECTOR0_OFFSET && offset<BW_ATTEMPT_SECTOR1_OFFSET+4096u && offset%256u==0;
 #endif
-    if(op>OP_PROGRAM ||
+    if(op>OP_SFDP ||
        (op==OP_IDENTIFY && (offset || !data)) ||
+       (op==OP_SFDP && (offset || data!=(uint8_t *)&sfdp_capture)) ||
        (op==OP_ERASE && !extra_erase && offset!=BW_VAULT_SLOT0_OFFSET && offset!=BW_VAULT_SLOT1_OFFSET) ||
        (op==OP_PROGRAM && (!data || (!extra_program && offset!=BW_VAULT_SLOT0_OFFSET && offset!=BW_VAULT_SLOT0_OFFSET+256 && offset!=BW_VAULT_SLOT0_OFFSET+512 &&
            offset!=BW_VAULT_SLOT1_OFFSET && offset!=BW_VAULT_SLOT1_OFFSET+256 && offset!=BW_VAULT_SLOT1_OFFSET+512))))return false;
@@ -315,13 +331,15 @@ static bool RAMFUNC(platform_operation)(unsigned op,uint32_t offset,uint8_t *dat
     if(ok) {
         if(op==OP_IDENTIFY) {
             uint8_t tx[4]={0x9f,0,0,0};flash_do_cmd(tx,data,4);wipe(tx,sizeof tx);
+        } else if(op==OP_SFDP) {
+            sfdp_status=bn_sfdp_collect(bn_sfdp_rp2350_read,NULL,&sfdp_capture);
         } else if(op==OP_ERASE)flash_range_erase(offset,4096);
         else flash_range_program(offset,data,256);
         ok=quiet_hardware() && watchdog_clock_ok() &&
             (watchdog_hw->ctrl&WATCHDOG_CTRL_ENABLE_BITS);
         /* Keep the watchdog armed THROUGH XIP readback: failed XIP restore
          * could otherwise stall the first load after a premature disarm. */
-        if(ok && op!=OP_IDENTIFY) {
+        if(ok && (op==OP_ERASE || op==OP_PROGRAM)) {
             const volatile uint8_t *readback=(const volatile uint8_t *)(uintptr_t)(XIP_BASE+offset);
             size_t count=op==OP_ERASE?4096u:256u;
             for(size_t i=0;i<count;++i) {

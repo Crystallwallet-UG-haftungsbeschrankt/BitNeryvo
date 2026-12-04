@@ -62,6 +62,20 @@ def main():
             subprocess.run(command, env=env, cwd=temp, check=True)
             subprocess.run([str(exe)], env=env, cwd=temp, check=True)
 
+        # Compile the actual RC5 collector/parser/5A adapter against hardware stubs.
+        exe = Path(temp) / ("flash_profile" + (".exe" if os.name == "nt" else ""))
+        files = [str(ROOT / name) for name in ("src/bn_flash_profile.c", "src/bn_sfdp_rp2350.c", "tests/sfdp/test_profile.c")]
+        stubs = str(ROOT / "tests/sfdp/stubs")
+        defines = ("PICO_RP2350=1", "__ARM_FEATURE_CMSE=3")
+        if msvc:
+            command = [cc, "/nologo", "/std:c11", "/W4", "/WX", "/TC", "/I"+stubs,
+                       *("/D"+d for d in defines), *files, "/Fe:"+str(exe)]
+        else:
+            command = [cc, "-std=c11", "-Wall", "-Wextra", "-Werror", "-I", stubs,
+                       *("-D"+d for d in defines), *files, "-o", str(exe)]
+        subprocess.run(command, env=env, cwd=temp, check=True)
+        subprocess.run([str(exe)], env=env, cwd=temp, check=True)
+
         # The reference-profile tests use an isolated, synthetic board list.
         # The product source tree never receives a test enrollment file.
         fixture = Path(temp) / "policy"

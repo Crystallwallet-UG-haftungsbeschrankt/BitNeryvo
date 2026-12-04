@@ -1669,7 +1669,7 @@ void bw_wallet_hd_ui_draw(bw_wallet_hd_ui *u,const bw_wallet_canvas *c,uint32_t 
         bw_visual_text(c,(320-bw_visual_width(product,24))/2,379,product,24,C_WHITE);
         bw_visual_text(c,(320-bw_visual_width(tagline,12))/2,418,tagline,12,C_DIM);
 #if defined(BWT_DIY_CHIPID_PRODUCTION) && BWT_DIY_CHIPID_PRODUCTION
-        small(c,52,454,"DIY CHIP-ID / 1.2.3-RC4 DEV",C_DIM);
+        small(c,52,454,"DIY CHIP-ID / 1.2.3-RC5 DEV",C_DIM);
 #else
         small(c,111,454,"MAINNET / DEV",C_DIM);
 #endif
@@ -1681,7 +1681,7 @@ void bw_wallet_hd_ui_draw(bw_wallet_hd_ui *u,const bw_wallet_canvas *c,uint32_t 
 #if defined(BWT_DIY_RAM_TEST) && BWT_DIY_RAM_TEST
     small(c,52,44,"DIY / RAM-TEST / 1.2.3-RC3",C_DIM);
 #elif defined(BWT_DIY_CHIPID_PRODUCTION) && BWT_DIY_CHIPID_PRODUCTION
-    small(c,52,44,"DIY / FW 1.2.3-RC4 / USB",C_DIM);
+    small(c,52,44,"DIY / FW 1.2.3-RC5 / USB",C_DIM);
 #elif defined(BWT_PERSISTENT_VAULT) && BWT_PERSISTENT_VAULT
 #if defined(BWT_R5_AB) && BWT_R5_AB
     small(c,52,44,"MAINNET / FW 1.2.2 / A/B",C_DIM);

@@ -1,5 +1,9 @@
 # Changelog
 
+## RC5 source preparation · E11 target
+
+The vault now validates bounded SFDP capabilities instead of accepting only one flash manufacturer ID. Unsupported geometry, timings and address modes fail closed. Losslessly packed glyph metrics preserve the display within the existing memory budget. The repository includes portable profile regressions and retains existing public-source build inputs. RC4 downloads remain historical; the RC5 first installer is not released by this source change. See [build and evidence scope](docs/BUILD.md).
+
 ## DIY firmware · 1.2.3-RC4
 
 We read the individual chip identifier from the RP2350 ROM. The DIY profile accepts valid identifiers on compatible, provisioned boards. It checks the board, flash layout and security settings before opening the persistent vault. [Signed RC4/E10 firmware](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4) · [DIY source and tests](firmware/README.md)

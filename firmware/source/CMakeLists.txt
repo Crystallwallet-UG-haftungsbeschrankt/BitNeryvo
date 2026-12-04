@@ -9,7 +9,7 @@ project(bitneryvo_security_lab C CXX ASM)
 set(CMAKE_C_STANDARD 11)
 pico_sdk_init()
 if(NOT BWT_DIY_CHIPID_PRODUCTION)
-    message(FATAL_ERROR "Select the RC4 DIY profile with BWT_DIY_CHIPID_PRODUCTION=ON")
+    message(FATAL_ERROR "Select the RC5 DIY profile with BWT_DIY_CHIPID_PRODUCTION=ON")
 endif()
 option(BWT_BUILD_WALLET_HD_DEV "Build volatile mainnet HD development wallet" OFF)
 option(BWT_ENABLE_PERSISTENT_VAULT "Enable experimental encrypted DEV vault" OFF)
@@ -164,6 +164,7 @@ if(BWT_BUILD_WALLET_HD_DEV OR BWT_RAM_BOOT_CANDIDATE)
     if(BWT_ENABLE_PERSISTENT_VAULT)
         target_sources(${BWT_HD_TARGET} PRIVATE
             src/wallet_storage.c src/wallet_vault.c src/wallet_vault_rp2350.c
+            src/bn_flash_profile.c src/bn_sfdp_rp2350.c
             src/attempt_lock/bw_attempt.c
             vendor/trezor-crypto/chacha20poly1305/chacha_merged.c
             vendor/trezor-crypto/chacha20poly1305/poly1305-donna.c
@@ -234,8 +235,8 @@ if(BWT_BUILD_WALLET_HD_DEV OR BWT_RAM_BOOT_CANDIDATE)
             "${CMAKE_CURRENT_LIST_DIR}/linker/hd_dev" FILES section_extra_post_scratch.incl)
     endif()
     if(BWT_DIY_CHIPID_PRODUCTION)
-        pico_set_program_name(${BWT_HD_TARGET} "BitNeryvo DIY Chip-ID RC4 DEV")
-        pico_set_program_version(${BWT_HD_TARGET} "1.2.3-rc4-diy-dev")
+        pico_set_program_name(${BWT_HD_TARGET} "BitNeryvo DIY Chip-ID RC5 DEV")
+        pico_set_program_version(${BWT_HD_TARGET} "1.2.3-rc5-diy-dev")
     elseif(BWT_RAM_BOOT_CANDIDATE AND BWT_ENABLE_PERSISTENT_VAULT AND BWT_NATIVE_PROTOCOL AND BWT_PSBT_SIGNING AND BWT_BOOT_POLICY_MODE STREQUAL "PRODUCTION" AND NOT BWT_R5_AB)
         pico_set_program_name(${BWT_HD_TARGET} "BitNeryvo Wallet")
         # Copyright 2026 Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS

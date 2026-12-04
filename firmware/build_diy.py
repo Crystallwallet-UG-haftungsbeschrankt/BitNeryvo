@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS
 # SPDX-License-Identifier: Apache-2.0
-"""Build the RC4 DIY RP2350 ELF from a clean, isolated source copy.
+"""Build the RC5 DIY RP2350 ELF from a clean, isolated source copy.
 
 No device, signing, provisioning, or package installation is performed.
 """
@@ -18,7 +18,7 @@ FIRMWARE = Path(__file__).resolve().parent
 SOURCE = FIRMWARE / "source"
 REPO = FIRMWARE.parent
 TARGET = "bitneryvo_wallet_ram_candidate"
-RC4_SOURCE_DATE_EPOCH = "1796299200"  # 2026-12-03 12:00 UTC
+RC5_SOURCE_DATE_EPOCH = "1796385600"  # 2026-12-04 12:00 UTC
 
 
 def run(*argv, env=None):
@@ -46,8 +46,8 @@ def main():
                         help="directory containing picotoolConfig.cmake")
     parser.add_argument("--pioasm-dir", type=Path,
                         help="directory containing pioasmConfig.cmake (if no host C++ compiler)")
-    parser.add_argument("--source-date-epoch", default=RC4_SOURCE_DATE_EPOCH,
-                        help="build timestamp; default is the RC4 reference date")
+    parser.add_argument("--source-date-epoch", default=RC5_SOURCE_DATE_EPOCH,
+                        help="build timestamp; default is the RC5 reference date")
     args = parser.parse_args()
 
     output = args.out_dir.resolve()

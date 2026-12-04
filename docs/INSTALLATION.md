@@ -1,6 +1,16 @@
 # Firmware installation and recovery
 
+The current checkout is the **RC5 source profile**, targeting E11 when signed. Its [SFDP capability checks](../firmware/FLASH-PROFILE.md) replace the historical RC4 single-ID restriction. This does not release a first installer or establish that arbitrary new modules are compatible. Full new-device provisioning acceptance remains pending. The RC4 package descriptions below apply only to those existing historical downloads.
+
 Our **1.2.3-RC4 DIY** profile uses the Legacy PT0 flash layout and USB firmware updates. The microSD slot supports public wallet export.
+
+## RC5 update on an already provisioned wallet
+
+Use the [RC5 release](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc5) and the exact assets listed in [release verification](RELEASES.md). Download `BitNeryvo-FW1.2.3-RC5-FlashCompat-E11-DEV-download.zip` and `BitNeryvo-Firmware-Update-RC5-E11-Windows-x64.zip`. Check both ZIP hashes against `SHA256SUMS.txt`, extract each archive, start the RC5 updater and select the firmware directory containing `C-PRODUCTION.signed.uf2`. The updater verifies the production signature, canonical RC5 image and connected device before asking for update confirmation. Keep the device connected until complete firmware-area readback succeeds.
+
+There is no automatic firmware start. Decide separately before a normal cold boot: it can irreversibly raise rollback to E11. After starting, check the RC5 menu and your known receiving address on the device. Never enter your seed or storage password into the PC updater. This procedure updates a provisioned compatible device; it does not initialize a factory-new board.
+
+**Deutsch:** Lade die beiden oben genannten RC5-ZIPs aus dem [RC5-Release](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc5) und vergleiche ihre SHA-256-Werte mit `SHA256SUMS.txt`. Entpacke beide Archive, starte den RC5-Updater und wähle den Firmwareordner mit `C-PRODUCTION.signed.uf2`. Bestätige erst nach der Paket- und Geräteprüfung. Warte auf das vollständige Rücklesen. Ein normaler Kaltstart ist ein eigener Schritt und kann E11 dauerhaft setzen. Prüfe danach RC5-Menü und bekannte Empfangsadresse am Gerät. Gib keine Seedwörter oder Speicherpasswörter in den PC-Updater ein. Für fabrikneue Geräte ist dies keine Erstinstallation.
 
 ## Device compatibility
 
@@ -9,6 +19,10 @@ The DIY profile reads each board's public chip identifier from the ROM. It also 
 For an update on a provisioned device, match the module, flash layout and security profile to the signed image. Verify its signature with the trusted verification key and compare its checksum with the release manifest. Check the intended flash region before writing and compare its full contents with the signed image after transfer.
 
 ## Factory-new reference module
+
+The separate `852018` test module has unprovisioned public security settings, but its complete read-only 16 MiB scan found neither erased flash nor the approved factory demonstration image. The first-install candidate therefore blocks overwriting it. The owner wishes to preserve those contents. Do not equate unprovisioned security bits with an empty device; blank-board-to-E11 acceptance remains pending.
+
+**Deutsch:** Das separate Testmodul mit Flash-Kennung `852018` hat noch unprovisionierte öffentliche Sicherheitseinstellungen. Der vollständige lesende Vergleich aller 16 MiB erkannte jedoch weder leeren Flash noch das freigegebene Werksdemo. Der Erstinstallationskandidat sperrt deshalb das Überschreiben. Der vorhandene Inhalt soll erhalten bleiben; die vollständige Abnahme vom leeren Gerät bis E11 bleibt offen.
 
 Our signed RC4/E10 update contains the wallet application. Before a new Waveshare RP2350-Touch-LCD-3.5 can run it as a protected wallet, the device needs our signed partition table, trusted public boot-key fingerprints, Secure Boot and locked debug access. These one-time settings persist across firmware updates. The updater checks them before it writes the application.
 
