@@ -1,0 +1,2 @@
+# Preserve exact manifest/notice bytes used to reconstruct pinned materials.
+native-overlay/** -text

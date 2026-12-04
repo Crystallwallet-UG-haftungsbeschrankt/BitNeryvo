@@ -1,0 +1,10 @@
+BitNeryvo RC5/E11 first-install candidate
+Copyright 2026 Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS
+
+Original installer, tests, SRAM diagnostic and bounded SFDP profile contributions in this source tree are provided under Apache License 2.0; see LICENSE. Third-party implementations retain their own terms.
+
+The native reader is Picotool 2.3.1 linked with libusb 1.0.29. The complete original shared relink/source materials and component licenses are in native-kit/relink/. The protected-writer executable is not included in this first-install source package.
+
+The SRAM diagnostic uses Pico SDK 2.3.1 and TinyUSB; source/license materials and SDK build requirements are described in README.md. Python/Tcl/Tk/PyInstaller and runtime dependency notices are collected from the pinned build environment by helpers/windows/packaging/notices. The exact cryptography 50.0.0/OpenSSL 4.0.1 and Cargo notices are also in runtime-licenses/.
+
+No signing keys, customer/device receipts or wallet firmware binaries are distributed in this source tree. Public signature hashes identify required external build inputs; they do not authorize a hardware operation.

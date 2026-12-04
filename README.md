@@ -18,7 +18,7 @@ We develop BitNeryvo at **Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTI
 
 | What you have | Where to start |
 | --- | --- |
-| New Waveshare reference module, including a board that starts a demo | Initial setup installs a partition table and establishes which signing key the chip trusts. Our first installer is in hardware testing. The RC5 update ZIP below requires an already configured wallet. [First-install availability and compatible hardware](docs/INSTALLATION.md#factory-new-reference-module) |
+| New Waveshare reference module, including a board that starts a demo | Initial setup installs a partition table and establishes which signing key the chip trusts. Our [first-installer source and offline tests](tools/first-install-rc5/README.md) are available for review. The end-to-end hardware test is still open. The RC5 update ZIP below requires an already configured wallet. [First-install availability and compatible hardware](docs/INSTALLATION.md#factory-new-reference-module) |
 | Configured BitNeryvo wallet | Install the signed RC5 update over USB using our Windows x64 helper. The first normal start can permanently set the minimum firmware level to **E11**. Firmware below E11 will then stop booting. [Device requirements and recovery](docs/INSTALLATION.md) |
 | Working wallet you want to use with Sparrow | Export a watch-only account over USB or microSD. Use our PSBT Signer helper to send a transaction to the device for review. [Sparrow Export and PSBT Signer downloads and instructions](docs/USER_NOTICE.md) |
 
@@ -61,7 +61,7 @@ Wir entwickeln BitNeryvo bei der **Crystallwallet UG (haftungsbeschränkt) · TE
 
 | Was du hast | Was du brauchst |
 | --- | --- |
-| Neues Waveshare-Referenzmodul, auch mit vorinstallierter Demo | Die Ersteinrichtung installiert die Partitionstabelle und hinterlegt den vertrauenswürdigen Signierschlüssel im Chip. Unser Erstinstaller ist im Gerätetest. Das RC5-Update-ZIP setzt ein eingerichtetes Wallet voraus. [Stand der Erstinstallation und unterstützte Hardware](docs/INSTALLATION.md#ersteinrichtung-eines-neuen-moduls) |
+| Neues Waveshare-Referenzmodul, auch mit vorinstallierter Demo | Die Ersteinrichtung installiert die Partitionstabelle und hinterlegt den vertrauenswürdigen Signierschlüssel im Chip. Unser [Erstinstaller mit Quellcode und Offline-Tests](tools/first-install-rc5/README.md) ist zur Durchsicht verfügbar. Der vollständige Gerätetest steht noch aus. Das RC5-Update-ZIP setzt ein eingerichtetes Wallet voraus. [Stand der Erstinstallation und unterstützte Hardware](docs/INSTALLATION.md#ersteinrichtung-eines-neuen-moduls) |
 | Bereits eingerichtetes BitNeryvo-Wallet | Das signierte RC5-Update wird per USB mit unserem Windows-x64-Helfer übertragen. Der erste normale Start kann die Mindeststufe dauerhaft auf **E11** anheben. Firmware unter E11 startet danach nicht mehr. [Geräteanforderungen und Wiederherstellung](docs/INSTALLATION.md) |
 | Laufendes Wallet für Sparrow | Exportiere die öffentlichen Kontodaten per USB oder microSD. Der PSBT-Signierhelfer übergibt eine Transaktion zur Prüfung an das Gerät. [Helfer und Anleitung für Sparrow](docs/USER_NOTICE.md) |
 
