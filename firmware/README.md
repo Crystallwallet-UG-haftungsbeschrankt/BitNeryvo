@@ -11,7 +11,7 @@ We read the individual chip identifier from each compatible RP2350B in our DIY p
 | [Public export protocol](source/src/wallet_protocol.c) | How we handle local approval, sessions and transfer of the public Sparrow export. |
 | [Display framebuffer](source/board/bw_framebuffer.c) | How we update changed display rows and clear retired frame data. |
 
-The source now includes the [RC5 flash profile](FLASH-PROFILE.md). RC4 downloads are historical and do not contain this capability parser. RC5 source availability does not imply a released first installer or new-board acceptance.
+Our [RC5 flash profile](FLASH-PROFILE.md) checks the capabilities of the installed flash. See [installation and device requirements](../docs/INSTALLATION.md) for first setup and updates.
 
 ## Run the portable tests
 

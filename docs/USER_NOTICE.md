@@ -1,6 +1,6 @@
 # Windows apps for BitNeryvo
 
-The [RC5/E11 firmware updater](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc5/BitNeryvo-Firmware-Update-RC5-E11-Windows-x64.zip) includes German and English instructions. Download the matching [signed RC5 firmware](RELEASES.md), compare the checksums, extract both ZIPs separately and select the firmware directory containing `C-PRODUCTION.signed.uf2`. The app checks the firmware and connected device before asking for transfer confirmation. Follow the [RC5 update and rollback guide](INSTALLATION.md#rc5-update-on-an-already-provisioned-wallet).
+The [RC5/E11 firmware updater](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc5/BitNeryvo-Firmware-Update-RC5-E11-Windows-x64.zip) includes German and English instructions. Download the matching [signed RC5 firmware](RELEASES.md), compare the checksums, extract both ZIPs separately and select the extracted file `C-PRODUCTION.signed.uf2`. The app checks the firmware and connected device before asking for transfer confirmation. Follow the [RC5 update and rollback guide](INSTALLATION.md#rc5-update-on-an-already-provisioned-wallet).
 
 The Sparrow Export and PSBT Signer helpers are unchanged; download their portable ZIPs for 64-bit Windows from the [existing RC4 Windows apps release](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4).
 

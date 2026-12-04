@@ -1,4 +1,4 @@
-# RC4 interface inputs
+# Interface inputs for BitNeryvo 1.2.3-RC5
 
 `NotoSans-Regular.ttf` and `NotoSans-Bold.ttf` are from
 [`notofonts/noto-fonts`](https://github.com/notofonts/noto-fonts/tree/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSans),
@@ -10,7 +10,7 @@ The original boot, portrait and emblem PNGs are in `artwork/interface/` at the
 repository root. They are CC BY 4.0 works of Crystallwallet UG
 (haftungsbeschränkt) · TEDDYSOLUTIONS. See the artwork notices there.
 
-The Sparrow icon is **not included** here. For a local RC4 build, provide the
+The Sparrow icon is **not included** here. For a local RC5 build, provide the
 original `src/main/resources/image/sparrow-icon.png` from the official
 [`sparrowwallet/sparrow` repository](https://github.com/sparrowwallet/sparrow/blob/16e73ebc3244e3ac89aa1cd4f4a535cbe2dc0ea2/src/main/resources/image/sparrow-icon.png)
 at commit `16e73ebc3244e3ac89aa1cd4f4a535cbe2dc0ea2`, SHA-256
@@ -26,4 +26,4 @@ an isolated source copy. `bw_premium_assets.h` and `bw_packed_visuals.h` must
 remain local because they contain Sparrow pixels. Their Noto bitmap portions
 retain the font's OFL terms, and the own artwork portions retain CC BY 4.0.
 `brand_emblem_46x51.h` is rebuilt from the released emblem for a separate UI
-profile. The RC4 device UI uses the verified premium and packed headers.
+profile. The RC5 device UI uses the verified premium and packed headers.
