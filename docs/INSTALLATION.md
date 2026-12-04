@@ -12,13 +12,17 @@ For an update on a provisioned device, match the module, flash layout and securi
 
 Our signed RC4/E10 update contains the wallet application. Before a new Waveshare RP2350-Touch-LCD-3.5 can run it as a protected wallet, the device needs our signed partition table, trusted public boot-key fingerprints, Secure Boot and locked debug access. These one-time settings persist across firmware updates. The updater checks them before it writes the application.
 
-We verified the signatures on the RC4 application and the matching partition table. We also read the initial boot settings on a separate module. The hardware test of the complete first installation through to a cold start with these protections enabled is still open. **We have not released a first-time installer.** Our [signed release](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4) updates an already configured wallet.
+Check the flash variant before enabling Secure Boot. Our reference wallet has flash ID `204018`. On a second Waveshare module we measured `852018`, even though the processor and ROM revisions matched. RC4 checks the flash ID when it opens wallet storage and accepts only `204018`. If your module reports `852018`, leave its security settings as supplied. The module name alone does not distinguish the two variants.
+
+We verified the signatures on the RC4 application and its partition table. The complete first installation through to a protected cold start is still unverified. **We have not released a first-time installer.** Our [signed release](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4) updates an already configured, compatible wallet.
 
 ## Ersteinrichtung eines neuen Moduls
 
 Das signierte RC4/E10-Update enthält die Wallet-Anwendung. Für den geschützten Betrieb braucht ein neues Waveshare RP2350-Touch-LCD-3.5 zusätzlich unsere signierte Partitionstabelle. Bei der Ersteinrichtung werden die Fingerabdrücke der vertrauenswürdigen öffentlichen Boot-Schlüssel im Chip hinterlegt, Secure Boot aktiviert und der Debug-Zugriff gesperrt. Diese Einstellungen gelten auch für spätere Updates. Der Windows-Updater prüft sie vor der Übertragung.
 
-Wir haben die Signaturen der RC4-Anwendung und der passenden Partitionstabelle geprüft und die anfänglichen Boot-Einstellungen an einem separaten Modul ausgelesen. Der vollständige Erstlauf bis zum Kaltstart mit aktivierten Schutzfunktionen steht noch aus. **Ein Erstinstaller ist noch nicht freigegeben.** Für ein bereits eingerichtetes Wallet gibt es das [signierte RC4-Update](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4).
+Prüfe die Flash-Variante vor dem Aktivieren von Secure Boot. Unser Referenz-Wallet hat die Flash-Kennung `204018`. Auf einem zweiten Waveshare-Modul haben wir `852018` gemessen, obwohl Prozessor- und ROM-Revision übereinstimmen. RC4 prüft die Kennung beim Öffnen des Wallet-Speichers und akzeptiert ausschließlich `204018`. Zeigt dein Modul `852018`, lass die Sicherheitseinstellungen im Auslieferungszustand. Die beiden Varianten tragen dieselbe Modulbezeichnung.
+
+Wir haben die Signaturen der RC4-Anwendung und der zugehörigen Partitionstabelle geprüft. Die vollständige Erstinstallation bis zum geschützten Kaltstart steht noch aus. **Ein Erstinstaller ist noch nicht freigegeben.** Für ein bereits eingerichtetes, kompatibles Wallet gibt es das [signierte RC4-Update](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4).
 
 ## First boot and recovery
 
