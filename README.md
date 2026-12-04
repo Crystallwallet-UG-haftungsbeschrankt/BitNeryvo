@@ -99,3 +99,35 @@ Wir verschlüsseln die gespeicherten Wallet-Geheimnisse und setzen voraus, dass 
 ## Project links / Projektlinks
 
 [BitNeryvo website](https://crystallwalletug.com/bitneryvo/) · [Changelog](CHANGELOG.md) · [Release status](docs/READINESS.md) · [Report a vulnerability](SECURITY.md) · [Licences](docs/LICENSING.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [CAD rights](docs/CAD_REVIEW.md) · [Contributing](CONTRIBUTING.md) · [Governance](GOVERNANCE.md) · [Donations / Spenden](SPENDEN.md) · [Risk information](DISCLAIMER.md) · [Provider information](IMPRESSUM.md) · [Legal information](docs/COMPLIANCE.md)
+
+## Support BitNeryvo / Freiwillig spenden
+
+Our firmware is free. If you would like to thank us for BitNeryvo, you can send any amount to **Crystallwallet UG (haftungsbeschränkt)**. Contributions are voluntary and carry no reward. Choose one Bitcoin Mainnet address below and check the scanned address before sending. Sending bitcoin may incur a network fee.
+
+Unsere Firmware ist kostenlos. Wenn du dich für BitNeryvo und unsere Arbeit bedanken möchtest, kannst du einen Betrag deiner Wahl an die **Crystallwallet UG (haftungsbeschränkt)** senden. Jede Spende ist freiwillig und ohne Gegenleistung. Wähle eine der drei Bitcoin-Mainnet-Adressen und vergleiche die gescannte Adresse vor dem Senden. Für die Transaktion können Bitcoin-Netzwerkgebühren anfallen.
+
+[Contribution terms / Hinweise zu Spenden](SPENDEN.md)
+
+### Address / Adresse 1
+
+```text
+bc1qpxhvfcplw4zgph9xplev63yuy7ltax73l72a5x
+```
+
+![QR 1 · Bitcoin Mainnet · Crystallwallet UG](artwork/donations/address-1.svg)
+
+### Address / Adresse 2
+
+```text
+bc1qvdusfsxhyqvvurs0vgmltnf8p3gxr22r2vegva
+```
+
+![QR 2 · Bitcoin Mainnet · Crystallwallet UG](artwork/donations/address-2.svg)
+
+### Address / Adresse 3
+
+```text
+bc1qm6lufpx3wa8ac6vgpjk4lry93dyn5stv0wfn7h
+```
+
+![QR 3 · Bitcoin Mainnet · Crystallwallet UG](artwork/donations/address-3.svg)
