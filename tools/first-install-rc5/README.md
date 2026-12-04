@@ -71,7 +71,7 @@ We checked this source against the runtime modules of `BitNeryvo-RC5-Ersteinrich
 
 We verified 35 integration tests, 20 probe tests and three material-boundary tests offline. The transport retains the same exclusive USB handle and avoids GET_INFO between EXIT_XIP and the fixed flash operations; failures retain phase, flash address and available Win32 error information in the journal.
 
-We have not validated this version on hardware. The original failed device run did not identify its precise failing phase, so its cause remains unconfirmed. After an uncertain write, stop: this version provides no automatic retry or recovery procedure.
+We verified this version’s signed partition-table and firmware transfer on a new module in a supervised recovery session. The full erase with this transport revision, the permanent security setup and a protected cold start through the standard installer still await hardware acceptance. The earlier USB interruption could not be tied to a specific command. The installer stops after an uncertain write. [Device test results](../../docs/INSTALLATION.md#factory-new-reference-module)
 
 ## Licenses and relinking
 

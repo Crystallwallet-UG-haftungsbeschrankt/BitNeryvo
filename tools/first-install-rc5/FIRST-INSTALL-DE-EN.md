@@ -4,7 +4,7 @@ Version 1.2.3-RC5 · Stand / Updated: 4 December 2026
 
 ## Deutsch
 
-Wir haben diese Fassung mit XIP-Transportfix offline geprüft. Eine Hardwareabnahme dieser Codeversion steht noch aus. Die Ursache des ursprünglichen Gerätefehlers ist mangels genauer Fehlerphase unbestätigt. Nach einem unklaren Schreibvorgang bleibt der Ablauf gesperrt.
+Wir haben den Schreibpfad dieser Fassung auf einem neuen Modul mit Flash `852018` im Labor geprüft. Die Abnahme des vollständigen Erstinstallers bis zum geschützten Start steht aus. Nach einem unklaren Schreibvorgang bleibt die Installation gesperrt. [Gerätetest](../../docs/INSTALLATION.md#ersteinrichtung-eines-neuen-moduls)
 
 Wir verwenden diesen Ablauf für eine zuvor physisch bestätigte neue RP2350-Platine. Die Software kann das Waveshare-Modell nicht kryptografisch aus öffentlichen Chipdaten beweisen. Sie prüft frische Flash-Eigenschaften über den gebundenen SRAM-Diagnosekandidaten; eine JEDEC-Herstellerkennung allein genügt nicht. Das positive Ergebnis muss `compatible_rc5` sein. Eine gültige SFDP-Beschreibung wird unabhängig vom Hersteller bewertet. Fehlende ältere Angaben dürfen ausschließlich durch das dokumentierte, eng gebundene historische Profil ergänzt werden.
 
@@ -24,7 +24,7 @@ Für einen eigenen Build: Die C-Datei ist im RC5-Release verfügbar; die benöti
 
 ## English
 
-We checked this XIP transport-fix version offline. Hardware acceptance of this code version is still outstanding. The cause of the original device failure remains unconfirmed because its precise phase was not recorded. An uncertain write leaves the workflow blocked.
+We verified the flash staging path in this version on a new `852018` module in the lab. Hardware acceptance of the full first installer through a protected cold start is pending. An uncertain write stops installation. [Device test results](../../docs/INSTALLATION.md#factory-new-reference-module)
 
 We use this first-install procedure for a physically confirmed new RP2350 board. Public chip metadata cannot cryptographically prove the Waveshare model. Fresh flash properties are checked using the pinned SRAM diagnostic; JEDEC manufacturer identity alone is insufficient. A positive `compatible_rc5` result is required. Complete supported SFDP is manufacturer-independent; only documented, narrowly bound historical profiles may supply missing legacy fields.
 

@@ -27,6 +27,12 @@
   "runtime_sources_match_reference_candidate": true,
   "material_boundary_tests": 3,
   "hardware_validation_current_version": false,
+  "supervised_staging_on_852018": {
+    "signed_partition_and_application_bytes_verified": 1048576,
+    "remaining_blank_bytes_verified": 15728640,
+    "security_configuration_changed": false,
+    "firmware_started": false
+  },
   "original_hardware_failure_cause": "Unconfirmed; original run did not identify the precise failure phase",
   "recovery_included": false,
   "current_version_tests": [
