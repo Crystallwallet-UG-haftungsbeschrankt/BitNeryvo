@@ -1,0 +1,5 @@
+Windows RC5/E11 updater runtime notices
+cryptography 50.0.0: installed _rust.pyd matches the pinned official wheel byte for byte. Its supplied Apache/BSD notices are included in licenses/cryptography. The runtime reports OpenSSL 4.0.1 (9 Jun 2026); exact-tag Apache license is included in runtime-rust/OpenSSL-4.0.1-LICENSE.txt.
+Cargo.lock comes from the official cryptography 50.0.0 source archive, checked against PyPI SHA256. All 32 registry crate archives were checked against this lockfile and their license/notice files included conservatively, including build-only dependencies. CRATE-SOURCES.json records exact URLs and checksums. Internal workspace crates use the cryptography licenses. The wheel does not contain a build-time crate manifest, so the exact statically linked crate closure cannot independently be established from the wheel alone.
+The separately bundled Python OpenSSL DLLs retain the existing OpenSSL 3.5.9 notice. Native USB libraries, corresponding sources, relinking materials and notices are supplied separately under licenses/native and sources/.
+No device connection or private customer material was used to build this package.

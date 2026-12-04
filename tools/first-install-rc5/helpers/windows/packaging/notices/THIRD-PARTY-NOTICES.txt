@@ -1,0 +1,51 @@
+BitNeryvo desktop applications - third-party notices
+
+Third-party components retain their own licenses. The application's license
+does not replace the licenses reproduced in this directory. Keep this directory
+with the application when redistributing it.
+
+Python 3.14.10: Python-LICENSE.txt is copied in full from the build interpreter,
+including its incorporated-software notices. The interpreter is packaged with
+the application; no changes to Python source are made by this build.
+https://docs.python.org/3.14/license.html
+
+Tcl/Tk 9.0.4: original license.terms extracted from the build interpreter's
+Tcl/Tk archives. The copyright and permission notices must be retained.
+https://github.com/tcltk/tcl/blob/core-9-0-4/license.terms
+https://github.com/tcltk/tk/blob/core-9-0-4/license.terms
+
+embit 0.8.0 (MIT) and pyserial 3.5 (BSD): retain the supplied copyright,
+permission/license and disclaimer texts with redistributed copies.
+https://github.com/diybitcoinhardware/embit/blob/master/LICENSE
+https://github.com/pyserial/pyserial/blob/v3.5/LICENSE.txt
+Exact distribution source URLs and hashes are in dependency-sources.json.
+The Python fallback's inherited Bitcoin Core/Pieter Wuille MIT attributions
+are preserved in additional/embit-vendored-MIT-NOTICE.txt and
+additional/Bitcoin-Core-MIT-COPYING.txt (key.py and py_ripemd160.py).
+
+PyInstaller 6.22.3: the bootloader exception allows distribution of the combined
+executable under the application's license. Runtime hooks have Apache-2.0
+terms. Its complete COPYING.txt is supplied. This build uses the installed
+bootloader without modifying its source; normal application resources are
+added by PyInstaller. No standalone bootloader is distributed.
+https://pyinstaller.org/en/v6.22.3/license.html
+
+Additional native-library notices are in additional/: OpenSSL 3.5.9,
+zlib-ng 2.2.4, Zstandard 1.5.7 and Tcl's LibTomMath. SOURCES.json identifies
+upstream license sources. Python-LICENSE.txt also includes the notices for
+incorporated software such as libffi and bzip2. Licenses of the pinned build
+tools are included for completeness; this is not a claim that each tool is
+present in the frozen runtime.
+
+Microsoft Distributable Code
+The Windows Python runtime includes Microsoft Distributable Code. The section
+"Additional Conditions for this Windows binary build" in Python-LICENSE.txt gives the applicable redistribution
+conditions. End users and redistributors must comply with those conditions:
+preserve copyright/trademark/patent notices, do not imply Microsoft endorsement,
+use the code only on Microsoft operating systems/runtime/application platforms,
+and do not include it in malicious, deceptive or unlawful programs. Pass these
+conditions and the original Python-LICENSE.txt to recipients. These conditions
+apply to the Microsoft code, not to the application's own source code.
+
+notice-manifest.json records SHA-256 hashes of the delivered notice files.
+Hashes establish file identity, not independent publisher authentication.

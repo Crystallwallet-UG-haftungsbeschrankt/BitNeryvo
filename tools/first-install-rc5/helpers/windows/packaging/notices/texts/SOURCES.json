@@ -1,0 +1,9 @@
+{
+  "Bitcoin-Core-MIT-COPYING.txt": "https://raw.githubusercontent.com/bitcoin/bitcoin/v22.0/COPYING",
+  "embit-vendored-MIT-NOTICE.txt": "https://raw.githubusercontent.com/bitcoin/bitcoin/v22.0/test/functional/test_framework/key.py",
+  "pyserial-3.5-LICENSE.txt": "https://raw.githubusercontent.com/pyserial/pyserial/v3.5/LICENSE.txt",
+  "libtommath-LICENSE.txt": "https://raw.githubusercontent.com/tcltk/tcl/core-9-0-4/libtommath/LICENSE",
+  "zstd-1.5.7-LICENSE.txt": "https://raw.githubusercontent.com/facebook/zstd/v1.5.7/LICENSE",
+  "OpenSSL-3.5.9-LICENSE.txt": "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.9/LICENSE.txt",
+  "zlib-ng-2.2.4-LICENSE.md": "https://raw.githubusercontent.com/zlib-ng/zlib-ng/2.2.4/LICENSE.md"
+}

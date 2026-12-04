@@ -1,0 +1,40 @@
+{
+  "status": "PASS_OFFLINE_SOURCE_CHECKS",
+  "hardware_access": false,
+  "probe_rebuild_exact_uf2_sha256": "42cf8984e278af03e203e4eaf791b8f9e694fc69738732193479c493c45e2aa5",
+  "probe_structure": "PASS",
+  "python_tests": {
+    "installer": 35,
+    "probe": 20,
+    "skipped": 0
+  },
+  "profile_asan_checks": 16675,
+  "windows_build_and_extracted_self_test": "PASS",
+  "native_material_files_verified": 34,
+  "private_device_or_account_data_found": false,
+  "wallet_binaries_in_source": false,
+  "public_sdk_example_private_key_removed": true,
+  "limits": [
+    "Source/build checks are not hardware acceptance",
+    "Native shared relink material includes historical writer sources/objects; no writer executable",
+    "Signed B/C build inputs supplied separately; no signing key included"
+  ],
+  "referenced_installer_zip_sha256": "01c52585a36b9f468cf415a608bf014de9ab85a27b97fc2a062cadb77cbf0dc4",
+  "referenced_installer_version": "RC5/E11 XIP transport-fix candidate, 4 December 2026",
+  "git_contents": "text sources only; native/SRAM materials reconstructed locally, ignored by Git",
+  "reference_package_relationship": "Runtime source matches the separately tested reference package; local packaging recipes differ to reconstruct materials and do not claim identical ZIP bytes.",
+  "repository_golden_tests": 15,
+  "runtime_sources_match_reference_candidate": true,
+  "material_boundary_tests": 3,
+  "hardware_validation_current_version": false,
+  "original_hardware_failure_cause": "Unconfirmed; original run did not identify the precise failure phase",
+  "recovery_included": false,
+  "current_version_tests": [
+    "35 integration tests",
+    "20 probe tests",
+    "3 material-boundary tests",
+    "15 unchanged repository boundary tests"
+  ],
+  "portable_xipfix_build_and_extracted_self_test": "PASS",
+  "current_build_material_hashes_verified": 148
+}

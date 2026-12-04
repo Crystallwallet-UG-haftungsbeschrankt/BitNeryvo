@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+build/
+OFFLINE-REPORT.json
+*.log
+outputs/
+native-kit/
+helpers/windows/first_install_probe/assets/

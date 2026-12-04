@@ -1,0 +1,3 @@
+# The Windows packager copies this metadata into the binary distribution.
+dependencies.json text eol=crlf
+texts/SOURCES.json text eol=crlf
