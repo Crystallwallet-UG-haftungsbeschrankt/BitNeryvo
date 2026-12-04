@@ -51,7 +51,7 @@ Our **1.2.3-RC5 DIY source profile** reads the public chip identifier from each 
 
 [**RC5/E11 signed release**](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc5) · [Asset names and verification](docs/RELEASES.md) · [RC5 build guide](docs/BUILD.md)
 
-On our provisioned reference wallet, the complete RC5 firmware readback matched and the operator confirmed a cold start, working main menu and unchanged first receiving address. The post-startup rollback counter was not separately read. See [RC5 and historical device results](docs/TESTING.md) and the [Windows app guide](docs/USER_NOTICE.md).
+We verified the complete firmware region on our configured reference wallet. After a cold start we opened the RC5 main menu and checked the first receiving address. It matched our previous address. See [RC5 and historical device results](docs/TESTING.md) and the [Windows app guide](docs/USER_NOTICE.md).
 
 ## Print the enclosure
 

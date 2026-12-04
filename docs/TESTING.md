@@ -2,11 +2,11 @@
 
 ## 1.2.3-RC5 signed reference wallet
 
-On 4 December 2026 the full 1,040,384-byte firmware partition on the existing provisioned reference wallet matched the production-signed RC5 image by readback. The operator then confirmed a normal cold start, a working RC5 main menu and the same first receiving address. The address and device serial are not published. Signed UF2 SHA-256: `a9207f7183507e09251e4f8ca865096479401a8f638bf86ee0a7bb9f7a89ba04`.
+On 4 December 2026 we verified the full 1,040,384-byte firmware region on our configured reference wallet. After a cold start we opened the RC5 main menu and checked that the first receiving address matched. SHA-256 of the signed UF2: `a9207f7183507e09251e4f8ca865096479401a8f638bf86ee0a7bb9f7a89ba04`.
 
-E11 is the signed target and the first boot was explicitly authorized. The rollback counter was not separately read after that start; E11 is not a measured post-startup value. These observations cover that existing wallet, not first installation on a factory-new module, every flash model or all runtime functions.
+RC5 targets E11. We measured E10 before the first normal start. The minimum level after that start remains unmeasured on this wallet.
 
-On the separate `852018` module, a complete read-only 16 MiB scan did not match erased flash or the approved factory demo, despite unprovisioned public security bits. The installer correctly refuses to overwrite unknown contents. The owner wishes to preserve them; no blank-board-to-E11 acceptance is inferred from this read-only check.
+Our RC5 diagnostic recognized the flash profile on two separate Waveshare modules with ID `852018`. Both modules contained software before Secure Boot was enabled. On one of them we verified all 16 MiB after erasing the flash.
 
 ## 1.2.3-RC5 source checks
 

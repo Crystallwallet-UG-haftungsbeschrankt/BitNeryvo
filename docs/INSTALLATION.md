@@ -18,9 +18,9 @@ For an update on a provisioned device, match the module, flash layout and securi
 
 ## Factory-new reference module
 
-The separate `852018` test module has unprovisioned public security settings, but its complete read-only 16 MiB scan found neither erased flash nor the approved factory demonstration image. The first-install candidate therefore blocks overwriting it. The owner wishes to preserve those contents. Do not equate unprovisioned security bits with an empty device; blank-board-to-E11 acceptance remains pending.
+A new module can arrive with software already installed. We found contents different from our reference factory image on two unprovisioned modules. A full factory erase removes that software and all other flash data. Use the regular update path for an existing wallet.
 
-**Deutsch:** Das separate Testmodul mit Flash-Kennung `852018` hat noch unprovisionierte öffentliche Sicherheitseinstellungen. Der vollständige lesende Vergleich aller 16 MiB erkannte jedoch weder leeren Flash noch das freigegebene Werksdemo. Der Erstinstallationskandidat sperrt deshalb das Überschreiben. Der vorhandene Inhalt soll erhalten bleiben; die vollständige Abnahme vom leeren Gerät bis E11 bleibt offen.
+**Deutsch:** Ein neues Modul kann mit vorinstallierter Software geliefert werden. Bei zwei noch unkonfigurierten Modulen wich der Flash-Inhalt von unserer Referenz-Werkssoftware ab. Ein vollständiges Löschen entfernt die Software und alle übrigen Flash-Daten. Verwende für ein bestehendes Wallet den normalen Updateweg.
 
 The signed RC5/E11 update contains the wallet application. Before a new Waveshare RP2350-Touch-LCD-3.5 can run it as a protected wallet, the device needs our signed partition table, trusted public boot-key fingerprints, Secure Boot and locked debug access. These one-time settings persist across firmware updates. The updater checks them before it writes the application.
 
