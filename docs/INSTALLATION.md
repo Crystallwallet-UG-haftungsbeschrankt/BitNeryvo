@@ -28,7 +28,7 @@ Check the flash capabilities before enabling Secure Boot. Our reference wallet h
 
 The complete first installation through to a protected cold start is still unverified. **We have not released a first-time installer.** The [signed RC5 release](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc5) updates an already configured, compatible wallet.
 
-We verified RC5 on an unprovisioned `852018` module up to the firmware transfer. Following an interrupted erase, we confirmed that all 16 MiB were blank. In a supervised recovery session we wrote the signed partition table and RC5 application. The first MiB matched the signed package byte for byte, and the remaining 15 MiB were still blank. The session ended in BOOTSEL. Permanent security setup and the first protected boot are still pending.
+We verified RC5 on an unprovisioned `852018` module up to the firmware transfer. Following an interrupted erase, we confirmed that all 16 MiB were blank. In a supervised recovery session we wrote the signed partition table and RC5 application. The first MiB matched the signed package byte for byte, and the remaining 15 MiB were still blank. On a subsequent manual start the wallet displayed a security stop. We then read the public settings in BOOTSEL: Secure Boot and both debug locks were off, and the rollback floor was E0. RC5 requires these protections before opening the wallet. The [first-installer activation step](../tools/first-install-rc5/helpers/windows/first_install_commission/core.py) configures them once. A protected cold start remains unverified.
 
 ## Ersteinrichtung eines neuen Moduls
 
@@ -38,7 +38,7 @@ Prüfe die Flash-Eigenschaften vor dem Aktivieren von Secure Boot. Unser Referen
 
 Die vollständige Erstinstallation bis zum geschützten Kaltstart steht noch aus. **Ein Erstinstaller ist noch nicht freigegeben.** Für ein bereits eingerichtetes, kompatibles Wallet gibt es das [signierte RC5-Update](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc5).
 
-Auf einem unkonfigurierten Modul mit Flash `852018` haben wir RC5 bis zur Firmwareübertragung geprüft. Nach einem unterbrochenen Löschlauf waren alle 16 MiB nachweislich leer. In einem beaufsichtigten Laborlauf haben wir die signierte Partitionstabelle und RC5 übertragen. Das erste MiB stimmte bytegenau mit dem Paket überein, die übrigen 15 MiB waren weiterhin leer. Das Modul blieb in BOOTSEL. Die dauerhafte Absicherung und der erste geschützte Start stehen noch aus.
+Auf einem unkonfigurierten Modul mit Flash `852018` haben wir RC5 bis zur Firmwareübertragung geprüft. Nach einem unterbrochenen Löschlauf waren alle 16 MiB nachweislich leer. In einem beaufsichtigten Laborlauf haben wir die signierte Partitionstabelle und RC5 übertragen. Das erste MiB stimmte bytegenau mit dem Paket überein, die übrigen 15 MiB waren weiterhin leer. Beim anschließenden manuellen Start zeigte das Wallet einen Sicherheitsstopp. Danach haben wir in BOOTSEL den Gerätestatus gelesen. Secure Boot und beide Debug-Sperren waren aus, die Rollback-Stufe war E0. RC5 setzt diese Schutzfunktionen voraus, bevor sich das Wallet öffnen lässt. Der [Aktivierungsschritt im Erstinstaller](../tools/first-install-rc5/helpers/windows/first_install_commission/core.py) richtet sie einmalig ein. Der geschützte Kaltstart steht noch aus.
 
 ## First boot and recovery
 

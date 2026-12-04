@@ -31,7 +31,14 @@
     "signed_partition_and_application_bytes_verified": 1048576,
     "remaining_blank_bytes_verified": 15728640,
     "security_configuration_changed": false,
-    "firmware_started": false
+    "firmware_started_by_staging_session": false,
+    "subsequent_manual_boot": "security_stop",
+    "public_status_after_manual_boot": {
+      "secure_boot": false,
+      "debug_disabled": false,
+      "secure_debug_disabled": false,
+      "rollback_floor": 0
+    }
   },
   "original_hardware_failure_cause": "Unconfirmed; original run did not identify the precise failure phase",
   "recovery_included": false,
