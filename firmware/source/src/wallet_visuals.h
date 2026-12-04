@@ -4,6 +4,7 @@
 #include "wallet_ui.h"
 #include "../board/bw_font_raster.h"
 #include "../assets/bw_premium_assets.h"
+#include "../assets/bw_packed_glyph_metrics.h"
 #include <stddef.h>
 
 typedef struct {
@@ -85,16 +86,36 @@ static inline void bw_visual_stroke_rect(const bw_wallet_canvas *c,int x,int y,i
     }
 }
 
-typedef struct { const bw_visual_glyph *glyphs; const uint8_t *bits; size_t bytes; } bw_visual_font;
+typedef struct { const uint8_t *metrics; const uint8_t *bits; size_t bytes; } bw_visual_font;
 static inline bw_visual_font bw_visual_select_font(unsigned size) {
     bw_visual_font f;
     switch(size) {
-    case 12:f.glyphs=bw_visual_font_12_glyphs;f.bits=bw_visual_font_12_bits;f.bytes=sizeof bw_visual_font_12_bits;break;
-    case 18:f.glyphs=bw_visual_font_18_glyphs;f.bits=bw_visual_font_18_bits;f.bytes=sizeof bw_visual_font_18_bits;break;
-    case 24:f.glyphs=bw_visual_font_24_glyphs;f.bits=NULL;f.bytes=sizeof bw_visual_font_24_bits;break;
-    default:f.glyphs=bw_visual_font_15_glyphs;f.bits=bw_visual_font_15_bits;f.bytes=sizeof bw_visual_font_15_bits;break;
+    case 12:f.metrics=bw_font_metrics_12;f.bits=bw_visual_font_12_bits;f.bytes=sizeof bw_visual_font_12_bits;break;
+    case 18:f.metrics=bw_font_metrics_18;f.bits=bw_visual_font_18_bits;f.bytes=sizeof bw_visual_font_18_bits;break;
+    case 24:f.metrics=bw_font_metrics_24;f.bits=NULL;f.bytes=sizeof bw_visual_font_24_bits;break;
+    default:f.metrics=bw_font_metrics_15;f.bits=bw_visual_font_15_bits;f.bytes=sizeof bw_visual_font_15_bits;break;
     }
     return f;
+}
+static inline uint32_t bw_visual_metric(const bw_visual_font *f,unsigned glyph) {
+    if(!f || !f->metrics || glyph>=102u)return 0;
+    const uint8_t *p=f->metrics+glyph*3u;
+    return (uint32_t)p[0]|((uint32_t)p[1]<<8)|((uint32_t)p[2]<<16);
+}
+/* Fixed 102-glyph table; offset is the bounded prefix of original bitmap
+ * lengths. No heap, changed pixel, unbounded walk or larger raster buffer. */
+static inline bw_visual_glyph bw_visual_metrics(const bw_visual_font *f,unsigned glyph) {
+    bw_visual_glyph result={0};
+    if(glyph>=102u)return result;
+    uint32_t value=bw_visual_metric(f,glyph);
+    result.width=(uint8_t)(value&31u);result.advance=(uint8_t)((value>>5)&31u);
+    result.top=(uint8_t)((value>>10)&31u);result.height=(uint8_t)((value>>15)&31u);
+    result.left=(int8_t)-(int)((value>>20)&3u);
+    for(unsigned i=0;i<glyph;++i) {
+        value=bw_visual_metric(f,i);
+        result.offset=(uint16_t)(result.offset+(((value&31u)*((value>>15)&31u)+7u)/8u));
+    }
+    return result;
 }
 static inline unsigned bw_visual_glyph_index(unsigned cp) {
     int extra=bw_font_extra_index(cp);
@@ -108,7 +129,7 @@ static inline int bw_visual_width(const char *s,unsigned size) {
     for(unsigned i=0;i<128u && *s;++i) {
         unsigned bytes,cp=bw_font_next(s,&bytes);
         s+=bytes;
-        width+=f.glyphs[bw_visual_glyph_index(cp)].advance;
+        width+=(int)((bw_visual_metric(&f,bw_visual_glyph_index(cp))>>5)&31u);
     }
     return width;
 }
@@ -117,7 +138,8 @@ static inline void bw_visual_text(const bw_wallet_canvas *c,int x,int y,const ch
     if(!c || !s || x<0 || y<0 || x>=320 || y>=480)return;
     for(unsigned i=0;i<128u && *s && x<320;++i) {
         unsigned bytes,cp=bw_font_next(s,&bytes);
-        const bw_visual_glyph *g=&f.glyphs[bw_visual_glyph_index(cp)];
+        bw_visual_glyph decoded=bw_visual_metrics(&f,bw_visual_glyph_index(cp));
+        const bw_visual_glyph *g=&decoded;
         s+=bytes;
         size_t count=(size_t)g->width*g->height;
         if(g->width>40u || g->height>40u || g->top>40u ||

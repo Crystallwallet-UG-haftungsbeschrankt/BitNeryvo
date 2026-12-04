@@ -30,9 +30,9 @@ class Intake:
 
 
 TRUST_BLOCKERS = (
-    "No public, pinned RC4 firmware signing trust anchor and compatible signature verifier.",
+    "No public, pinned RC5 firmware signing trust anchor and compatible signature verifier.",
     "No independent live proof that this exact device has Secure Boot enabled and debug locked.",
-    "No reviewed public RC4 multi-ID USB installation backend and flash readback gate.",
+    "No reviewed public RC5 multi-ID USB installation backend and flash readback gate.",
 )
 
 

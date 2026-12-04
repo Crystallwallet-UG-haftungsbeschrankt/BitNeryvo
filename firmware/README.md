@@ -1,4 +1,4 @@
-# BitNeryvo DIY firmware source · 1.2.3-RC4
+# BitNeryvo DIY firmware source · 1.2.3-RC5
 
 We read the individual chip identifier from each compatible RP2350B in our DIY production profile. The public identifier is for device identification. Our vault key uses the storage passphrase and a random salt.
 
@@ -11,10 +11,12 @@ We read the individual chip identifier from each compatible RP2350B in our DIY p
 | [Public export protocol](source/src/wallet_protocol.c) | How we handle local approval, sessions and transfer of the public Sparrow export. |
 | [Display framebuffer](source/board/bw_framebuffer.c) | How we update changed display rows and clear retired frame data. |
 
+The source now includes the [RC5 flash profile](FLASH-PROFILE.md). RC4 downloads are historical and do not contain this capability parser. RC5 source availability does not imply a released first installer or new-board acceptance.
+
 ## Run the portable tests
 
 From this directory, run `python source/tests/run_tests.py`. Use Python 3 and a C11 compiler (GCC, Clang or Visual Studio C tools). These tests run on your computer.
 
-The [RC4 DIY build guide](../docs/BUILD.md) explains how to build `FW1.2.3-RC4-ReceiveQR-DIY-Single-USB-DEV` from these sources. The build combines the Secure wallet, its Nonsecure USB service, microSD export and display data. Our [three original interface images](../artwork/interface/README.md) are included. The build uses a separate copy of the Sparrow icon from the upstream project.
+The [RC5 DIY build guide](../docs/BUILD.md) explains how to build the `FW1.2.3-RC5-FlashCompat-E11` source profile. The build combines the Secure wallet, its Nonsecure USB service, microSD export and display data. Our [three original interface images](../artwork/interface/README.md) are included. The build uses a separate copy of the Sparrow icon from the upstream project.
 
 Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS licenses our original code, including our microSD export implementation, under Apache-2.0. The Trezor components, FatFs, QR encoder, font data and board driver retain their respective notices. See the [component licences](THIRD-PARTY-NOTICES.md).

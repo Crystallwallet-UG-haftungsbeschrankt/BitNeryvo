@@ -46,11 +46,12 @@ typedef struct {
 } bw_vault_hw_report;
 /* Only the dedicated DEV/testnet copy_to_ram build. Core0 Secure privileged
  * Thread context, serialized with UI/session and with USB canceled/reset.
- * init performs read-only chip identity + JEDEC command (temporarily exits XIP),
+ * init performs read-only chip identity, JEDEC and bounded SFDP commands (temporarily exits XIP),
  * but never erases/programs flash. Requires an explicitly enrolled chip, A4/ROM4,
  * and in production the resident three-partition release layout and permissions,
- * measured RDID204018 (validated XMC XM25QH128C/D command profile; exact
- * suffix unconfirmed), no CS1 and exact 16MiB layout. Unknown hardware fails closed.
+ * validated SFDP 24-bit/256B PP02/4KiB SE20/RDSR05-WIP0 command profile,
+ * no CS1 and exact 16MiB layout. Unknown/incompatible capabilities fail closed.
+ * This is not a claim that every chip from any manufacturer is compatible.
  * Vault writes stay within its two configured4KiB sectors. The NEW factory
  * A/B profile additionally exposes the separate0x00ffb000/0x00ffc000 attempt
  * sectors through the indexed Secure-only wrapper; Legacy has no such wrapper.

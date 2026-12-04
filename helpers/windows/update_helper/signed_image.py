@@ -1,6 +1,6 @@
 # Copyright 2026 Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS
 # SPDX-License-Identifier: Apache-2.0
-"""Offline, deliberately narrow release FW1.2.3-RC4-Legacy-E10 PRODUCTION SRAM-package gate.
+"""Offline, deliberately narrow release FW1.2.3-RC5-Legacy-E11 PRODUCTION SRAM-package gate.
 
 Parses PICOBIN and UF2 independently of picotool; no device commands or writes.
 This is a candidate gate, not evidence that OTP enforces the signature.
@@ -210,8 +210,8 @@ def check_ram(b, entries):
     need(any(t <= (entry&~1) < t+n for _,t,n in loads), 'Entry not covered by load map')
     version = one(b,0x48)
     need(version['data'] == struct.pack('<4I', 0x02000448, 0x00010002,
-                                         0x004e000a, 0x00000051),
-         'Production version 1.2, rollback 10 and default rows 0x04e/0x051 required')
+                                         0x004e000b, 0x00000051),
+         'Production version 1.2, rollback 11 and default rows 0x04e/0x051 required')
     return entry,loads
 
 
@@ -221,7 +221,7 @@ def verify_uf2(data):
     Every flash page must be necessary for a signed load or the final signed
     metadata block. Uncovered bytes may only be canonical zero page padding.
     This prevents attaching arbitrary flash writes to an otherwise valid image.
-    Exact RC4 build admission is additionally enforced by backend_core's local
+    Exact RC5 build admission is additionally enforced by backend_core's local
     approved authenticated image digests, never a hash supplied next to the download.
     """
     packed=uf2(data)
@@ -229,7 +229,7 @@ def verify_uf2(data):
     block,entries,digest=signature(packed,TRUSTED_KEY_FP)
     entry,loads=check_ram(block,entries)
     need(all(s==t-RAM_START+FLASH_START for s,t,n in loads),
-         'Unexpected RC4 load-source mapping')
+         'Unexpected RC5 load-source mapping')
     sp,reset=struct.unpack('<2I',packed.read(FLASH_START,8))
     need(sp==0x20040000 and reset==entry,'Initial vector differs from signed entry policy')
     covered=[(s,s+n) for s,t,n in loads]+[(block['address'],block['end'])]
@@ -246,4 +246,4 @@ def verify_uf2(data):
             at=address+offset
             need(not value or any(a<=at<z for a,z in covered),'Nonzero unsigned padding')
     return {'uf2_sha256':sha(data),'independent_image_digest':digest,
-            'entry':entry,'rollback_epoch':10,'pages':tuple(packed.regions)}
+            'entry':entry,'rollback_epoch':11,'pages':tuple(packed.regions)}

@@ -1,6 +1,6 @@
 # Copyright 2026 Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS
 # SPDX-License-Identifier: Apache-2.0
-"""Authenticated RC4/E10 Legacy update transaction. No implicit reboot/provisioning.
+"""Authenticated RC5/E11 Legacy update transaction. No implicit reboot/provisioning.
 
 Transport methods are capabilities of the installed application, never loaded
 from an update package. Production uses NativeTransport; tests use memory doubles.
@@ -20,16 +20,13 @@ import uuid
 from . import signed_image
 
 START, END = 0x10002000, 0x10100000
-EPOCH = 10
-RELEASE = '1.2.3-RC4'
+EPOCH = 11
+RELEASE = '1.2.3-RC5'
 FIRMWARE_NAME = 'C-PRODUCTION.signed.uf2'
-# Canonical authenticated PICOBIN digest for reviewed RC4 raw ELF SHA256
-# 01c61d1272661bcaa6f7c7987f2fd18a2ebede3e6aaf76225c72939aba1c2e96.
-# Pinned picotool 2.3.1: seal --sign --hash --clear --no-squash --major 1
-# --minor 2 --rollback 10. Two distinct temporary QA keys produced this same
-# digest: it binds loaded bytes and boot metadata, not random signature bytes.
-# The image signature is independently required under the fixed production key.
-APPROVED_IMAGE_DIGESTS = frozenset({'955a68930cec5c1769a94722209613f055f160e9aa06ef41578b50176d038465'})
+# Filled only after independent verification of the signed RC5 release.
+# Canonical authenticated payload of the reproducibly built RC5, before the
+# separate production signature. The production signer is checked independently.
+APPROVED_IMAGE_DIGESTS = frozenset({'a7fec38967df1ab733a92140123b48cbfdf4593dca0616e114126cbd9d1f4038'})
 PT_WORDS = (16, 0x31, 0x103, 0x03ffe000, 0x8000,
             0xc41fe002, 0xc4021001, 1, 0, 0x01ffa100, 0x00001001, 2, 0,
             0x0dffeffe, 0x0c001001, 3, 0)
@@ -112,13 +109,15 @@ class UpdateResult:
 
 
 def verify_package(directory):
-    """Accept the genuine signed UF2 with a locally pinned canonical RC4 image."""
+    """Accept the genuine signed UF2 with a locally pinned canonical RC5 image."""
     try:
+        need(len(APPROVED_IMAGE_DIGESTS) == 1 and all(re.fullmatch('[0-9a-f]{64}', value) for value in APPROVED_IMAGE_DIGESTS),
+             'Exactly one reviewed RC5 canonical image digest must be pinned')
         directory = Path(directory).absolute()
         uf2 = regular_bytes(directory / FIRMWARE_NAME, 4*1024*1024)
         verified = signed_image.verify_uf2(uf2)
         need(verified['independent_image_digest'] in APPROVED_IMAGE_DIGESTS,
-             'Valid signature, but the authenticated runtime image is not the approved RC4 build')
+             'Valid signature, but the authenticated runtime image is not the approved RC5 build')
         pages = verified['pages']
         for i,(address,_) in enumerate(pages):
             need(i == 0 or address == pages[i-1][0]+256 or address % 4096 == 0,
@@ -178,12 +177,12 @@ def prepare(release_dir, transport):
         raise
     except Exception as e:
         raise UpdateError('Device verification unavailable: '+str(e)) from e
-    confirmation=f'UPDATE {state.serial} RC4 E10'
+    confirmation=f'UPDATE {state.serial} RC5 E11'
     return Preparation(RELEASE,state.serial,confirmation,EPOCH,package.image_digest,sha(package.uf2),
                        START,package.pages[-1][0]+256,
-                       'ROM image signature and canonical authenticated RC4 runtime digest verified. Secure Boot and debug lock active.\n'
+                       'ROM image signature and canonical authenticated RC5 runtime digest verified. Secure Boot and debug lock active.\n'
                        'Resident Legacy PT0 and active boot-key hash verified.\n'
-                       f'Current rollback floor E{state.rollback_floor}; target E10.\n'
+                       f'Current rollback floor E{state.rollback_floor}; target E11.\n'
                        'No automatic restart. A later normal boot may irreversibly raise the rollback floor.',
                        package,state)
 
@@ -212,7 +211,7 @@ def execute(preparation, explicit_confirmation, transport):
     """
     need(type(preparation) is Preparation,'A verified preparation is required')
     p=preparation
-    need(explicit_confirmation == p.confirmation_text == f'UPDATE {p.device_serial} RC4 E10',
+    need(explicit_confirmation == p.confirmation_text == f'UPDATE {p.device_serial} RC5 E11',
          'Explicit device-bound confirmation required')
     started=False
     marker=None
@@ -227,8 +226,9 @@ def execute(preparation, explicit_confirmation, transport):
             for part in (root,*root.parents):
                 need(not part.is_symlink() and not getattr(part.lstat(),'st_file_attributes',0)&0x400,
                      'Unsafe journal path')
-            marker=root/(state.serial+'-E10.pending')
-            need(not marker.exists(),'An unfinished update requires separate reviewed recovery; no retry')
+            marker=root/(state.serial+'-E11.pending')
+            need(not any(root.glob(state.serial+'-E*.pending')),
+                 'An unfinished update requires separate reviewed recovery; no retry')
             directory=root/(time.strftime('%Y%m%dT%H%M%SZ',time.gmtime())+'-'+uuid.uuid4().hex)
             directory.mkdir()
             before=transport.read_wallet(state.serial)

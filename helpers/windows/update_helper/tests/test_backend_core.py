@@ -55,7 +55,7 @@ def make_package(directory,key):
     meta+=struct.pack('<I',0x18210142)
     meta+=struct.pack('<3I',0x344,ram+129,0x20040000)
     meta+=struct.pack('<2I',0x203,ram)
-    meta+=struct.pack('<4I',0x02000448,0x00010002,0x004e000a,0x51)
+    meta+=struct.pack('<4I',0x02000448,0x00010002,0x004e000b,0x51)
     lm=signed_at+len(meta)
     meta+=struct.pack('<I',0x03000a06)
     meta+=struct.pack('<3I',0,ram,image.RAM_END-ram)
@@ -146,7 +146,7 @@ class BackendTests(unittest.TestCase):
         s=self.t.state
         w=list(s.sys_words);w[5]=6
         for bad in (replace(s,sys_words=tuple(w)),replace(s,key_hashes=('0'*64,)*4),
-                    replace(s,partition_words=(0,)*64),replace(s,rollback_floor=11)):
+                    replace(s,partition_words=(0,)*64),replace(s,rollback_floor=12)):
             self.t.state=bad
             with self.assertRaises(b.UpdateError):b.prepare(self.root,self.t)
         self.assertEqual(self.t.writes,0)
@@ -168,6 +168,12 @@ class BackendTests(unittest.TestCase):
         self.t.fail_write=False
         with self.assertRaises(b.UpdateError):b.execute(p,p.confirmation_text,self.t)
         self.assertEqual(self.t.writes,1)
+    def test_previous_epoch_pending_blocks_new_update(self):
+        p=b.prepare(self.root,self.t)
+        self.t.journal_root().mkdir(parents=True,exist_ok=True)
+        (self.t.journal_root()/(self.t.state.serial+'-E10.pending')).write_text('interrupted')
+        with self.assertRaises(b.UpdateError):b.execute(p,p.confirmation_text,self.t)
+        self.assertEqual(self.t.writes,0)
     def test_bad_readback_never_success(self):
         p=b.prepare(self.root,self.t);self.t.bad_readback=True
         with self.assertRaises(b.UpdateError) as caught:b.execute(p,p.confirmation_text,self.t)

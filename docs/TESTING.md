@@ -1,6 +1,20 @@
 # Testing and evidence
 
-## 1.2.3-RC4 DIY
+## 1.2.3-RC5 signed reference wallet
+
+On 4 December 2026 we verified the full 1,040,384-byte firmware region on our configured reference wallet. After a cold start we opened the RC5 main menu and checked that the first receiving address matched. SHA-256 of the signed UF2: `a9207f7183507e09251e4f8ca865096479401a8f638bf86ee0a7bb9f7a89ba04`.
+
+RC5 targets E11. We measured E10 before the first normal start. The minimum level after that start remains unmeasured on this wallet.
+
+Our RC5 diagnostic recognized the flash profile on two separate Waveshare modules with ID `852018`. Both modules contained software before Secure Boot was enabled. On one of them we verified all 16 MiB after erasing the flash.
+
+## 1.2.3-RC5 source checks
+
+The portable suite checks the real SFDP collector/parser and fixed 5A adapter using mock hardware: 16,675 checks, including complete synthetic profiles from different manufacturers, the public Puya BFPT fixture, malformed tables, topology, timings and read failures. Core, receive QR, public protocol, framebuffer and reference/DIY chip-policy tests also pass. These are host tests, not physical flash or OTP acceptance.
+
+The public source build and its differences from the reviewed reference are recorded in [RC5 source evidence](../firmware/RC5-SOURCE-EVIDENCE.json). Full installation on a factory-new board, including irreversible provisioning and protected cold boot, remains a separate pending gate. Historical signed-device results below do not qualify that workflow.
+
+## 1.2.3-RC4 DIY (historical)
 
 We tested the DIY chip policy with two distinct, simulated chip identifiers. Both passed. The test rejected zero and all-ones identifiers, an incomplete ROM response, incorrect response flags and a modified partition layout. In the reference profile the same two unlisted identifiers were rejected. On 3 December 2026 we installed the production-signed RC4/E10 image on our provisioned reference wallet and verified all 1,040,384 bytes of its firmware area by USB readback. The signed UF2 has SHA-256 `eb2515454946a616e275c4be43ea5882f94b12cb9b9e30656c4b3c64ba4b788f`. We then started the wallet normally and checked that the firmware ran normally on the device. E10 is the image’s target. We did not independently read the hardware rollback counter after startup.
 

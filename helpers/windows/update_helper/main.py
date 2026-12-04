@@ -17,7 +17,7 @@ from .intake import TRUST_BLOCKERS, inspect
 def self_test() -> None:
     """Offline and without device enumeration."""
     from . import backend_core, native_transport, signed_image
-    assert backend_core.RELEASE == "1.2.3-RC4"
+    assert backend_core.RELEASE == "1.2.3-RC5"
     assert len(signed_image.TRUSTED_KEY_FP) == 64
     assert len(native_transport.PINS) == 2
     native_dir = Path(native_transport.__file__).resolve().parent / "native"
@@ -65,14 +65,14 @@ def run_gui(*, backend=None, transport_factory=None) -> None:
     language = tk.StringVar(value="de")
     copy = {
         "de": {
-            "title": "BitNeryvo – Firmware-Update", "heading": "Firmware-Update · RC4 / E10",
+            "title": "BitNeryvo – Firmware-Update", "heading": "Firmware-Update · RC5 / E11",
             "intro": "Nur für ein kompatibles, bereits provisioniertes Gerät mit aktivem Secure Boot. Das Programm startet BOOTSEL nicht selbst.",
             "backup": "Vorher: Offline-Backup prüfen, einschließlich der zusätzlichen BIP39-Passphrase, falls Sie eine verwenden. Keine Wiederherstellungswörter oder Passphrase hier eingeben.",
             "select": "1 · Signierte Update-Datei wählen", "none": "Keine Datei gewählt.",
             "usb": "2 · Gerät anschließen: USB BOOT gedrückt halten, RESET kurz drücken, dann USB BOOT loslassen. Gerät per USB verbunden lassen.",
             "check": "3 · Paket und Gerät prüfen", "confirm": "4 · Übertragung bestätigen",
             "wait": "Während der Übertragung angeschlossen lassen. Der Helfer liest die Firmware anschließend vollständig zurück und vergleicht sie. Bis zum Ergebnis nicht zurücksetzen oder abziehen.",
-            "after": "Nach erfolgreichem Zurücklesen und Vergleichen: Kein automatischer Neustart. Der erste normale Start kann den Rollback-Zähler dauerhaft auf E10 erhöhen; die Funktionsprüfung ist separat.",
+            "after": "Nach erfolgreichem Zurücklesen und Vergleichen: Kein automatischer Neustart. Der erste normale Start kann den Rollback-Zähler dauerhaft auf E11 erhöhen; die Funktionsprüfung ist separat.",
             "ready": "Bereit: Datei wählen.", "chosen": "Datei gewählt; Prüfung erforderlich.",
             "cancelled": "Dateiauswahl abgebrochen. Datei erneut wählen und neu prüfen.",
             "wrong": "Falscher Dateiname. Exakt C-PRODUCTION.signed.uf2 wählen und neu prüfen.",
@@ -90,14 +90,14 @@ def run_gui(*, backend=None, transport_factory=None) -> None:
             "retry": "Kein automatischer Wiederholungsversuch. Bei Abbruch vor dem Schreiben: Ursache beheben und neu prüfen. Nach möglichem Schreibbeginn: nicht neu starten und keine erneute Übertragung starten.",
         },
         "en": {
-            "title": "BitNeryvo – Firmware update", "heading": "Firmware update · RC4 / E10",
+            "title": "BitNeryvo – Firmware update", "heading": "Firmware update · RC5 / E11",
             "intro": "Only for a compatible, already provisioned device with active Secure Boot. This app does not enter BOOTSEL itself.",
             "backup": "Before starting: check your secure wallet backup. If you use BIP39, check recovery offline. Never enter recovery words here.",
             "select": "1 · Select signed update file", "none": "No file selected.",
             "usb": "2 · Connect device: hold USB BOOT, briefly press RESET, then release USB BOOT. Keep the USB cable connected.",
             "check": "3 · Check package and device", "confirm": "4 · Confirm transfer",
             "wait": "Keep the device connected throughout transfer and complete readback. Do not reset or disconnect it.",
-            "after": "After successful readback: No automatic reboot. The first normal boot may permanently advance the rollback counter to E10; runtime acceptance is separate.",
+            "after": "After successful readback: No automatic reboot. The first normal boot may permanently advance the rollback counter to E11; runtime acceptance is separate.",
             "ready": "Ready: select a file.", "chosen": "File selected; check required.",
             "cancelled": "File selection cancelled. Select a file and run the checks again.",
             "wrong": "Wrong file name. Select exactly C-PRODUCTION.signed.uf2 and check again.",

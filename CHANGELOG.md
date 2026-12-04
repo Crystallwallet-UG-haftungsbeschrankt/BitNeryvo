@@ -1,8 +1,12 @@
 # Changelog
 
+## DIY firmware · 1.2.3-RC5 / E11
+
+The vault now validates bounded SFDP capabilities instead of accepting only one flash manufacturer ID. Unsupported geometry, timings and address modes fail closed. Losslessly packed glyph metrics preserve the display within the existing memory budget. The repository includes portable profile regressions and retains existing public-source build inputs. [Signed RC5/E11 firmware and updater](docs/RELEASES.md) are available for provisioned devices. RC4 downloads remain historical; a first installer is not released. See [build and evidence scope](docs/BUILD.md).
+
 ## DIY firmware · 1.2.3-RC4
 
-We read the individual chip identifier from the RP2350 ROM. The DIY profile accepts valid identifiers on compatible, provisioned boards. It checks the board, flash layout and security settings before opening the persistent vault. [Signed RC4/E10 firmware](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4) · [DIY source and tests](firmware/README.md)
+We read the individual chip identifier from the RP2350 ROM. The DIY profile accepts valid identifiers on compatible, provisioned boards. It checks the board, flash layout and security settings before opening the persistent vault. [Signed RC4/E10 firmware](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4) · [Historical RC4 source and tests](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4-diy-source)
 
 ## Windows apps · 0.1.0-rc3
 

@@ -1,6 +1,6 @@
 # Copyright 2026 Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS
 # SPDX-License-Identifier: Apache-2.0
-"""Build the separate Windows x64 GUI with the fail-closed RC4 update backend."""
+"""Build the separate Windows x64 GUI with the fail-closed RC5 update backend."""
 
 from __future__ import annotations
 
@@ -108,7 +108,7 @@ def build(output: Path, *, local_reader: Path | None = None,
             if not copied:
                 raise RuntimeError("Missing cryptographic runtime licence: " + package_name)
         (package / "BUILD-INFO.json").write_text(json.dumps({
-            "name": NAME, "version": "0.1.0-rc3", "published": False,
+            "name": NAME, "version": "0.1.0-rc5", "published": False,
             "codesigned": False, "native_updater_bundled": bool(native_files),
             "local_only_redistribution_review_required": bool(native_files),
             "update_requires_signed_release_and_live_device_checks": True,

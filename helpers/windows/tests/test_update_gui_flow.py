@@ -22,15 +22,15 @@ class FakeBackend:
         self.calls.append(("prepare", Path(directory)))
         if self.fail:
             raise ValueError("unapproved signed UF2")
-        return SimpleNamespace(device_serial="12345678ABCDEF01", rollback_epoch=10,
+        return SimpleNamespace(device_serial="12345678ABCDEF01", rollback_epoch=11,
                                flash_start=0x10002000, flash_end=0x10044000,
-                               confirmation_text="UPDATE 12345678ABCDEF01 RC4 E10",
+                               confirmation_text="UPDATE 12345678ABCDEF01 RC5 E11",
                                details="synthetic checks passed")
 
     def execute(self, preparation, confirmation, transport):
         self.calls.append(("execute", confirmation))
         return SimpleNamespace(status="VERIFIED_NO_RESET", device_serial=preparation.device_serial,
-                               rollback_epoch=10, readback_sha256="a" * 64,
+                               rollback_epoch=11, readback_sha256="a" * 64,
                                journal_path="synthetic-journal")
 
 
@@ -109,7 +109,7 @@ class GuiFlowTests(unittest.TestCase):
 
         with mock.patch.object(filedialog, "askopenfilename", side_effect=selections) as dialog, \
              mock.patch.object(messagebox, "askyesno", return_value=confirm), \
-             mock.patch.object(simpledialog, "askstring", return_value="UPDATE 12345678ABCDEF01 RC4 E10"), \
+             mock.patch.object(simpledialog, "askstring", return_value="UPDATE 12345678ABCDEF01 RC5 E11"), \
              mock.patch.dict(sys.modules, {"app.update_notices": SimpleNamespace(install_update_notice=fake_notice)}), \
              mock.patch.object(tk.Tk, "mainloop", drive):
             update_main.run_gui(backend=backend, transport_factory=object)
