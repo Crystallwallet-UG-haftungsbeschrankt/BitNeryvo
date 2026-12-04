@@ -2,9 +2,9 @@
   "schema": 1,
   "components": {
     "firmware": {
-      "latest": "0.1.0-rc3",
+      "latest": "0.1.0-rc5",
       "minimum_safe": "0.0.0",
-      "release_tag": "v1.2.3-rc4"
+      "release_tag": "v1.2.3-rc5"
     },
     "export": {
       "latest": "0.1.0-rc3",

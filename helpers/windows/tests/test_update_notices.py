@@ -14,7 +14,7 @@ from unittest import mock
 from app import update_notices as notices
 
 
-def feed(latest="0.1.0-rc3", minimum_safe="0.1.0-rc3"):
+def feed(latest="0.1.0-rc5", minimum_safe="0.1.0-rc5"):
     return {"schema": 1, "components": {
         name: {"latest": latest, "minimum_safe": minimum_safe,
                "release_tag": "v1.2.3-rc4"} for name in notices.COMPONENTS}}
@@ -24,10 +24,23 @@ class UpdateNoticeTests(unittest.TestCase):
     def test_current_and_future_security_release(self):
         data = notices.parse_feed(json.dumps(feed()).encode())
         self.assertEqual(notices.classify_notice(data["components"]["firmware"]), "current")
-        data = notices.parse_feed(json.dumps(feed("0.1.0-rc5", "0.1.0-rc4")).encode())
+        data = notices.parse_feed(json.dumps(feed("0.1.0-rc7", "0.1.0-rc6")).encode())
         for component in notices.COMPONENTS:
             self.assertEqual(notices.classify_notice(data["components"][component]), "security")
-        self.assertEqual(notices.classify_notice(data["components"]["psbt"], "0.1.0-rc4"), "newer")
+        self.assertEqual(notices.classify_notice(data["components"]["psbt"], "0.1.0-rc6"), "newer")
+
+    def test_staged_rc5_feed_keeps_rc4_helpers_compatible(self):
+        path = Path(__file__).resolve().parents[3] / "releases/windows-updates.json"
+        data = notices.parse_feed(path.read_bytes())
+        firmware = data["components"]["firmware"]
+        self.assertEqual(notices.classify_notice(firmware, "0.1.0-rc3"), "newer")
+        self.assertEqual(notices.classify_notice(firmware, "0.1.0-rc5"), "current")
+        self.assertEqual(notices.RELEASE_BASE + firmware["release_tag"],
+                         "https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc5")
+        for name in ("export", "psbt"):
+            self.assertEqual(data["components"][name],
+                             {"latest": "0.1.0-rc3", "minimum_safe": "0.0.0", "release_tag": "v1.2.3-rc4"})
+            self.assertEqual(notices.classify_notice(data["components"][name], "0.1.0-rc3"), "current")
 
     def test_strict_schema_rejects_urls_duplicates_oversize_and_bad_versions(self):
         bad = feed()
@@ -38,7 +51,7 @@ class UpdateNoticeTests(unittest.TestCase):
         bad["components"]["firmware"]["release_tag"] = "../../other"
         with self.assertRaises(notices.FeedError):
             notices.parse_feed(json.dumps(bad).encode())
-        bad = feed("0.1.0-rc3", "0.1.0-rc4")
+        bad = feed("0.1.0-rc5", "0.1.0-rc6")
         with self.assertRaises(notices.FeedError):
             notices.parse_feed(json.dumps(bad).encode())
         with self.assertRaises(notices.FeedError):
@@ -86,7 +99,7 @@ class UpdateNoticeTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as temp, mock.patch.object(
                 notices, "preference_file", return_value=Path(temp) / "pref.json"), mock.patch.object(
-                notices, "fetch_feed", return_value=feed("0.1.0-rc5", "0.1.0-rc4")) as fetch, mock.patch.object(
+                notices, "fetch_feed", return_value=feed("0.1.0-rc7", "0.1.0-rc6")) as fetch, mock.patch.object(
                 notices.threading, "Thread", ImmediateThread):
             root = tk.Tk()
             root.withdraw()

@@ -22,7 +22,7 @@ FEED_URL = ("https://raw.githubusercontent.com/"
             "Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/main/releases/windows-updates.json")
 RELEASE_BASE = ("https://github.com/"
                 "Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/")
-APP_VERSION = "0.1.0-rc3"
+APP_VERSION = "0.1.0-rc5"
 COMPONENTS = ("firmware", "export", "psbt")
 MAX_FEED_BYTES = 16_384
 TIMEOUT_SECONDS = 3
@@ -85,7 +85,7 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 def fetch_feed() -> dict:
     """Fetch only the fixed public HTTPS file, with standard TLS validation."""
     request = urllib.request.Request(FEED_URL, headers={"Accept": "application/json",
-                                                        "User-Agent": "BitNeryvo-Windows-Update-Notice/0.1.0-rc3"})
+                                                        "User-Agent": "BitNeryvo-Windows-Update-Notice/0.1.0-rc5"})
     opener = urllib.request.build_opener(_NoRedirect)
     try:
         with opener.open(request, timeout=TIMEOUT_SECONDS) as response:
