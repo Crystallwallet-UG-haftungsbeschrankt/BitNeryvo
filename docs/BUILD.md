@@ -1,6 +1,6 @@
 # Build the BitNeryvo RC5 DIY firmware
 
-Use this repository checkout for **RC5**. No RC5 source ZIP or installer asset is linked here before publication. The existing RC4 download remains a historical source snapshot and builds RC4. Open a terminal in the directory containing `firmware`, `artwork` and `hardware`. The output is a locally compiled ARM ELF for the supported Waveshare RP2350-Touch-LCD-3.5 profile; it is not signed and is not an installation package.
+Use the [RC5 sources in this repository](../firmware/README.md). Historical RC4 source archives build RC4; they are not the source package for this guide. Open a terminal in the directory containing `firmware`, `artwork` and `hardware`. The output is a locally compiled ARM ELF for the supported Waveshare RP2350-Touch-LCD-3.5 profile; it is not signed and is not an installation package.
 
 ## Tools and external inputs
 

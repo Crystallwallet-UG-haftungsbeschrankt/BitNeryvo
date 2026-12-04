@@ -1,12 +1,12 @@
 # Windows apps for BitNeryvo
 
-The [RC4 firmware updater](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc4/BitNeryvo-Firmware-Update-Windows-x64.zip) includes German and English instructions. Extract the firmware and updater ZIPs separately, launch the updater and select the signed UF2. The app checks the firmware and connected device before asking for transfer confirmation. See the [firmware update guide](../helpers/windows/packaging/UPDATE-CHECK.md).
+The [RC5/E11 firmware updater](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc5/BitNeryvo-Firmware-Update-RC5-E11-Windows-x64.zip) includes German and English instructions. Download the matching [signed RC5 firmware](RELEASES.md), compare the checksums, extract both ZIPs separately and select the firmware directory containing `C-PRODUCTION.signed.uf2`. The app checks the firmware and connected device before asking for transfer confirmation. Follow the [RC5 update and rollback guide](INSTALLATION.md#rc5-update-on-an-already-provisioned-wallet).
 
-For Sparrow export and PSBT signing, download the corresponding portable ZIP for 64-bit Windows from the [Windows apps release](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4).
+The Sparrow Export and PSBT Signer helpers are unchanged; download their portable ZIPs for 64-bit Windows from the [existing RC4 Windows apps release](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4).
 
 | App | Open after extracting the entire ZIP | What it does |
 | --- | --- | --- |
-| Firmware Update | `BitNeryvo-Firmware-Update.exe` | Installs a signed RC4/E10 image after you check the device and confirm the transfer. |
+| Firmware Update | `BitNeryvo-Firmware-Update.exe` | Installs the signed RC5/E11 image after you check the device and confirm the transfer. |
 | Sparrow Export | `BitNeryvo-Sparrow-Export.exe` | Receives a watch-only account over USB after you approve the export on your wallet. |
 | PSBT Signer | `BitNeryvo-PSBT-Signer.exe` | Sends an unsigned Bitcoin transaction to the wallet for review and checks the signatures it returns. |
 
@@ -42,6 +42,8 @@ The self-test checks a known signature and rejects a modified one. It runs witho
 **Sign a transaction.** Save an unsigned binary PSBTv0 from Sparrow. In **PSBT signieren**, select the file and choose **Signierung starten**. Open **Signieren** on the wallet. Verify the destination address, recipient amount and network fee before approving on its touchscreen. The helper checks the returned signatures and saves `SIGNED-VERIFIED.psbt` for opening in Sparrow. If you cancel on the PC after transfer, also cancel any pending approval on the wallet. Use a local output folder on an NTFS volume for signing.
 
 ## Deutsch
+
+**Firmware-Update RC5/E11.** Lade das passende Firmware-ZIP und den RC5-Updater aus dem [RC5-Release](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc5). Prüfe die Prüfsummen, entpacke beide Archive und wähle den Firmwareordner mit `C-PRODUCTION.signed.uf2`. Der Kaltstart ist separat und kann E11 dauerhaft setzen. [Updateanleitung](INSTALLATION.md#rc5-update-on-an-already-provisioned-wallet). Sparrow Export und PSBT Signer bleiben die unveränderten Helfer aus dem RC4-Release.
 
 Entpacke das vollständige ZIP für Windows x64, vergleiche seine SHA-256-Prüfsumme mit der Angabe im Release und öffne die EXE im entpackten Ordner. Lass den Ordner `_internal` neben der EXE. Die Windows-Apps zeigen beim Start einen Risikohinweis. Windows kann beim Öffnen dieser Ausgabe einen unbekannten Herausgeber anzeigen.
 
