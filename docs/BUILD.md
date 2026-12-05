@@ -39,4 +39,29 @@ The repository preserves the public-source adaptations already used for RC4: exp
 
 The historical `firmware/SOURCE-MANIFEST.json` describes the earlier RC4 portable-test archive; it is not a manifest of this RC5 tree. The [RC4 source release](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4-diy-source) remains available for that version.
 
+## Check one public build's components offline
+
+Run these commands from the checkout containing this guide. The argument is the output directory from the build above. To check the exact RC5 sources, build [release commit `ef7ef52`](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/tree/ef7ef520264bb83610248c48216cc40173db89a5) in a separate checkout and point the same checker at its output.
+
+```powershell
+python tools/compare_rc5_builds.py ../bn-rc5-build
+```
+
+For a comparison with the shipped firmware, extract `C-PRODUCTION.signed.uf2` from the official [RC5 firmware ZIP](RELEASES.md). Pass its path as the second option:
+
+```powershell
+python tools/compare_rc5_builds.py ../bn-rc5-build --release-uf2 ../C-PRODUCTION.signed.uf2
+```
+
+| Comparison | Result from our fresh build on 5 December 2026 |
+| --- | --- |
+| Public build versus earlier public build | The Nonsecure USB binary, ARM entry point and layouts of all seven ELF load segments matched. Both segments with file data matched byte for byte. |
+| Entire debug ELF versus earlier public ELF | The hashes differed. The new SHA-256 was `9128033abed08d0380a35671485e713b143e141d0c3e41b1d44a53e79a38c11a`. The two files contain different build paths outside the loadable segments. |
+| Rebuilt USB service versus signed RC5 download | All 9,056 code bytes and all 17 initialized data bytes matched at flash addresses `0x1002e7f4` and `0x1002e7e0`, respectively. The [firmware embedder](../firmware/source/src/ns_usb/embed_ram_candidate.py) omits a run of zeros between them. Restoring those zeros reproduces the 69,649-byte USB binary with SHA-256 `6e7d0d178e6f9ac596babde893e15eeee36d8760eaa80e1b353288aec51f3b8f`. |
+| Entire public build versus production release | The public build differs from the original signing reference. Reproducing the entire signed payload from published inputs remains open. |
+
+The checker reads local files. It checks the reference hashes against the [original public build record](../firmware/RC5-SOURCE-EVIDENCE.json), then compares the entry point, load layout and contents against our [component reference](../tools/rc5_public_components.json). It reports the complete ELF hash separately. Exit code 0 means the selected component checks passed, 1 means a component differed, and 2 means the check could not run with the supplied inputs.
+
+With `--release-uf2`, it also requires the published UF2 SHA-256 and compares both USB ranges in that file. We separately verified the production signature with the [release verifier](../helpers/windows/update_helper/signed_image.py) and confirmed that both ranges lie inside a signed load. For a future release to qualify as fully reproducible, an independent builder must be able to regenerate the complete authenticated payload and match its digest to the verified release file.
+
 Building requires no connected wallet or private signing key. A production-provisioned board requires an appropriately signed image. Do not load a locally built unsigned ELF as an update. First normal boot of an RC5 image signed for E11 can permanently advance rollback to E11. Factory-new boards still require separate acceptance of the full partition/flash/OTP/first-boot workflow. See [installation](INSTALLATION.md) and [test results](TESTING.md).

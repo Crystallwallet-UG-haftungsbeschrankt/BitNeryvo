@@ -23,6 +23,7 @@ Case geometry is licensed under [CC BY 4.0](../LICENSES/CC-BY-4.0.txt); existing
 
 ## Assembly and use
 
-Obtain the module separately and verify its revision. Print and inspect the parts using settings suitable for your printer and material; no universal print profile is specified. Fit the unpowered module without force. Check the display support, all screw positions, closure, buttons, USB and microSD access. Do not stress the display glass or use screw tension to compensate for a poor fit.
-
-MicroSD supports public-file export in the production profile; it is **not** a firmware-update path. Firmware installation is separate and currently has no approved universal first-time installer for factory-new boards. See [installation](INSTALLATION.md).
+1. Match the module to the standard version listed above. Print one frame and one rear cover at their nominal size in millimetres. See [case files and printing instructions](../hardware/case/README.md#printing-and-assembly).
+2. With USB disconnected, seat the module in the frame. On R6, the short ledge supports the display edge beside the microSD slot. Lay the cover in place and line up all four screw holes. If the cover rocks or the display bends, remove the cover and check the fit.
+3. Fit the four M2 × 6 mm screws from the outside of the cover. Check that the buttons move freely and that USB and microSD remain accessible.
+4. Choose the [installation instructions for your starting hardware](INSTALLATION.md). Configured wallets accept the signed RC5 update over USB. A first installer for new modules is still awaiting hardware acceptance. On a working wallet, follow the [Sparrow export and signing guide](USER_NOTICE.md#export-and-signing) to check a receiving address on both displays.

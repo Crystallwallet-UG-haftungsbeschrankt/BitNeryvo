@@ -1,0 +1,23 @@
+{
+  "schema": "rc5-public-build-components-v1",
+  "baseline_raw_elf_sha256": "b22d907fb21f7d68337fca1d4588ba5f23fe54bae769e129e27f60bee79a553c",
+  "nonsecure_sha256": "6e7d0d178e6f9ac596babde893e15eeee36d8760eaa80e1b353288aec51f3b8f",
+  "elf_entry": "0x20000179",
+  "release_uf2_sha256": "a9207f7183507e09251e4f8ca865096479401a8f638bf86ee0a7bb9f7a89ba04",
+  "release_ns_extents": {
+    "initial_data_address": "0x1002e7e0",
+    "code_address": "0x1002e7f4",
+    "code_size": 9056,
+    "data_size": 17,
+    "data_offset": 69632
+  },
+  "pt_load_segments": [
+    {"index": 1, "paddr": "0x20000000", "vaddr": "0x20000000", "filesize": 215268, "memsize": 230604, "flags": 7, "align": 4096, "sha256": "68ddc07c07b0cf0d26b50ede05df08040a7b67ee233b665d7235124a1b5dd5c0"},
+    {"index": 2, "paddr": "0x2003a000", "vaddr": "0x2003a000", "filesize": 0, "memsize": 5984, "flags": 6, "align": 4096, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+    {"index": 3, "paddr": "0x2003c000", "vaddr": "0x2003c000", "filesize": 0, "memsize": 16384, "flags": 4, "align": 4096, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+    {"index": 4, "paddr": "0x20040000", "vaddr": "0x20040000", "filesize": 4096, "memsize": 4096, "flags": 5, "align": 4096, "sha256": "9ee21594e6b9d5c802e49adee8d3dc737d31e32a13481e1e229e999aa2b67e7d"},
+    {"index": 5, "paddr": "0x20041000", "vaddr": "0x20041000", "filesize": 0, "memsize": 4096, "flags": 6, "align": 4096, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+    {"index": 6, "paddr": "0x2005c000", "vaddr": "0x2005c000", "filesize": 0, "memsize": 134816, "flags": 6, "align": 4096, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+    {"index": 7, "paddr": "0x2007d000", "vaddr": "0x2007d000", "filesize": 0, "memsize": 16880, "flags": 6, "align": 4096, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+  ]
+}
