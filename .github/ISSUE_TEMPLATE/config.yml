@@ -3,3 +3,9 @@ contact_links:
   - name: Report a security issue privately
     url: https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/security/advisories/new
     about: Send a confidential report to the BitNeryvo maintainers.
+  - name: Share an independent review or build comparison
+    url: https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/issues/6
+    about: Include the exact revision and the part you verified.
+  - name: Ask a build or setup question
+    url: https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/discussions/categories/q-a
+    about: Ask the BitNeryvo community about parts, assembly and setup.
