@@ -1,0 +1,5 @@
+# Keep the bytes listed in hardware/case/SHA256SUMS on Windows and Unix.
+/LICENSE text eol=lf
+/LICENSES/CC-BY-4.0.txt text eol=lf
+/hardware/case/** text eol=lf
+/hardware/case/**/*.stl -text !eol
