@@ -55,6 +55,8 @@ We encrypt stored wallet secrets and designed the device for use while you contr
 
 ### Verify the firmware or review the design
 
+[RC5 security test report, 7 December 2026](docs/RC5_SECURITY_REPORT.md)
+
 Our [threat model](docs/THREAT_MODEL.md) describes what happens when the computer, removable media or the device itself is outside your control. To check a build on your own machine, use our [build and comparison guide](docs/BUILD.md). We publish the [results for each tested revision](docs/TESTING.md). An independent whole-device audit is still open. [Independent review and reporting](SECURITY.md#independent-review) · [Community Q&A](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/discussions/categories/q-a)
 
 ## Deutsch
@@ -101,6 +103,8 @@ Hilf mir, mein bereits eingerichtetes BitNeryvo-Wallet unter Windows auf FW1.2.3
 Wir verschlüsseln die gespeicherten Wallet-Geheimnisse und setzen voraus, dass du den physischen Zugriff auf das Gerät kontrollierst. Die Widerstandsfähigkeit gegen das physische Auslesen von Schlüsseln ist ungeprüft. [Sicherheitsarchitektur und physischer Zugriff](docs/SECURITY_ARCHITECTURE.md#physischer-zugriff)
 
 ### Firmware und Sicherheitskonzept prüfen
+
+[RC5-Sicherheitsbericht vom 7. Dezember 2026](docs/RC5_SECURITY_REPORT.de.md)
 
 Unser [Bedrohungsmodell](docs/THREAT_MODEL.md) beschreibt die Risiken eines manipulierten Computers oder Datenträgers und des physischen Zugriffs auf das Gerät. Mit der [Bau- und Vergleichsanleitung](docs/BUILD.md) kannst du die Firmware auf deinem eigenen Rechner prüfen. Wir dokumentieren die [Testergebnisse je Version](docs/TESTING.md). Ein unabhängiges Audit des gesamten Geräts steht noch aus. [Unabhängige Prüfung und Meldestelle](SECURITY.md#independent-review) · [Fragen aus der Community](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/discussions/categories/q-a)
 

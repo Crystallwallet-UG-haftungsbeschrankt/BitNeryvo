@@ -2,6 +2,8 @@
 
 ## 1.2.3-RC5 signed reference wallet
 
+Our 7 December security report covers USB export approval, rejection of a transaction from another account, fee display, local cancellation and the host-side tamper checks. [English](RC5_SECURITY_REPORT.md) · [Deutsch](RC5_SECURITY_REPORT.de.md)
+
 On 4 December 2026 we verified the full 1,040,384-byte firmware region on our configured reference wallet. After a cold start we opened the RC5 main menu and checked that the first receiving address matched. SHA-256 of the signed UF2: `a9207f7183507e09251e4f8ca865096479401a8f638bf86ee0a7bb9f7a89ba04`.
 
 RC5 targets E11. We measured E10 before the first normal start. The minimum level after that start remains unmeasured on this wallet.
