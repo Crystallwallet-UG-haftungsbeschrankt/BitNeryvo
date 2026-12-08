@@ -1,5 +1,3 @@
-/* Copyright 2026 Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS
- * SPDX-License-Identifier: Apache-2.0 */
 #include "wallet_core.h"
 #include <string.h>
 #include <limits.h>
@@ -171,3 +169,6 @@ int main(void) {
     return r?1:0;
 }
 #endif
+
+/* Copyright 2026 Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS
+ * SPDX-License-Identifier: Apache-2.0 */

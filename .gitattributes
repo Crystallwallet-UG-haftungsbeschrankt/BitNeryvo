@@ -9,3 +9,4 @@
 /tools/first-install-rc5/sram-probe/build.ps1 text eol=lf
 /helpers/windows/update_helper/backend_core.py text eol=lf
 /tools/first-install-rc5/helpers/windows/update_helper/backend_core.py whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/firmware/source/tests/test_wallet_core.c whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
