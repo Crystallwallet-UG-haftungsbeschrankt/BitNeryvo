@@ -48,7 +48,7 @@ Help me update my already configured BitNeryvo wallet to FW1.2.3-RC5-FlashCompat
 
 - **Receive:** Open **Addresses** and select an address. The QR code encodes the address printed beside it.
 - **Test:** Open **Entropy & Crypto** for the generator health checks and crypto self-tests. We have not established 256 bits of physical min-entropy. [Test results](docs/TESTING.md)
-- **Build:** We physically fit-tested the R5/R6 frames and R3/R4 covers. Four **M2 × 6 mm** screws secure the cover and module. [Module and order links](docs/HARDWARE.md#supported-reference-module) · [Case files and screws](hardware/case/README.md) · [Firmware build and tests](docs/BUILD.md)
+- **Build:** Print the R9 frame and R4 rear cover. Four **M2 × 6 mm** screws secure the cover and module. [Module and order links](docs/HARDWARE.md#supported-reference-module) · [Case files and screws](hardware/case/README.md) · [Firmware build and tests](docs/BUILD.md)
 - **Adapt the interface:** Our startup graphic, TEDDYSOLUTIONS portrait and emblem are available under CC BY 4.0. [Artwork, attribution and Sparrow icon terms](artwork/interface/README.md)
 
 We encrypt stored wallet secrets and designed the device for use while you control physical access. Resistance to physical key extraction remains unverified. [Security architecture and physical access](docs/SECURITY_ARCHITECTURE.md#physical-access)
@@ -97,7 +97,7 @@ Hilf mir, mein bereits eingerichtetes BitNeryvo-Wallet unter Windows auf FW1.2.3
 
 - **Empfangen:** Öffne **Adressen** und wähle eine Empfangsadresse. Ihr QR-Code enthält den daneben angezeigten Text.
 - **Prüfen:** Unter **Entropie & Krypto** laufen die Zustandsprüfungen des Zufallsgenerators und die Krypto-Selbsttests. Der physikalische Nachweis von 256 Bit Min-Entropie steht aus. [Testergebnisse](docs/TESTING.md)
-- **Nachbauen:** Wir haben die Rahmen R5/R6 und die Rückdeckel R3/R4 auf Passung geprüft. Vier Schrauben **M2 × 6 mm** befestigen Deckel und Modul. [Modul und Bestelllinks](docs/HARDWARE.md#supported-reference-module) · [Gehäusedateien und Schrauben](hardware/case/README.md) · [Firmware bauen und testen](docs/BUILD.md)
+- **Nachbauen:** Drucke Rahmen R9 und Rückdeckel R4. Vier Schrauben **M2 × 6 mm** befestigen Deckel und Modul. [Modul und Bestelllinks](docs/HARDWARE.md#supported-reference-module) · [Gehäusedateien und Schrauben](hardware/case/README.md) · [Firmware bauen und testen](docs/BUILD.md)
 - **Oberfläche anpassen:** Unsere Startgrafik, unser TEDDYSOLUTIONS-Porträt und unser Emblem stehen unter CC BY 4.0. [Grafiken, Namensnennung und Sparrow-Symbol](artwork/interface/README.md)
 
 Wir verschlüsseln die gespeicherten Wallet-Geheimnisse und setzen voraus, dass du den physischen Zugriff auf das Gerät kontrollierst. Die Widerstandsfähigkeit gegen das physische Auslesen von Schlüsseln ist ungeprüft. [Sicherheitsarchitektur und physischer Zugriff](docs/SECURITY_ARCHITECTURE.md#physischer-zugriff)

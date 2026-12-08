@@ -1,50 +1,24 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-08",
   "attribution": "BitNeryvo Case – Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS",
   "geometry_licence": "CC-BY-4.0",
   "script_licence": "Apache-2.0",
-  "production_firmware_included": false,
-  "third_party_module_geometry_included": false,
-  "printer_profiles_included": false,
-  "physical_fit_test_confirmed": true,
   "licence_source": "https://creativecommons.org/licenses/by/4.0/legalcode.txt",
   "licence_text_sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
   "files": [
     {
-      "path": "extracted/rahmen-original.stl",
-      "revision": "R5",
+      "path": "models/frame-r9.stl",
+      "revision": "R9",
       "licence": "CC-BY-4.0",
-      "sha256": "57cad46e13380f9a6e1cc9a32ce249d8a125e140f79a93d169dfe3771f53504d",
-      "input_sha256": "1b3afac896ea50eadc7158d6e6f35a7cab72dcece8282c9ce0c6978d3a3767d8",
-      "triangles": 3632,
+      "sha256": "2034e342e5b40a4987a8d14f4a57da756098118cbd5bee50d0ffb95fa5f29350",
+      "input_sha256": "98114f02afee1ac244e40f6679d1c15c3faa1eea5629e8b1907f6f9861374f28",
+      "triangles": 11300,
       "conversion": "binary to ASCII; every normal and vertex preserved exactly",
-      "status": "physically-fit-tested",
-      "physical_fit_test_confirmed": true
+      "status": "nominal-cad-fit-and-slice-checked",
+      "physical_fit_test_confirmed": false
     },
     {
-      "path": "extracted/deckel-original.stl",
-      "revision": "R3",
-      "licence": "CC-BY-4.0",
-      "sha256": "691a39ae19cc2597b299e0f9a4f1b8a259a124bdd5a05e910113896fb11e9045",
-      "input_sha256": "531e7a4c19468395a290fd5b9c2f06cf542f8761b25f8b2ad10b55b16c33cbff",
-      "triangles": 2788,
-      "conversion": "binary to ASCII; every normal and vertex preserved exactly",
-      "status": "physically-fit-tested",
-      "physical_fit_test_confirmed": true
-    },
-    {
-      "path": "candidate/01_Rahmen_R6_PASSPROBE.stl",
-      "revision": "R6",
-      "licence": "CC-BY-4.0",
-      "sha256": "aaa41f97ca355a4b3f9a3ec24eb5744bb9b4b2b6aa942ddb7f2e529699a5e39e",
-      "input_sha256": "aaa41f97ca355a4b3f9a3ec24eb5744bb9b4b2b6aa942ddb7f2e529699a5e39e",
-      "triangles": 3648,
-      "conversion": "none; existing ASCII STL retained byte-for-byte",
-      "status": "physically-fit-tested",
-      "physical_fit_test_confirmed": true
-    },
-    {
-      "path": "candidate/02_Rueckdeckel_R4_PASSPROBE.stl",
+      "path": "models/rear-cover-r4.stl",
       "revision": "R4",
       "licence": "CC-BY-4.0",
       "sha256": "85a9e4febc9f14e6fd0b48be8385ea98449441bce9253d57ef9bfadbd0eedbab",
@@ -55,17 +29,17 @@
       "physical_fit_test_confirmed": true
     },
     {
-      "path": "candidate/01_Rahmen_R6_PASSPROBE.scad",
+      "path": "models/frame-r9.py",
       "licence": "Apache-2.0",
       "imported_mesh_licence": "CC-BY-4.0",
-      "sha256": "b1d7b03ed351f8f483bc395d42a1092f5daab9a544539ac3b637d6dc978bb0df",
-      "feature": "Display support on the microSD side"
+      "sha256": "16f373e26eba5f2997967468081dee87682c4e85546b33c8882af33ed7160d30",
+      "feature": "Two opposing display ledges"
     },
     {
-      "path": "candidate/02_Rueckdeckel_R4_PASSPROBE.scad",
+      "path": "models/rear-cover-r4.scad",
       "licence": "Apache-2.0",
       "imported_mesh_licence": "CC-BY-4.0",
-      "sha256": "d7388cb60539731daca534731d3763b7157ef08477225526489b9a18cf0de5f5",
+      "sha256": "4d856326f1fe08045ee7cf9f1f11d93dbaeb716307d1fe17b345a7872f5d2c73",
       "feature": "Four screw supports"
     }
   ]

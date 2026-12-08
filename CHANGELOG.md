@@ -22,7 +22,13 @@ Our build `FW1.2.3-RC3-ReceiveQR-Single-USB-E9` displays a QR code for each deri
 
 ## Case files and documentation
 
-We publish STL files for frames R5 and R6 and rear covers R3 and R4 under CC BY 4.0. We physically fit-tested all four parts. The OpenSCAD extensions for the R6 display support and R4 screw supports use Apache-2.0. See the [case guide](hardware/case/README.md).
+### 8 December 2026
+
+We replaced the earlier frame downloads with R9. The frame has reinforced outer walls and two opposing ledges for the display glass. It pairs with the existing R4 cover. [Case files](hardware/case/README.md)
+
+### 2 December 2026
+
+We published STL files for frames R5 and R6 and rear covers R3 and R4 under CC BY 4.0. We physically fit-tested all four parts. The OpenSCAD extensions for the R6 display support and R4 screw supports use Apache-2.0. See the [case guide](hardware/case/README.md).
 
 Our English project guides cover the hardware, firmware, installation requirements and test results. Our [contribution guide](CONTRIBUTING.md) and [security policy](SECURITY.md) describe how to contribute or report a vulnerability.
 

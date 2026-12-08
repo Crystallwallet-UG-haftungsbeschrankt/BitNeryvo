@@ -4,7 +4,7 @@ We license our original [published firmware modules](../firmware/README.md), Win
 
 ## Case package
 
-The four case geometries—frame R5, rear cover R3, frame R6 and rear cover R4—are licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**. The two SCAD extension scripts retain their existing Apache-2.0 notices.
+We license the R9 frame and R4 cover under **Creative Commons Attribution 4.0 International (CC BY 4.0)** and the accompanying Python and OpenSCAD scripts under Apache-2.0.
 
 Attribution: **BitNeryvo Case – Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS**. When redistributing or adapting the geometry, provide the attribution, link to [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), retain supplied notices, and identify changes. The [full licence text](../LICENSES/CC-BY-4.0.txt) governs.
 
