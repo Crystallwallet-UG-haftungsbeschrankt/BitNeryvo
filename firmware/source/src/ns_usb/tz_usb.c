@@ -24,7 +24,10 @@
 #error "tz_probe.c requires ARM Secure compilation with -mcmse"
 #endif
 
-/* The benign Nonsecure leaf verifies the isolated RAM execution path. */
+/* Small assembly leaf functions deliberately avoid libc, veneers, literal
+ * pools, FPU, secure compiler helpers, or references to Secure .rodata.
+ * The CMSE caller uses BLXNS; BX LR recognizes the architectural FNC_RETURN.
+ */
 __asm__(
     ".pushsection .ns_probe,\"ax\",%progbits\n"
     ".balign 32\n"
@@ -36,9 +39,17 @@ __asm__(
     "movs r0, #0x5a\n"
     "bx lr\n"
     ".size bw_ns_benign_leaf, .-bw_ns_benign_leaf\n"
+    ".global bw_ns_read_leaf\n"
+    ".type bw_ns_read_leaf, %function\n"
+    ".thumb_func\n"
+    "bw_ns_read_leaf:\n"
+    "ldr r0, [r0]\n"
+    "bx lr\n"
+    ".size bw_ns_read_leaf, .-bw_ns_read_leaf\n"
     ".popsection\n");
 
 extern uint32_t bw_ns_benign_leaf(uint32_t unused);
+extern uint32_t bw_ns_read_leaf(uint32_t address);
 extern uint8_t __bw_ns_code_start[], __bw_ns_code_limit[];
 extern uint8_t __bw_ns_code_used_end[];
 extern uint8_t __bw_ns_stack_bottom[], __bw_ns_stack_top[];
@@ -46,11 +57,14 @@ extern uint8_t __bw_ns_stack_limit[];
 
 typedef uint32_t (*ns_leaf_t)(uint32_t) __attribute__((cmse_nonsecure_call));
 
-static volatile uint32_t secure_boundary_marker;
+static volatile uint32_t secure_test_canary;
 static bool initialized;
 static bool benign_passed;
+static volatile bool attack_armed;
 volatile uint32_t bw_tz_last_sfsr;
 volatile uint32_t bw_tz_last_sfar;
+volatile bool bw_tz_attack_blocked;
+volatile bool bw_tz_unexpected_return;
 volatile uint32_t bw_tz_diag_stage;
 volatile uint32_t bw_tz_diag_error;
 volatile uint32_t bw_tz_diag_actual;
@@ -81,8 +95,9 @@ static inline void accessctrl_write_keyed(io_rw_32 *reg, uint32_t value) {
     *reg = ACCESSCTRL_PASSWORD_BITS | (value & UINT32_C(0x0000ffff));
 }
 
-/* Armv8-M MPU AP encodings: 3=read-only, 1=read/write.
- * Attribute 0=Normal non-cacheable. SAU and bus permissions enforce isolation.
+/* Armv8-M MPU AP encodings: 3=read-only for either privilege level;
+ * 1=read/write for either privilege level. Attribute 0=Normal non-cacheable.
+ * SAU and bus permissions enforce isolation with PRIVDEFENA set.
  */
 #define NS_CODE_RBAR (UINT32_C(0x20040000) | (3u << M33_MPU_RBAR_AP_LSB))
 #define NS_STACK_RBAR (UINT32_C(0x20041000) | (1u << M33_MPU_RBAR_AP_LSB) | \
@@ -160,15 +175,17 @@ static bool sau_matches(uint32_t index, uintptr_t base, uintptr_t last) {
 
 static bool layout_ok(void) {
     uintptr_t benign = (uintptr_t)bw_ns_benign_leaf & ~(uintptr_t)1;
-    uintptr_t marker = (uintptr_t)&secure_boundary_marker;
+    uintptr_t attack = (uintptr_t)bw_ns_read_leaf & ~(uintptr_t)1;
+    uintptr_t canary = (uintptr_t)&secure_test_canary;
     return (uintptr_t)__bw_ns_code_start == 0x20040000u &&
            (uintptr_t)__bw_ns_code_limit == 0x20040fffu &&
            (uintptr_t)__bw_ns_stack_bottom == 0x20041000u &&
            (uintptr_t)__bw_ns_stack_top == 0x20042000u &&
            (uintptr_t)__bw_ns_stack_limit == 0x20041fffu &&
            benign >= 0x20040000u && benign + 4u <= (uintptr_t)__bw_ns_code_used_end &&
+           attack >= 0x20040000u && attack + 4u <= (uintptr_t)__bw_ns_code_used_end &&
            (uintptr_t)__bw_ns_code_used_end <= 0x20041000u &&
-           marker >= 0x20000000u && marker + sizeof(secure_boundary_marker) <= 0x2003e000u;
+           canary >= 0x20000000u && canary + sizeof(secure_test_canary) <= 0x2003e000u;
 }
 
 bool bw_tz_readback_ok(void) {
@@ -241,7 +258,7 @@ bool bw_tz_readback_ok(void) {
         REQUIRE_VALUE(m33_ns_hw->nvic_iser[i], 0u, BW_TZ_ERROR_IRQ_ENABLE_BASE | i);
     }
     bw_tz_diag_stage = BW_TZ_STAGE_READBACK_TTA;
-    cmse_address_info_t c = cmse_TTA((void *)&secure_boundary_marker);
+    cmse_address_info_t c = cmse_TTA((void *)&secure_test_canary);
     cmse_address_info_t n = cmse_TTA(__bw_ns_code_start);
     cmse_address_info_t s = cmse_TTA(__bw_ns_stack_bottom);
     cmse_address_info_t edge = cmse_TTA(__bw_ns_stack_top);
@@ -289,8 +306,11 @@ bool bw_tz_init(void) {
     if (!bw_ns_usb_prepare()) return diagnostic_fail(0x7201u, 0u, 1u);
 
     uint32_t saved = save_and_disable_interrupts();
-    secure_boundary_marker = UINT32_C(0x43574e53);
+    secure_test_canary = UINT32_C(0x43574e53); /* Public test marker, not a secret. */
     benign_passed = false;
+    attack_armed = false;
+    bw_tz_attack_blocked = false;
+    bw_tz_unexpected_return = false;
 
     /* Stop alternate bus masters before changing their permissions. */
     bw_tz_diag_stage = BW_TZ_STAGE_MASTERS;
@@ -400,9 +420,15 @@ uint32_t bw_tz_benign_probe(void) {
      */
     bw_tz_diag_stage = BW_TZ_STAGE_BENIGN_CODE;
     uintptr_t benign = (uintptr_t)&bw_ns_benign_leaf & ~(uintptr_t)1;
+    uintptr_t attack = (uintptr_t)&bw_ns_read_leaf & ~(uintptr_t)1;
     uint32_t opcode = *(volatile const uint32_t *)benign;
     if (opcode != UINT32_C(0x4770205a)) {
         diagnostic_fail(BW_TZ_ERROR_OPCODE_BENIGN, opcode, UINT32_C(0x4770205a));
+        return 0u;
+    }
+    opcode = *(volatile const uint32_t *)attack;
+    if (opcode != UINT32_C(0x47706800)) {
+        diagnostic_fail(BW_TZ_ERROR_OPCODE_ATTACK, opcode, UINT32_C(0x47706800));
         return 0u;
     }
     diagnostic_snapshot();
@@ -423,6 +449,11 @@ void isr_securefault(void) {
     bw_ns_usb_emergency_stop();
     bw_tz_diag_error = BW_TZ_ERROR_SECUREFAULT;
     diagnostic_snapshot();
+    const uint32_t expected = M33_SFSR_AUVIOL_BITS | M33_SFSR_SFARVALID_BITS;
+    bw_tz_attack_blocked = initialized && benign_passed && attack_armed &&
+        (bw_tz_last_sfsr & M33_SFSR_BITS) == expected &&
+        bw_tz_last_sfar == (uint32_t)(uintptr_t)&secure_test_canary;
+    attack_armed = false;
     bw_security_fault();
     for (;;) __asm volatile("wfi");
 }

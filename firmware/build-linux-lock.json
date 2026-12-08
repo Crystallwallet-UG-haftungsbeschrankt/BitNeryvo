@@ -1,0 +1,18 @@
+{
+  "schema": "bitneryvo-rc5-linux-build-lock-v1",
+  "platform": "linux-x86_64",
+  "wheels": [
+    {"name": "cmake", "filename": "cmake-3.31.10-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", "sha256": "2f766bb46367e5e0559fa33184653754bce044583a06014dcaebf8e6dff8a1f1"},
+    {"name": "ninja", "filename": "ninja-1.13.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", "sha256": "fb46acf6b93b8dd0322adc3a4945452a4e774b75b91293bafcc7b7f8e6517dfa"},
+    {"name": "pillow", "filename": "pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", "sha256": "5f56499c1a74d2b862beb0c33b8016f99d095858455df9d21583bbbc1c15b582"}
+  ],
+  "canonical_target_libraries": [
+    {"member": "arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/softfp/libg.a", "target": "arm-none-eabi/lib/thumb/v8-m.main+fp/softfp/libg.a", "native_sha256": "79419e6fca8061ea73939aa4751108e20e015e6e7553375494091719a287b92b", "sha256": "a9d9e0ed5e66bfffe9c78cc370c5d8b5a1a5c68d76fa7b75c8b4a85dd848d7e7"},
+    {"member": "arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/softfp/libgcc.a", "target": "lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/softfp/libgcc.a", "native_sha256": "d56bd230a34c5b625b5c09dbf8f7adfcec85949f6018b443cf4ba74140e454f9", "sha256": "69d27a6262fa2e8cd759cbfb6489257a8c1c49143d8617f39cb98e03a5b73708"}
+  ],
+  "archives": {
+    "arm_gnu": {"filename": "arm-gnu-toolchain-13.2.rel1-x86_64-arm-none-eabi.tar.xz", "url": "https://developer.arm.com/-/media/Files/downloads/gnu/13.2.rel1/binrel/arm-gnu-toolchain-13.2.rel1-x86_64-arm-none-eabi.tar.xz", "sha256": "6cd1bbc1d9ae57312bcd169ae283153a9572bd6a8e4eeae2fedfbc33b115fdbb", "directory": "arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi"},
+    "picotool": {"filename": "picotool-2.3.1-x86_64-lin.tar.gz", "url": "https://github.com/raspberrypi/pico-sdk-tools/releases/download/v2.3.1-0/picotool-2.3.1-x86_64-lin.tar.gz", "sha256": "878a1a1e7d8336b8be60300c7218f366d9790c0d3a211b181d6d172e80b1248e"},
+    "pioasm": {"filename": "pico-sdk-tools-2.3.1-x86_64-lin.tar.gz", "url": "https://github.com/raspberrypi/pico-sdk-tools/releases/download/v2.3.1-0/pico-sdk-tools-2.3.1-x86_64-lin.tar.gz", "sha256": "39758f147a8e615f8c77586ce3c85a25c6728910a86612eea184fc86eb606992"}
+  }
+}

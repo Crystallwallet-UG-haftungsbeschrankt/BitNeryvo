@@ -24,8 +24,9 @@ EPOCH = 11
 RELEASE = '1.2.3-RC5'
 FIRMWARE_NAME = 'C-PRODUCTION.signed.uf2'
 # Filled only after independent verification of the signed RC5 release.
-# Canonical authenticated payload of the reproducibly built RC5, before the
-# separate production signature. The production signer is checked independently.
+# Canonical authenticated payload of the reviewed historical RC5 signing input.
+# This pin does not prove reproduction from the public source tree. The
+# production signer is checked independently.
 APPROVED_IMAGE_DIGESTS = frozenset({'a7fec38967df1ab733a92140123b48cbfdf4593dca0616e114126cbd9d1f4038'})
 PT_WORDS = (16, 0x31, 0x103, 0x03ffe000, 0x8000,
             0xc41fe002, 0xc4021001, 1, 0, 0x01ffa100, 0x00001001, 2, 0,

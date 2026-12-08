@@ -138,7 +138,10 @@ array("bw_visual_emblem_bits", packed(ev, 1))
 # Tight boxes with continuous packed bits avoid byte-per-row padding.
 glyphs = ''.join(chr(c) for c in range(32,127)) + 'äöüÄÖÜß'
 for size in (12,15,18,24):
-    font = ImageFont.truetype(str(SRC/("NotoSans-Bold.ttf" if size>=18 else "NotoSans-Regular.ttf")), size)
+    # Preserve the reviewed single-glyph metrics on every host. Pillow otherwise
+    # selects RAQM when bundled (Linux) and BASIC when absent (Windows).
+    font = ImageFont.truetype(str(SRC/("NotoSans-Bold.ttf" if size>=18 else "NotoSans-Regular.ttf")),
+                              size, layout_engine=ImageFont.Layout.BASIC)
     raster, metadata = bytearray(), []
     # Stable top anchored at the capital/ascender top; includes umlaut accents.
     top = min(font.getbbox(c)[1] for c in glyphs)

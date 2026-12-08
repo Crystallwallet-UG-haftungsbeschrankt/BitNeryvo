@@ -1,0 +1,21 @@
+{
+  "schema": "bitneryvo-rc5-public-build-lock-v1",
+  "platform": "windows-x64",
+  "python": "3.13.7",
+  "source_date_epoch": "1796385600",
+  "wheels": [
+    {"name": "cmake", "version": "3.31.10", "filename": "cmake-3.31.10-py3-none-win_amd64.whl", "sha256": "f1ea1fe826355560e8976c3d5794d9357444209bc0e0d56676c71e6a571fd474"},
+    {"name": "ninja", "version": "1.13.0", "filename": "ninja-1.13.0-py3-none-win_amd64.whl", "sha256": "fb8ee8719f8af47fed145cced4a85f0755dd55d45b2bddaf7431fa89803c5f3e"},
+    {"name": "pillow", "version": "13.0.0", "filename": "pillow-13.0.0-cp313-cp313-win_amd64.whl", "sha256": "9dda0788a9932776a75d8bcc020076edc308ce2508b51f6739a45e3158b3fc42"}
+  ],
+  "archives": {
+    "arm_gnu": {"filename": "arm-gnu-toolchain-13.2.rel1-mingw-w64-i686-arm-none-eabi.zip", "url": "https://developer.arm.com/-/media/Files/downloads/gnu/13.2.rel1/binrel/arm-gnu-toolchain-13.2.rel1-mingw-w64-i686-arm-none-eabi.zip", "sha256": "51d933f00578aa28016c5e3c84f94403274ea7915539f8e56c13e2196437d18f"},
+    "picotool": {"filename": "picotool-2.3.1-x64-win.zip", "url": "https://github.com/raspberrypi/pico-sdk-tools/releases/download/v2.3.1-0/picotool-2.3.1-x64-win.zip", "sha256": "68730be0813f8f35be2cca147cf7f1572662d5dcf0f5ba468e02a6dd9e85db2b"},
+    "pioasm": {"filename": "pico-sdk-tools-2.3.1-x64-win.zip", "url": "https://github.com/raspberrypi/pico-sdk-tools/releases/download/v2.3.1-0/pico-sdk-tools-2.3.1-x64-win.zip", "sha256": "c5d18dae371eb088da61a038ccf56a23fbd19171a319461efebeae1646c06ade"},
+    "sparrow_icon": {"filename": "sparrow-icon.png", "url": "https://raw.githubusercontent.com/sparrowwallet/sparrow/16e73ebc3244e3ac89aa1cd4f4a535cbe2dc0ea2/src/main/resources/image/sparrow-icon.png", "sha256": "44522b198523f973316d339a8246bca2ef9a174d767bfedb551c952f63b57f44"}
+  },
+  "git": {
+    "pico_sdk": {"url": "https://github.com/raspberrypi/pico-sdk.git", "tag": "2.3.1", "commit": "079c6f39023649b154152db30f1d781e884879bc"},
+    "tinyusb": {"path": "lib/tinyusb", "commit": "86ad6e56c1700e85f1c5678607a762cfe3aa2f47"}
+  }
+}

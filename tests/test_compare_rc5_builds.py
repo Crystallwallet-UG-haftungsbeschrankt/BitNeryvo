@@ -6,6 +6,8 @@ import importlib.util
 import json
 from pathlib import Path
 import struct
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -17,16 +19,18 @@ spec.loader.exec_module(compare)
 
 
 def elf(payload, trailer=b""):
-    data = bytearray(0x104)
+    data = bytearray(0x204)
     data[:6] = b"\x7fELF\x01\x01"
     struct.pack_into("<H", data, 18, 40)
     struct.pack_into("<II", data, 24, 0x20000101, 52)
-    struct.pack_into("<HH", data, 42, 32, 2)
-    struct.pack_into("<8I", data, 52, 1, 0x100, 0x20000000, 0x20000000,
+    struct.pack_into("<HH", data, 42, 32, 7)
+    struct.pack_into("<8I", data, 52, 1, 0x200, 0x20000000, 0x20000000,
                      4, 8, 7, 0x1000)
-    struct.pack_into("<8I", data, 84, 1, 0, 0x20001000, 0x20001000,
-                     0, 16, 6, 0x1000)
-    data[0x100:] = payload
+    for index in range(1, 7):
+        address = 0x20000000 + index * 0x1000
+        struct.pack_into("<8I", data, 52 + index * 32, 1, 0, address, address,
+                         0, 16, 6, 0x1000)
+    data[0x200:] = payload
     return bytes(data) + trailer
 
 
@@ -86,6 +90,12 @@ class BuildComparison(unittest.TestCase):
                 "elf_entry": entry, "pt_load_segments": segments,
             }), encoding="utf-8")
             self.assertTrue(compare.check(build, reference)["loadable_components_match"])
+            without_debug_pin = json.loads(reference.read_text(encoding="utf-8"))
+            del without_debug_pin["baseline_raw_elf_sha256"]
+            reference.write_text(json.dumps(without_debug_pin), encoding="utf-8")
+            self.assertIsNone(compare.check(build, reference)["complete_elf_byte_equal"])
+            without_debug_pin["baseline_raw_elf_sha256"] = compare.digest(elf(b"ABCD"))
+            reference.write_text(json.dumps(without_debug_pin), encoding="utf-8")
             (build / compare.ELF).write_bytes(elf(b"ABCD", b"different debug data"))
             result = compare.check(build, reference)
             self.assertTrue(result["loadable_components_match"])
@@ -107,6 +117,32 @@ class BuildComparison(unittest.TestCase):
             (build / compare.ELF).write_bytes(elf(b"ABCD").replace(b"\x01\x01", b"\x02\x01", 1))
             with self.assertRaisesRegex(ValueError, "ELF32"):
                 compare.check(build, reference)
+
+    def test_reference_selection_and_full_segment_requirement(self):
+        production = json.loads(compare.REFERENCE.read_text(encoding="utf-8"))
+        historical = json.loads(compare.HISTORICAL_REFERENCE.read_text(encoding="utf-8"))
+        self.assertEqual(len(production["pt_load_segments"]), 7)
+        self.assertEqual(len(historical["pt_load_segments"]), 7)
+        self.assertNotEqual(production["pt_load_segments"], historical["pt_load_segments"])
+        self.assertNotIn("baseline_raw_elf_sha256", production)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            build = root / "build"
+            for name, blob in ((compare.NS, b"nonsecure"), (compare.ELF, elf(b"ABCD"))):
+                path = build / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(blob)
+            for flags, schema in (([], production["schema"]),
+                                  (["--historical"], historical["schema"])):
+                result = subprocess.run([sys.executable, str(SCRIPT), str(build), *flags],
+                                        capture_output=True, text=True, check=False)
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(json.loads(result.stdout)["reference_profile"], schema)
+            short_reference = root / "short.json"
+            short_reference.write_text(json.dumps({**production,
+                "pt_load_segments": production["pt_load_segments"][:-1]}), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "seven PT_LOAD"):
+                compare.check(build, short_reference)
 
 
 if __name__ == "__main__":

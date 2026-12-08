@@ -7,6 +7,7 @@ No device, signing, provisioning, or package installation is performed.
 
 import argparse
 import hashlib
+import json
 import os
 from pathlib import Path
 import shutil
@@ -18,7 +19,26 @@ FIRMWARE = Path(__file__).resolve().parent
 SOURCE = FIRMWARE / "source"
 REPO = FIRMWARE.parent
 TARGET = "bitneryvo_wallet_ram_candidate"
-RC5_SOURCE_DATE_EPOCH = "1796385600"  # 2026-12-04 12:00 UTC
+RC5_SOURCE_DATE_EPOCH = json.loads((FIRMWARE / "build-lock.json").read_text(encoding="utf-8"))["source_date_epoch"]
+
+BLOCKED_ENV = {
+    "CC", "CXX", "CPP", "AS", "AR", "LD", "NM", "RANLIB", "STRIP",
+    "OBJCOPY", "OBJDUMP", "CFLAGS", "CXXFLAGS", "CPPFLAGS", "ASMFLAGS",
+    "LDFLAGS", "CPATH", "C_INCLUDE_PATH", "CPLUS_INCLUDE_PATH",
+    "LIBRARY_PATH", "GCC_EXEC_PREFIX", "COMPILER_PATH", "PYTHONPATH",
+    "PYTHONHOME", "PYTHONUSERBASE", "PYTHONSTARTUP",
+}
+
+
+def build_environment(sdk, source_date_epoch, toolchain_dir):
+    env = {key: value for key, value in os.environ.items()
+           if key.upper() not in BLOCKED_ENV and
+           not key.upper().startswith(("CMAKE_", "PICO_"))}
+    env["PICO_SDK_PATH"] = str(sdk)
+    env["SOURCE_DATE_EPOCH"] = source_date_epoch
+    if toolchain_dir:
+        env["PICO_TOOLCHAIN_PATH"] = str(toolchain_dir.resolve())
+    return env
 
 
 def run(*argv, env=None):
@@ -79,21 +99,19 @@ def main():
     source = output / "source"
     ns = output / "ns-build"
     main_build = output / "main-build"
+    selected_toolchain = args.toolchain_dir or os.environ.get("PICO_TOOLCHAIN_PATH")
+    env = build_environment(sdk, args.source_date_epoch,
+                            Path(selected_toolchain) if selected_toolchain else None)
     shutil.copytree(SOURCE, source)
     shutil.copytree(sd_export, output / "sd-export")
     run(sys.executable, generator,
         "--artwork-dir", artwork, "--sparrow-png", sparrow,
-        "--out-dir", source / "assets")
-
-    env = os.environ.copy()
-    env["PICO_SDK_PATH"] = str(sdk)
-    env["SOURCE_DATE_EPOCH"] = args.source_date_epoch
-    if args.toolchain_dir:
-        env["PICO_TOOLCHAIN_PATH"] = str(args.toolchain_dir.resolve())
+        "--out-dir", source / "assets", env=env)
     cmake = str(Path(args.cmake).resolve())
     ninja = str(Path(args.ninja).resolve())
     common = (f"-DPICO_SDK_PATH={sdk.as_posix()}",
-              f"-DCMAKE_MAKE_PROGRAM={Path(ninja).as_posix()}")
+              f"-DCMAKE_MAKE_PROGRAM={Path(ninja).as_posix()}",
+              f"-DPython3_EXECUTABLE={Path(sys.executable).as_posix()}")
     if args.picotool_dir:
         common += (f"-Dpicotool_DIR={args.picotool_dir.resolve().as_posix()}",)
     if args.pioasm_dir:
@@ -104,9 +122,9 @@ def main():
     run(cmake, "--build", ns, "--target", "bitneryvo_ns_usb", env=env)
     ns_binary = ns / "bitneryvo_ns_usb.bin"
     run(sys.executable, source / "src" / "ns_usb" / "test_embed_ram_candidate.py",
-        ns_binary)
+        ns_binary, env=env)
     run(sys.executable, source / "src" / "ns_usb" / "embed_ram_candidate.py",
-        ns_binary, ns / "generated")
+        ns_binary, ns / "generated", env=env)
 
     options = (
         "-DCMAKE_BUILD_TYPE=Debug", "-DBWT_DIY_CHIPID_PRODUCTION=ON",

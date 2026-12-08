@@ -57,7 +57,7 @@ We encrypt stored wallet secrets and designed the device for use while you contr
 
 [RC5 security test report, 7 December 2026](docs/RC5_SECURITY_REPORT.md)
 
-Our [threat model](docs/THREAT_MODEL.md) describes what happens when the computer, removable media or the device itself is outside your control. To check a build on your own machine, use our [build and comparison guide](docs/BUILD.md). We publish the [results for each tested revision](docs/TESTING.md). An independent whole-device audit is still open. [Independent review and reporting](SECURITY.md#independent-review) · [Community Q&A](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/discussions/categories/q-a)
+Our [threat model](docs/THREAT_MODEL.md) describes what happens when the computer, removable media or the device itself is outside your control. Our [build and comparison guide](docs/BUILD.md) explains how to select the reviewed PR revision or eventual merge commit by its full SHA. A local rebuild at the corrected PR revision matched the unchanged signed RC5 image's complete load content, signing metadata and padding. The historical RC5 tag is a different source tree. This software result does not replace a device test or create a release attestation. We publish the [results for each tested revision](docs/TESTING.md). An independent whole-device audit is still open. [Independent review and reporting](SECURITY.md#independent-review) · [Community Q&A](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/discussions/categories/q-a)
 
 ## Deutsch
 
@@ -106,7 +106,9 @@ Wir verschlüsseln die gespeicherten Wallet-Geheimnisse und setzen voraus, dass 
 
 [RC5-Sicherheitsbericht vom 7. Dezember 2026](docs/RC5_SECURITY_REPORT.de.md)
 
-Unser [Bedrohungsmodell](docs/THREAT_MODEL.md) beschreibt die Risiken eines manipulierten Computers oder Datenträgers und des physischen Zugriffs auf das Gerät. Mit der [Bau- und Vergleichsanleitung](docs/BUILD.md) kannst du die Firmware auf deinem eigenen Rechner prüfen. Wir dokumentieren die [Testergebnisse je Version](docs/TESTING.md). Ein unabhängiges Audit des gesamten Geräts steht noch aus. [Unabhängige Prüfung und Meldestelle](SECURITY.md#independent-review) · [Fragen aus der Community](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/discussions/categories/q-a)
+**Quellen und Prüfnachweise:** Baue den festen öffentlichen [Prüfcommit `eeefdc5e6da8bfbc2fc559783e67f92917e54906`](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/pull/23) nach. Er enthält die korrigierten Firmware-Quellen und die aktuellen Prüfwerkzeuge. Die [Bauanleitung](docs/BUILD.md#select-the-source-revision) zeigt die eindeutige Auswahl. Ein lokaler Nachbau der korrigierten Quellen stimmt mit allen geladenen Bytes, Signaturmetadaten und Füllbytes der unveränderten signierten RC5-Datei überein. Der historische Tag `v1.2.3-rc5` (`ef7ef520264bb83610248c48216cc40173db89a5`) enthält einen abweichenden Quellstand und ergab beim vollständigen Vergleich keine Übereinstimmung. Für die damaligen RC5/RC4-Downloads ist keine GitHub-Attestierung nachgewiesen. Ein erfolgreicher Dateivergleich ersetzt keinen Gerätetest.
+
+Unser [Bedrohungsmodell](docs/THREAT_MODEL.md) beschreibt die Risiken eines manipulierten Computers oder Datenträgers und des physischen Zugriffs auf das Gerät. Wir dokumentieren die [Testergebnisse je Version](docs/TESTING.md). Ein unabhängiges Audit des gesamten Geräts steht noch aus. [Unabhängige Prüfung und Meldestelle](SECURITY.md#independent-review) · [Fragen aus der Community](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/discussions/categories/q-a)
 
 ## Project links / Projektlinks
 
