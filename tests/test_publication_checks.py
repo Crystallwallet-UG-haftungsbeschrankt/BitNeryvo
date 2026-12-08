@@ -138,16 +138,29 @@ class CasePublicationTests(unittest.TestCase):
         self.assertEqual([], case_package_issues(self.root))
 
     def test_changed_mesh_is_rejected(self):
-        path = self.root / "hardware/case/extracted/rahmen-original.stl"
+        path = self.root / "hardware/case/models/frame-r9.stl"
         path.write_text(path.read_text(encoding="utf-8") + "unexpected trailer\n", encoding="utf-8")
         self.assertTrue(case_package_issues(self.root))
 
     def test_missing_licence_notice_is_rejected(self):
-        (self.root / "hardware/case/extracted/rahmen-original.stl.license").unlink()
+        (self.root / "hardware/case/models/frame-r9.stl.license").unlink()
         self.assertTrue(case_package_issues(self.root))
 
     def test_unlisted_file_is_rejected(self):
         (self.root / "hardware/case/unreviewed.txt").write_text("Unreviewed addition")
+        self.assertTrue(case_package_issues(self.root))
+
+    def test_old_stl_rejected_even_with_updated_checksums(self):
+        case = self.root / "hardware/case"
+        old = case / "extracted/rahmen-original.stl"
+        old.parent.mkdir()
+        shutil.copyfile(case / "models/frame-r9.stl", old)
+        shutil.copyfile(case / "models/frame-r9.stl.license", Path(str(old) + ".license"))
+        sums = case / "SHA256SUMS"
+        with sums.open("a", encoding="utf-8") as stream:
+            for path in (old, Path(str(old) + ".license")):
+                digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                stream.write(f"{digest}  {path.relative_to(self.root).as_posix()}\n")
         self.assertTrue(case_package_issues(self.root))
 
     def test_manifest_escape_is_rejected(self):

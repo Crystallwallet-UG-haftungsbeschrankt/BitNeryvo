@@ -36,6 +36,15 @@ ALLOWED_ADDRESSES = {
     "bc1qvdusfsxhyqvvurs0vgmltnf8p3gxr22r2vegva",
     "bc1qm6lufpx3wa8ac6vgpjk4lry93dyn5stv0wfn7h",
 }
+CASE_MODEL_PATHS = {
+    "models/frame-r9.stl",
+    "models/rear-cover-r4.stl",
+    "models/frame-r9.py",
+    "models/rear-cover-r4.scad",
+}
+CASE_PACKAGE_PATHS = (CASE_MODEL_PATHS |
+                      {name + ".license" for name in CASE_MODEL_PATHS if name.endswith(".stl")} |
+                      {"LICENSING.md", "MANIFEST.json", "README.md", "SHA256SUMS"})
 
 def content_issues(text):
     issues = [name for name, regex in SECRET_PATTERNS.items() if regex.search(text)]
@@ -86,7 +95,9 @@ def case_package_issues(root):
         assert manifest["geometry_licence"] == "CC-BY-4.0"
         assert manifest["script_licence"] == "Apache-2.0"
         files = manifest["files"]
-        assert len(files) == 6 and len({v["path"] for v in files}) == 6
+        assert len(files) == len(CASE_MODEL_PATHS)
+        assert {item["path"] for item in files} == CASE_MODEL_PATHS
+        assert {p.relative_to(case).as_posix() for p in case.rglob("*") if p.is_file()} == CASE_PACKAGE_PATHS
         for item in files:
             path = (case / item["path"]).resolve()
             assert path.is_relative_to(case.resolve()) and path.is_file()
@@ -94,10 +105,12 @@ def case_package_issues(root):
             if path.suffix == ".stl":
                 assert item["licence"] == "CC-BY-4.0"
                 assert "SPDX-License-Identifier: CC-BY-4.0" in Path(str(path)+".license").read_text(encoding="utf-8")
-            elif path.suffix == ".scad":
+            elif path.suffix in {".scad", ".py"}:
                 assert item["licence"] == "Apache-2.0"
                 text = path.read_text(encoding="utf-8")
                 assert "SPDX-License-Identifier: Apache-2.0" in text
+                if path.suffix == ".py":
+                    continue
                 for imported in re.findall(r'import\("([^"]+)"', text):
                     dest = (path.parent / imported).resolve()
                     assert dest.is_relative_to(case.resolve()) and dest.is_file()

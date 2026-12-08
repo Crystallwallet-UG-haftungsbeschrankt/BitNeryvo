@@ -20,7 +20,7 @@ Enabling version notices lets the desktop helper request our public version list
 
 Germany's implementing act, published as **BGBl. 2026 I No. 321**, brings the new product-liability regime into effect on **9 December 2026**. The [official federal statute database](https://www.gesetze-im-internet.de/prodhaftg/BJNR021980989.html) records the amendment and its effective date. Section 23 of the new Product Liability Act preserves the previous law for products placed on the market or put into service up to and including **8 December 2026**. These dates and transition rules do not provide a general exemption for later versions, modified products or other legal claims.
 
-Our case package contains four CC BY 4.0 case geometries, and we physically fit-tested all four revisions. That licence and fit testing do not certify product safety or establish compliance of a finished assembly. See [case documentation](../hardware/case/README.md).
+We checked R9 against the module CAD and physically fit-tested R4 on our reference module. These checks cover enclosure fit. Product safety and compliance of a finished assembly require separate assessment. [Case documentation](../hardware/case/README.md)
 
 ## Cyber Resilience Act
 
