@@ -37,11 +37,10 @@ jobs:
           import json, os
           from pathlib import Path
           report = json.loads((Path(os.environ['RUNNER_TEMP']) / 'rc5-linux/linux-build-report.json').read_text())
-          measured = report['windows_public_baseline_comparison']
+          measured = report['production_load_reference_comparison']
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
               summary.write('Native Linux unsigned build completed.\n\n')
               summary.write('Raw ELF SHA-256: `' + report['raw_elf_sha256'] + '`\n\n')
               summary.write('Nonsecure SHA-256: `' + report['nonsecure_sha256'] + '`\n\n')
-              summary.write('Windows public baseline component checks: `' + json.dumps(measured['checks']) + '`\n\n')
-              summary.write('Complete ELF byte equality with Windows baseline: ' + str(measured['complete_elf_byte_equal']) + '.\n\n')
-              summary.write('No signed-release equivalence or device acceptance is established. No firmware artifact is published.\n')
+              summary.write('Archived RC5 production load reference checks (Nonsecure, entry, all seven PT_LOAD segments): `' + json.dumps(measured['checks']) + '`\n\n')
+              summary.write('The component check covers the ARM load image. The firmware verification workflow records its signed UF2 comparison separately.\n')

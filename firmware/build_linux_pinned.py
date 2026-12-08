@@ -176,7 +176,7 @@ def main(argv=None):
     elf = (build / compare.ELF).read_bytes()
     entry, segments = compare.elf_components(elf)
     report = {
-        "schema": "bitneryvo-linux-build-report-v1", "status": "BUILT_UNSIGNED",
+        "schema": "bitneryvo-linux-build-report-v2", "status": "BUILT_UNSIGNED",
         "platform": platform.platform(), "python": platform.python_version(),
         "source_commit": output("git", "-C", REPO, "rev-parse", "HEAD"),
         "source_worktree_dirty": bool(output("git", "-C", REPO, "status", "--porcelain")),
@@ -185,11 +185,13 @@ def main(argv=None):
         "canonical_target_libraries": linux["canonical_target_libraries"],
         "raw_elf_sha256": compare.digest(elf), "nonsecure_sha256": sha(build / compare.NS),
         "elf_entry": entry, "pt_load_segments": segments,
-        "windows_public_baseline_comparison": compare.check(build),
-        "signed_release_equivalence_proven": False, "device_operations": False,
+        "production_load_reference_comparison": compare.check(build),
+        "signed_uf2_checked_in_this_job": False, "device_operations": False,
     }
     (build / "linux-build-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2), flush=True)
+    if not report["production_load_reference_comparison"]["loadable_components_match"]:
+        raise ValueError("Linux build differs from archived RC5 production load reference")
     return 0
 
 

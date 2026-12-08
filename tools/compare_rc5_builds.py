@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS
 # SPDX-License-Identifier: Apache-2.0
-"""Check one local RC5 DIY build against recorded public-build components."""
+"""Check one local RC5 build against recorded loadable components."""
 
 import argparse
 import hashlib
@@ -13,7 +13,9 @@ import struct
 
 ELF = "main-build/bitneryvo_wallet_ram_candidate.raw.elf"
 NS = "ns-build/bitneryvo_ns_usb.bin"
-REFERENCE = Path(__file__).with_name("rc5_public_components.json")
+REFERENCE = Path(__file__).with_name("rc5_production_components.json")
+HISTORICAL_REFERENCE = Path(__file__).with_name("rc5_public_components.json")
+HISTORICAL_EVIDENCE = Path(__file__).resolve().parents[1] / "firmware/RC5-SOURCE-EVIDENCE.json"
 RELEASES = Path(__file__).resolve().parents[1] / "docs/RELEASES.md"
 
 
@@ -114,9 +116,11 @@ def release_check(ns, uf2_path, expected):
 
 def check(build, reference=REFERENCE, evidence=None):
     expected = json.loads(reference.read_text(encoding="utf-8"))
+    if len(expected["pt_load_segments"]) != 7:
+        raise ValueError("reference must contain all seven PT_LOAD segments")
     if evidence is not None:
         published = json.loads(evidence.read_text(encoding="utf-8"))
-        if (expected["baseline_raw_elf_sha256"] != published["public_rebuild_raw_elf_sha256"] or
+        if (expected.get("baseline_raw_elf_sha256") != published["public_rebuild_raw_elf_sha256"] or
                 expected["nonsecure_sha256"] != published["nonsecure_sha256"]):
             raise ValueError("component reference does not match public evidence hashes")
     ns = (build / NS).read_bytes()
@@ -127,10 +131,12 @@ def check(build, reference=REFERENCE, evidence=None):
         "elf_entry": entry == expected["elf_entry"],
         "pt_load_segments": segments == expected["pt_load_segments"],
     }
+    baseline = expected.get("baseline_raw_elf_sha256")
     return {
-        "reference_raw_elf_sha256": expected["baseline_raw_elf_sha256"],
+        "reference_profile": expected.get("schema", "custom"),
+        "reference_raw_elf_sha256": baseline,
         "candidate_raw_elf_sha256": digest(elf),
-        "complete_elf_byte_equal": digest(elf) == expected["baseline_raw_elf_sha256"],
+        "complete_elf_byte_equal": digest(elf) == baseline if baseline is not None else None,
         "candidate_nonsecure_sha256": digest(ns),
         "candidate_elf_entry": entry,
         "checks": checks,
@@ -140,17 +146,23 @@ def check(build, reference=REFERENCE, evidence=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("build", type=Path, help="one fresh public RC5 build output")
-    parser.add_argument("--reference", type=Path, default=REFERENCE)
-    parser.add_argument("--evidence", type=Path, default=Path(__file__).resolve().parents[1] /
-                        "firmware/RC5-SOURCE-EVIDENCE.json")
+    parser.add_argument("build", type=Path, help="one fresh RC5 build output")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--reference", type=Path, help="custom component reference")
+    selection.add_argument("--historical", action="store_true",
+                           help="check against the historical public DIY baseline")
+    parser.add_argument("--evidence", type=Path,
+                        help="historical public build evidence for --historical or a compatible custom reference")
     parser.add_argument("--release-uf2", type=Path,
                         help="optional published, hash-pinned RC5 C-PRODUCTION.signed.uf2")
     args = parser.parse_args()
     try:
-        result = check(args.build, args.reference, args.evidence)
+        reference = args.reference or (HISTORICAL_REFERENCE if args.historical else REFERENCE)
+        evidence = args.evidence or (HISTORICAL_EVIDENCE if args.historical else None)
+        result = check(args.build, reference, evidence)
         if args.release_uf2:
-            expected = json.loads(args.reference.read_text(encoding="utf-8"))
+            release_reference = args.reference or HISTORICAL_REFERENCE
+            expected = json.loads(release_reference.read_text(encoding="utf-8"))
             result["signed_release_ns_extents"] = release_check(
                 (args.build / NS).read_bytes(), args.release_uf2, expected)
     except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:

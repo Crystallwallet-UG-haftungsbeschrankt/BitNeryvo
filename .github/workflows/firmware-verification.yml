@@ -99,6 +99,35 @@ jobs:
         with:
           python-version: '3.14.10'
           architecture: x64
+      - name: Compare this build with the published signed RC5 image
+        id: published_rc5
+        if: matrix.replica == 'b' && (github.event_name == 'pull_request' || inputs.mode == 'rebuild')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $package = 'BitNeryvo-FW1.2.3-RC5-FlashCompat-E11-DEV-download.zip'
+          $release = Join-Path $env:RUNNER_TEMP 'rc5-published'
+          New-Item -ItemType Directory -Path $release -Force | Out-Null
+          gh release download v1.2.3-rc5 --repo Crystallwallet-UG-haftungsbeschrankt/BitNeryvo --pattern $package --dir $release
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $archive = Join-Path $release $package
+          if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne '2ca666ca61b114cc2c312c27c95396c475a6f6375fabfd646e5d0205fc7ff702') {
+            throw 'Published RC5 archive differs from the pinned release'
+          }
+          $signed = Join-Path $release 'C-PRODUCTION.signed.uf2'
+          python -c 'from pathlib import Path; from tools.release_evidence import unpack; import sys; Path(sys.argv[2]).write_bytes(unpack(Path(sys.argv[1])))' $archive $signed
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m pip install --only-binary=:all: --require-hashes -r tools/first-install-rc5/helpers/windows/requirements-update-runtime.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/verify_rc5_signed_build.py (Join-Path $env:OUT 'main-build/bitneryvo_wallet_ram_candidate.raw.elf') --release-uf2 $signed --output rc5-published-content-check.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - if: always() && !cancelled() && (steps.published_rc5.outcome == 'success' || steps.published_rc5.outcome == 'failure')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rc5-published-content-check
+          path: rc5-published-content-check.json
+          if-no-files-found: ignore
       - name: Rebuild the first-install diagnostic and test the pinned reader offline
         if: matrix.replica == 'b'
         working-directory: tools/first-install-rc5
