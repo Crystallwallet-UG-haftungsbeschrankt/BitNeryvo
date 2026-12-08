@@ -29,6 +29,8 @@ python sram-probe/verify_artifacts.py
 
 The diagnostic reads public identity and SFDP information, reports over CDC and returns to BOOTSEL. We build it as an unsigned SRAM-only image. The verifier checks segment and stack bounds, the reserved challenge area and the absence of flash/OTP write routines. Its UF2 SHA256 is `42cf8984e278af03e203e4eaf791b8f9e694fc69738732193479c493c45e2aa5`. A different image requires a separate review before changing this pin.
 
+The SDK embeds a build date in the diagnostic. Our build script sets it to 4 December 2026 so that a later build can reproduce the pinned UF2. The firmware workflow rebuilds the diagnostic, verifies its structure and uses it with the pinned reader for all 20 offline probe tests.
+
 ## Prepare the native reader
 
 Download `BitNeryvo-Firmware-Update-Windows-x64.zip` from the [official RC4 release](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4), then run:

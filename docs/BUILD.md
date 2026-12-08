@@ -2,6 +2,17 @@
 
 Use the [RC5 sources in this repository](../firmware/README.md). Historical RC4 source archives build RC4; they are not the source package for this guide. Open a terminal in the directory containing `firmware`, `artwork` and `hardware`. The output is a locally compiled ARM ELF for the supported Waveshare RP2350-Touch-LCD-3.5 profile; it is not signed and is not an installation package.
 
+## Select the source revision
+
+To inspect or rebuild the **historical RC5 release source**, run these Git commands in PowerShell or a Linux shell from a parent directory where the new checkout does not yet exist:
+
+```sh
+git clone --branch v1.2.3-rc5 --depth 1 https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo.git BitNeryvo-RC5-release
+git -C BitNeryvo-RC5-release rev-parse HEAD
+```
+
+The expected full commit is `ef7ef520264bb83610248c48216cc40173db89a5`. Stop if it differs. The RC5 tag is historical: it contains the release-era source and instructions, but not the newer pinned build entries, complete signed-image checker or GitHub attestation workflow in this later checkout. To run those newer checks, use a checkout containing them and record **its own** full commit SHA before building. A new checker can evaluate old artifacts, but its existence cannot establish that the check ran at the old release date or that the old tag produced a matching signed image.
+
 ## Tools and external inputs
 
 | Requirement | Version or source |
@@ -47,7 +58,7 @@ On Linux x86_64, install Git and CPython 3.13.7. From the project root, choose a
 python3.13 firmware/build_linux_pinned.py --out-dir ../bn-rc5-linux
 ```
 
-The script checks the exact Python patch version, downloads hash-pinned Linux host tools, ARM compiler, Pillow wheel and Sparrow icon, and checks out pinned Pico SDK and TinyUSB commits from [the shared build lock](../firmware/build-lock.json) and [Linux lock](../firmware/build-linux-lock.json). It creates a sibling `.tools` directory, compiles an unsigned ARM ELF and Nonsecure binary, and writes `linux-build-report.json` with measured hashes and Windows public-baseline component checks. `--cache-dir` selects another verified download cache. It does not sign, install, provision or publish firmware. The Linux build result is a separate measurement; full ELF identity with Windows or equivalence to the signed release must be demonstrated by the reported checks, not assumed.
+The script checks the exact Python patch version, downloads hash-pinned Linux host tools, ARM compiler, Pillow wheel and Sparrow icon, and checks out pinned Pico SDK and TinyUSB commits from [the shared build lock](../firmware/build-lock.json) and [Linux lock](../firmware/build-linux-lock.json). It uses native Linux compiler and linker programs, but takes exactly two ARM target archives, `libg.a` and `libgcc.a`, from the SHA-256-pinned public Windows toolchain ZIP so their linked bytes and archive order match the Windows reference. It creates a sibling `.tools` directory, compiles an unsigned ARM ELF and Nonsecure binary, and writes `linux-build-report.json` with measured hashes and Windows public-baseline component checks. `--cache-dir` selects another verified download cache. It does not sign, install, provision or publish firmware.
 
 ### Manual Linux build
 
@@ -104,6 +115,10 @@ python3.13 -m venv ../bn-check-env
 ```
 
 A successful result establishes a match for the authenticated load content and metadata of this pinned release. It does not by itself establish the origin of the source tree, byte identity of the complete debug ELF, a device test or the rollback state. Preserve the JSON report and the exact source commit, tool versions and input hashes with your result. If the checker reports a difference or cannot verify an input, do not call the build equivalent to the signed release.
+
+## Current Windows and Linux build measurement (8 December 2026)
+
+Two pinned Windows builds in separate clean directories produced identical complete raw ELFs, SHA-256 `104c589bf5204df19b3c2302150e07d881b39d94660ae86e3c1f66e9a1870212`, and identical Nonsecure binaries, SHA-256 `6e7d0d178e6f9ac596babde893e15eeee36d8760eaa80e1b353288aec51f3b8f`. A native Linux GCC/linker build under WSL2 produced the same Nonsecure binary, entry point and all seven `PT_LOAD` segments, including addresses, flags, sizes and file bytes. Its complete debug ELF differs: SHA-256 `dca9043a1eb249bb9d005558dd2cb61aaf14ab3643aa4467a3518c789639e3ee`. The Linux build used exactly the two SHA-256-pinned ARM target archives described above from the public Windows toolchain ZIP; its compiler and linker ran natively on Linux. These local measurements establish repeatability and cross-host equality of the unsigned load image at this review revision. The workflow requires that equality before recording positive evidence; check the runs for the exact commit for hosted results. The historical signed RC5 download has a separate, failed full-image comparison below; none of these unsigned-build results establishes release or device acceptance.
 
 ## Historical component comparison (5 December 2026)
 

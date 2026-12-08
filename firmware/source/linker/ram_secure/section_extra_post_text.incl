@@ -7,8 +7,12 @@ SECTIONS
     .secure_state ORIGIN(SCRATCH_X) (NOLOAD) : ALIGN(8)
     {
         __bw_secure_state_start = .;
+        /* CMake names C objects .obj on Windows and .o on Linux. Keep the
+         * same state sections and ordering on both hosts. */
         KEEP(*wallet_hd_main.c.obj(.bss.ui .bss.session))
+        KEEP(*wallet_hd_main.c.o(.bss.ui .bss.session))
         KEEP(*wallet_storage.c.obj(.bss.storage))
+        KEEP(*wallet_storage.c.o(.bss.storage))
         . = ALIGN(8);
         __bw_secure_state_end = .;
     } > SCRATCH_X

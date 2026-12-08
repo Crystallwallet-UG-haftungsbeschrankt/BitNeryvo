@@ -106,7 +106,9 @@ Wir verschlüsseln die gespeicherten Wallet-Geheimnisse und setzen voraus, dass 
 
 [RC5-Sicherheitsbericht vom 7. Dezember 2026](docs/RC5_SECURITY_REPORT.de.md)
 
-Unser [Bedrohungsmodell](docs/THREAT_MODEL.md) beschreibt die Risiken eines manipulierten Computers oder Datenträgers und des physischen Zugriffs auf das Gerät. Unsere [Bau- und Vergleichsanleitung](docs/BUILD.md) beschreibt einen festgelegten Windows-Bau, einen Linux-Bau und den Offline-Vergleich mit dem signierten RC5-Abbild. Das Ergebnis gilt für die jeweils geprüften Eingaben und ersetzt keinen Gerätetest. Wir dokumentieren die [Testergebnisse je Version](docs/TESTING.md). Ein unabhängiges Audit des gesamten Geräts steht noch aus. [Unabhängige Prüfung und Meldestelle](SECURITY.md#independent-review) · [Fragen aus der Community](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/discussions/categories/q-a)
+**Quellen und Prüfnachweise:** Prüfe für den historischen RC5-Stand zuerst den Tag `v1.2.3-rc5` und den vollständigen Commit-Hash `ef7ef520264bb83610248c48216cc40173db89a5`. Die [Bauanleitung](docs/BUILD.md#select-the-source-revision) zeigt den Git-Befehl sowie den getrennten Windows- und Linux-Bau aus dem neueren Prüfstand. Vergleiche danach die SHA-256-Werte deiner Dateien mit der passenden [Release-Prüfsumme](docs/RELEASES.md) und prüfe das signierte UF2 getrennt vom selbst gebauten, unsignierten ELF. Eine GitHub-Attestierung ist erst für künftige Releases mit dem neuen Workflow vorgesehen; für RC5/RC4 ist keine nachgewiesen. Ein erfolgreicher Dateivergleich ersetzt keinen Gerätetest.
+
+Unser [Bedrohungsmodell](docs/THREAT_MODEL.md) beschreibt die Risiken eines manipulierten Computers oder Datenträgers und des physischen Zugriffs auf das Gerät. Wir dokumentieren die [Testergebnisse je Version](docs/TESTING.md). Ein unabhängiges Audit des gesamten Geräts steht noch aus. [Unabhängige Prüfung und Meldestelle](SECURITY.md#independent-review) · [Fragen aus der Community](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/discussions/categories/q-a)
 
 ## Project links / Projektlinks
 

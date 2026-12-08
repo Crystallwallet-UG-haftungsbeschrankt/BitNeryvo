@@ -142,7 +142,7 @@ jobs:
 
   collect:
     name: Match independent runners
-    needs: build
+    needs: [build, linux]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -152,6 +152,10 @@ jobs:
         with:
           pattern: record-*
           path: records
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: linux-record
+          path: linux-record
       - if: github.event_name == 'workflow_dispatch' && inputs.mode == 'qualify'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -162,7 +166,7 @@ jobs:
         run: |
           args=()
           if [[ "$QUALIFY" == true ]]; then args=(--candidate signed-evidence/candidate.json); fi
-          python3 tools/release_evidence.py collect records/record-{a,b}/record.json "${args[@]}" --out evidence
+          python3 tools/release_evidence.py collect records/record-{a,b}/record.json --linux linux-record/linux-build-report.json "${args[@]}" --out evidence
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: firmware-evidence

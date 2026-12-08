@@ -11,6 +11,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
+import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -76,6 +77,32 @@ class LinuxBootstrapTests(unittest.TestCase):
                 run.assert_not_called()
             self.assertEqual((build / "keep.txt").read_text(), "user data")
             self.assertFalse(Path(str(build) + ".tools").exists())
+
+    def test_only_pinned_target_libraries_are_installed(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            arm = root / "arm"
+            arm.mkdir()
+            archive = root / "reviewed.zip"
+            native, canonical = b"!<arch>\nnative fixture", b"!<arch>\ncanonical fixture"
+            entries = []
+            with zipfile.ZipFile(archive, "w") as source:
+                for name in ("libg.a", "libgcc.a"):
+                    (arm / name).write_bytes(native)
+                    source.writestr("target/" + name, canonical)
+                    entries.append({"target": name, "member": "target/" + name,
+                        "native_sha256": hashlib.sha256(native).hexdigest(),
+                        "sha256": hashlib.sha256(canonical).hexdigest()})
+                source.writestr("bin/compiler.exe", b"must never be extracted")
+            with self.assertRaisesRegex(ValueError, "hash mismatch"):
+                bootstrap.install_target_libraries(arm, archive,
+                    [entries[0], dict(entries[1], sha256="0" * 64)])
+            self.assertEqual((arm / "libg.a").read_bytes(), native)
+            with self.assertRaisesRegex(ValueError, "native ARM"):
+                bootstrap.install_target_libraries(arm, archive, [dict(entries[0], target="../outside")])
+            bootstrap.install_target_libraries(arm, archive, entries)
+            self.assertEqual({p.name for p in arm.iterdir()}, {"libg.a", "libgcc.a"})
+            self.assertTrue(all(p.read_bytes() == canonical for p in arm.iterdir()))
 
 
 if __name__ == "__main__":

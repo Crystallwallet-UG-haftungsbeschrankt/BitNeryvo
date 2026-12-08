@@ -65,6 +65,9 @@ class ReleaseEvidenceTests(unittest.TestCase):
             "builder_sha256": evidence.sha((evidence.ROOT / evidence.BUILDER).read_bytes()),
             "lock_sha256": evidence.sha((evidence.ROOT / evidence.LOCK).read_bytes()),
             "byte_compared": True,
+            "layout": {"status": "PASS", "sha256": evidence.sha(b"x")},
+            "host": {"platform": "test runner"},
+            "arm_load": {"entry": "0x20000179", "segments": []},
             "files": {name: {"size": 1, "sha256": evidence.sha(b"x")} for name in evidence.BUILD_FILES},
         }
         b = copy.deepcopy(a)
@@ -85,3 +88,15 @@ class ReleaseEvidenceTests(unittest.TestCase):
                      {**other, "name": "BitNeryvo-FWother.zip"}, {**other, "digest": None}, inventory[0]):
             with self.subTest(item=item), self.assertRaises(ValueError):
                 evidence.draft_assets(inventory + [item], name, blob, image)
+
+    def test_linux_gate_checks_loaded_code_even_with_matching_usb(self):
+        fw, usb = evidence.BUILD_FILES
+        win = {"source_commit": "tagged", "files": {fw: {"sha256": "full"}, usb: {"sha256": "usb"}},
+               "lock_sha256": "common", "arm_load": {"entry": "entry", "segments": [{"sha256": "loaded"}]}}
+        linux = {"status": "BUILT_UNSIGNED", "source_commit": "tagged", "source_worktree_dirty": False,
+                 "linux_lock_sha256": evidence.sha((evidence.ROOT / "firmware/build-linux-lock.json").read_bytes()),
+                 "build_lock_sha256": "common", "nonsecure_sha256": "usb", "raw_elf_sha256": "debug-differs",
+                 "platform": "test runner", "elf_entry": "entry", "pt_load_segments": [{"sha256": "loaded"}]}
+        self.assertFalse(evidence.compare_linux(win, linux)["complete_elf_byte_equal"])
+        with self.assertRaisesRegex(ValueError, "different ARM"):
+            evidence.compare_linux(win, {**linux, "pt_load_segments": [{"sha256": "different"}]})

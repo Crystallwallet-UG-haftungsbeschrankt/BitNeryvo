@@ -5,8 +5,11 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
+import platform
 import re
+import shutil
 import subprocess
 import sys
 from zipfile import ZipFile
@@ -29,6 +32,19 @@ def require(condition, reason):
 
 def write_json(path, value):
     path.write_bytes((json.dumps(value, indent=2, sort_keys=True) + "\n").encode())
+
+
+def host_tools():
+    host = {"platform": platform.platform(), "python": platform.python_version(),
+            "python_binary_sha256": sha(Path(sys.executable).read_bytes()),
+            "git": subprocess.check_output(["git", "--version"], text=True).strip()}
+    if shell := shutil.which("pwsh"):
+        host["powershell"] = subprocess.check_output(
+            [shell, "-NoProfile", "-NonInteractive", "-Command", "$PSVersionTable.PSVersion.ToString()"],
+            text=True).strip()
+    if os.environ.get("ImageVersion"):
+        host["runner_image_version"] = os.environ["ImageVersion"]
+    return host
 
 
 def compare_build(build, other=None):
@@ -77,12 +93,32 @@ def compare_records(records):
     lock = (ROOT / LOCK).read_bytes()
     require(a["lock_sha256"] == b["lock_sha256"] == sha(lock), "Build lock differs")
     require(a["files"] == b["files"] and set(a["files"]) == set(BUILD_FILES), "Runner outputs differ")
+    require(a["arm_load"] == b["arm_load"], "Runner load maps differ")
+    layout = a["layout"]
+    require(layout == b["layout"] and layout["status"] == "PASS" and
+            layout["sha256"] == a["files"][BUILD_FILES[0]]["sha256"], "Secure layout is not bound to both builds")
     require(a["byte_compared"] is True and b["byte_compared"] is False, "Missing independent byte check")
     require(a["commit"] == subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
             "Records do not belong to this checkout")
     return {"source_commit": a["commit"], "builder_path": BUILDER, "builder_sha256": a["builder_sha256"],
-            "toolchain_lock": json.loads(lock), "lock_sha256": sha(lock), "files": a["files"],
-            "byte_comparison": "passed", "independent_runner_hash_comparison": "passed"}
+            "toolchain_lock": json.loads(lock), "lock_sha256": sha(lock), "files": a["files"], "secure_layout": layout,
+            "hosts": [a["host"], b["host"]], "arm_load": a["arm_load"], "byte_comparison": "passed",
+            "independent_runner_hash_comparison": "passed"}
+
+
+def compare_linux(result, linux):
+    require(linux["status"] == "BUILT_UNSIGNED" and linux["source_commit"] == result["source_commit"]
+            and linux["source_worktree_dirty"] is False, "Linux build is not from the same clean checkout")
+    lock = (ROOT / "firmware/build-linux-lock.json").read_bytes()
+    require(linux["linux_lock_sha256"] == sha(lock) and linux["build_lock_sha256"] == result["lock_sha256"],
+            "Linux build inputs differ from this checkout")
+    require(linux["nonsecure_sha256"] == result["files"][BUILD_FILES[1]]["sha256"] and
+            linux["elf_entry"] == result["arm_load"]["entry"] and
+            linux["pt_load_segments"] == result["arm_load"]["segments"],
+            "Linux and Windows produced different ARM load images")
+    return {"arm_load_comparison": "passed", "raw_elf_sha256": linux["raw_elf_sha256"],
+            "complete_elf_byte_equal": linux["raw_elf_sha256"] == result["files"][BUILD_FILES[0]]["sha256"],
+            "platform": linux["platform"], "linux_toolchain_lock": json.loads(lock), "linux_lock_sha256": sha(lock)}
 
 
 def draft_assets(inventory, archive_name, archive_digest, image_digest):
@@ -145,20 +181,28 @@ def main():
         candidate.add_argument("--" + field, required=True)
     collect = subs.add_parser("collect")
     collect.add_argument("records", nargs=2, type=Path)
+    collect.add_argument("--linux", type=Path, required=True)
     collect.add_argument("--candidate", type=Path)
     collect.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if args.command == "record":
+        from verify_secure_layout import check as verify_layout
+        from compare_rc5_builds import elf_components
+        entry, segments = elf_components((args.build / BUILD_FILES[0]).read_bytes())
         write_json(args.out, {
             "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
             "builder_sha256": sha((ROOT / BUILDER).read_bytes()), "byte_compared": args.against is not None,
             "lock_sha256": sha((ROOT / LOCK).read_bytes()),
             "files": compare_build(args.build, args.against),
+            "layout": verify_layout(args.build / BUILD_FILES[0]),
+            "arm_load": {"entry": entry, "segments": segments},
+            "host": host_tools(),
         })
     elif args.command == "candidate":
         qualify(args)
     else:
         result = compare_records([json.loads(p.read_bytes()) for p in args.records])
+        result["linux"] = compare_linux(result, json.loads(args.linux.read_bytes()))
         args.out.mkdir(exist_ok=False, parents=True)
         manifest = args.out / "firmware-verification.json"
         if args.candidate:

@@ -24,6 +24,13 @@ jobs:
           python firmware/build_linux_pinned.py
           --out-dir "$RUNNER_TEMP/rc5-linux"
           --cache-dir "$RUNNER_TEMP/rc5-linux-downloads"
+      - name: Check the Secure RAM layout in the Linux-built ELF
+        run: python tools/verify_secure_layout.py "$RUNNER_TEMP/rc5-linux/main-build/bitneryvo_wallet_ram_candidate.raw.elf"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux-record
+          path: ${{ runner.temp }}/rc5-linux/linux-build-report.json
+          if-no-files-found: error
       - name: Summarize measured build components
         shell: python
         run: |

@@ -5,6 +5,9 @@
 Requires the exact CPython version in build-lock.json and Git. Shared source,
 Python/package versions, SDK/TinyUSB commits and Sparrow pins come from that
 lock; build-linux-lock.json contains only Linux archive/wheel selections.
+The two linked ARM target libraries use the reviewed Windows distribution's
+exact bytes and archive order. Compiler and linker executables remain native
+Linux binaries; no Windows programs are installed or executed.
 No signing, device access, system package installation or publishing occurs.
 """
 
@@ -21,6 +24,7 @@ import sys
 import tarfile
 import tempfile
 import urllib.request
+import zipfile
 
 
 HERE = Path(__file__).resolve().parent
@@ -65,6 +69,27 @@ def download(cache, item):
 
 def overlap(a, b):
     return a == b or a in b.parents or b in a.parents
+
+
+def install_target_libraries(arm, archive, entries):
+    """Use only the two pinned ARM archives, not Windows host executables.
+
+    Arm's host distributions order Newlib archive members differently. Preserve
+    the existing Windows reference without changing linker policy or firmware.
+    Validate every native and replacement input before replacing either file.
+    """
+    replacements = []
+    with zipfile.ZipFile(archive) as source:
+        for item in entries:
+            target = (arm / item["target"]).resolve()
+            if not target.is_relative_to(arm.resolve()) or sha(target) != item["native_sha256"]:
+                raise ValueError("Unexpected native ARM target library: " + item["target"])
+            data = source.read(item["member"])
+            if not data.startswith(b"!<arch>\n") or hashlib.sha256(data).hexdigest() != item["sha256"]:
+                raise ValueError("Canonical ARM target library hash mismatch: " + item["member"])
+            replacements.append((target, data))
+    for target, data in replacements:
+        target.write_bytes(data)
 
 
 def main(argv=None):
@@ -117,6 +142,7 @@ def main(argv=None):
         "--no-deps", "--require-hashes", "-r", requirements)
 
     arm_archive = download(cache, linux["archives"]["arm_gnu"])
+    canonical_archive = download(cache, common["archives"]["arm_gnu"])
     pico_archives = [download(cache, linux["archives"][name]) for name in ("picotool", "pioasm")]
     sparrow = download(cache, common["archives"]["sparrow_icon"])
     arm_root, pico_root = tools / "arm", tools / "pico-tools"
@@ -125,6 +151,7 @@ def main(argv=None):
         with tarfile.open(archive) as source:
             source.extractall(destination, filter="data")
     arm = arm_root / linux["archives"]["arm_gnu"]["directory"]
+    install_target_libraries(arm, canonical_archive, linux["canonical_target_libraries"])
     run(arm / "bin/arm-none-eabi-gcc", "--version")
     run(pico_root / "picotool/picotool", "version")
     run(pico_root / "pioasm/pioasm", "--version")
@@ -155,6 +182,7 @@ def main(argv=None):
         "source_worktree_dirty": bool(output("git", "-C", REPO, "status", "--porcelain")),
         "build_lock_sha256": sha(HERE / "build-lock.json"),
         "linux_lock_sha256": sha(HERE / "build-linux-lock.json"),
+        "canonical_target_libraries": linux["canonical_target_libraries"],
         "raw_elf_sha256": compare.digest(elf), "nonsecure_sha256": sha(build / compare.NS),
         "elf_entry": entry, "pt_load_segments": segments,
         "windows_public_baseline_comparison": compare.check(build),
