@@ -2,7 +2,7 @@
 
 **Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS**
 
-Two-piece enclosure for the [Waveshare RP2350-Touch-LCD-3.5](https://www.waveshare.com/wiki/RP2350-Touch-LCD-3.5). The case geometry is licensed under **[CC BY 4.0](../../LICENSES/CC-BY-4.0.txt)**, including commercial reuse with attribution. The extension scripts retain **[Apache-2.0](../../LICENSE)**. See [LICENSING](LICENSING.md) for scope and attribution requirements.
+Two-piece enclosure for the [Waveshare RP2350-Touch-LCD-3.5](https://docs.waveshare.com/RP2350-Touch-LCD-3.5). The case geometry is licensed under **[CC BY 4.0](../../LICENSES/CC-BY-4.0.txt)**, including commercial reuse with attribution. The extension scripts retain **[Apache-2.0](../../LICENSE)**. See [LICENSING](LICENSING.md) for scope and attribution requirements.
 
 ## Frames and rear covers
 

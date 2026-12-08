@@ -1,0 +1,172 @@
+# Copyright 2026 Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTIONS
+# SPDX-License-Identifier: Apache-2.0
+name: Firmware verification
+on:
+  pull_request:
+    paths:
+      - 'firmware/**'
+      - 'artwork/**'
+      - 'helpers/windows/update_helper/**'
+      - 'tools/**'
+      - 'tests/**'
+      - '.gitattributes'
+      - '.github/workflows/**'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Rebuild public sources or qualify an offline-signed draft
+        options: [rebuild, qualify]
+        default: rebuild
+        required: true
+      firmware_zip:
+        description: Exact production firmware ZIP filename on the draft release
+        type: string
+        required: false
+      firmware_sha256:
+        description: SHA-256 of the completed ZIP from the offline release handoff
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    name: Select source and check draft
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - if: github.event_name == 'workflow_dispatch' && inputs.mode == 'qualify'
+        name: Require an existing draft on a tagged main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGE: ${{ inputs.firmware_zip }}
+          DIGEST: ${{ inputs.firmware_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REPOSITORY" == "Crystallwallet-UG-haftungsbeschrankt/BitNeryvo" ]]
+          [[ "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" =~ ^v[0-9][0-9a-z.-]*$ ]]
+          [[ "$PACKAGE" =~ ^BitNeryvo-FW[0-9A-Za-z._-]+\.zip$ && "$DIGEST" =~ ^[0-9a-f]{64}$ ]]
+          test "$(git rev-parse "$GITHUB_REF^{commit}")" = "$GITHUB_SHA"
+          git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main
+          gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json isDraft,tagName,assets |
+            jq -e --arg tag "$GITHUB_REF_NAME" --arg zip "$PACKAGE" '.isDraft and .tagName == $tag and ([.assets[] | select(.name == $zip)] | length == 1)'
+
+  build:
+    needs: source
+    name: Clean firmware build ${{ matrix.replica }}
+    runs-on: windows-2022
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [a, b]
+    env:
+      OUT: C:\bn-${{ matrix.replica }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13.7'
+          architecture: x64
+      - name: Compile the release inputs
+        run: ./firmware/build_windows_pinned.ps1 -OutDir $env:OUT -Python (Get-Command python).Source
+      - name: Compare bytes in two independently provisioned clean builds
+        if: matrix.replica == 'a'
+        run: |
+          ./firmware/build_windows_pinned.ps1 -OutDir C:\bn-repeat -Python (Get-Command python).Source
+          python tools/release_evidence.py record $env:OUT --against C:\bn-repeat --out record.json
+      - name: Record outputs from the second runner
+        if: matrix.replica == 'b'
+        run: python tools/release_evidence.py record $env:OUT --out record.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: record-${{ matrix.replica }}
+          path: record.json
+          if-no-files-found: error
+      - if: matrix.replica == 'b' && github.event_name == 'workflow_dispatch' && inputs.mode == 'qualify'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14.10'
+          architecture: x64
+      - name: Verify the exact offline-signed draft archive
+        if: matrix.replica == 'b' && github.event_name == 'workflow_dispatch' && inputs.mode == 'qualify'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGE: ${{ inputs.firmware_zip }}
+          DIGEST: ${{ inputs.firmware_sha256 }}
+        run: |
+          python -m pip install --only-binary=:all: --require-hashes -r helpers/windows/requirements-update-runtime.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          gh release download $env:GITHUB_REF_NAME --repo $env:GITHUB_REPOSITORY --pattern $env:PACKAGE --dir draft
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          gh release view $env:GITHUB_REF_NAME --repo $env:GITHUB_REPOSITORY --json assets --jq '.assets' | Out-File -Encoding utf8NoBOM inventory.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/release_evidence.py candidate --build $env:OUT --package (Join-Path draft $env:PACKAGE) --sha256 $env:DIGEST --tag $env:GITHUB_REF_NAME --inventory inventory.json --dest qualification
+      - if: matrix.replica == 'b' && github.event_name == 'workflow_dispatch' && inputs.mode == 'qualify'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: signed-evidence
+          path: qualification/candidate.json
+          if-no-files-found: error
+
+  collect:
+    name: Match independent runners
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: record-*
+          path: records
+      - if: github.event_name == 'workflow_dispatch' && inputs.mode == 'qualify'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: signed-evidence
+          path: signed-evidence
+      - env:
+          QUALIFY: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'qualify' }}
+        run: |
+          args=()
+          if [[ "$QUALIFY" == true ]]; then args=(--candidate signed-evidence/candidate.json); fi
+          python3 tools/release_evidence.py collect records/record-{a,b}/record.json "${args[@]}" --out evidence
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: firmware-evidence
+          path: evidence/
+          if-no-files-found: error
+
+  release-tests:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'qualify'
+    needs: source
+    uses: ./.github/workflows/repository-checks.yml
+  attest:
+    name: Attest the verified release files
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'qualify' && github.ref_type == 'tag' && github.repository == 'Crystallwallet-UG-haftungsbeschrankt/BitNeryvo'
+    needs: [collect, release-tests]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      attestations: write
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: firmware-evidence
+          path: evidence
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: evidence/firmware-SHA256SUMS.txt
+          predicate-type: https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/attestations/firmware-verification/v1
+          predicate-path: evidence/firmware-verification.json
+          create-storage-record: false

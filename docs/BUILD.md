@@ -6,7 +6,7 @@ Use the [RC5 sources in this repository](../firmware/README.md). Historical RC4 
 
 | Requirement | Version or source |
 | --- | --- |
-| Python and image library | Python 3.11 or later with [Pillow 13.0.0](https://pypi.org/project/pillow/13.0.0/) |
+| Python and libraries | Linux/manual build: Python 3.11 or later with [Pillow 13.0.0](https://pypi.org/project/pillow/13.0.0/). The offline signed-image checker also requires `cryptography==50.0.0`. The pinned Windows build entry requires 64-bit Python 3.13.7. |
 | Build programs | CMake 3.25 or newer and Ninja, both on your PATH |
 | ARM compiler | [Arm GNU Toolchain 13.2.Rel1](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads/13-2-rel1), **arm-none-eabi** |
 | Pico SDK and TinyUSB | [Pico SDK 2.3.1](https://github.com/raspberrypi/pico-sdk/tree/079c6f39023649b154152db30f1d781e884879bc) with its pinned `lib/tinyusb` submodule |
@@ -17,6 +17,16 @@ We include our three [CC BY 4.0 images](../artwork/interface/README.md) and the 
 
 ## Build on Windows
 
+For a pinned Windows x64 build, install PowerShell 7, Git and the [64-bit Python 3.13.7 installer from Python.org](https://www.python.org/downloads/release/python-3137/). In PowerShell, from the project root, choose a new empty output directory:
+
+```powershell
+pwsh -File firmware/build_windows_pinned.ps1 -OutDir C:\bn1
+```
+
+The entry downloads CMake, Ninja, Pillow, Arm GNU Toolchain, Pico host tools and the Sparrow icon with pinned SHA-256 values. It checks out the pinned Pico SDK and TinyUSB commits, then calls the isolated firmware build. Use a short output path such as `C:\bn1` because the ARM compiler can hit Windows path-length limits. The script uses a download cache under the system temporary directory and creates a separate `.tools` directory beside the chosen output; `-CacheDir` chooses another download cache, and `-Python` selects a Python 3.13.7 x64 executable if `python` is a different version. The build performs no signing or device operation. Downloaded tools come from their publishers; inspect the script and its hashes before relying on them.
+
+### Manual Windows build
+
 The example uses sibling directories named `pico-sdk`, `arm-gnu-toolchain` (containing `bin`) and `pico-tools`. Put `sparrow-icon.png` next to these directories. Adjust the tool paths to match your installation. Run these commands from the extracted project root.
 
 ```powershell
@@ -24,10 +34,36 @@ git clone --depth 1 --branch 2.3.1 https://github.com/raspberrypi/pico-sdk.git .
 git -C ../pico-sdk submodule update --init --depth 1 lib/tinyusb
 python -m venv ../bn-build-env
 ../bn-build-env/Scripts/python.exe -m pip install --only-binary=:all: Pillow==13.0.0
-../bn-build-env/Scripts/python.exe firmware/build_diy.py --sdk ../pico-sdk --toolchain-dir ../arm-gnu-toolchain --picotool-dir ../pico-tools/picotool --pioasm-dir ../pico-tools/pioasm --sparrow-png ../sparrow-icon.png --out-dir ../bn-rc5-build
+../bn-build-env/Scripts/python.exe firmware/build_diy.py --sdk ../pico-sdk --toolchain-dir ../arm-gnu-toolchain --picotool-dir ../pico-tools/picotool --pioasm-dir ../pico-tools/pioasm --sparrow-png ../sparrow-icon.png --out-dir C:/bn2
 ```
 
 Choose a new, empty output directory. The script generates the display headers there, builds the Nonsecure USB service, tests its embedded image, then links the Secure wallet. It prints the path and SHA-256 of `main-build/bitneryvo_wallet_ram_candidate.raw.elf`. On other platforms, use the Python interpreter and matching native Pico tools for your host. See `python firmware/build_diy.py --help` for alternative tool paths.
+
+## Build on Linux
+
+Install Python 3.11 or newer, CMake 3.25 or newer, Ninja, a host C/C++ compiler and the Arm GNU Toolchain 13.2.Rel1 (`arm-none-eabi`). Use Pico SDK 2.3.1 with its pinned TinyUSB submodule. The build script accepts host-native picotool and pioasm CMake package directories when the SDK cannot find or build those tools itself. Run from the project root and adjust the paths to your installed tools:
+
+```sh
+git clone --depth 1 --branch 2.3.1 https://github.com/raspberrypi/pico-sdk.git ../pico-sdk
+git -C ../pico-sdk submodule update --init --depth 1 lib/tinyusb
+python3 -m venv ../bn-build-env
+../bn-build-env/bin/python -m pip install --only-binary=:all: Pillow==13.0.0
+../bn-build-env/bin/python firmware/build_diy.py --sdk ../pico-sdk --toolchain-dir ../arm-gnu-toolchain --sparrow-png ../sparrow-icon.png --out-dir ../bn-rc5-build
+```
+
+Save the separately obtained Sparrow PNG at `../sparrow-icon.png` first. The generator verifies its pinned hash. If CMake cannot locate host-native tools, supply `--picotool-dir` and `--pioasm-dir` pointing to directories containing `picotoolConfig.cmake` and `pioasmConfig.cmake`. The paths and executables must be Linux builds; the Windows ZIPs listed above cannot run here. This cross-compiles the ARM firmware on a Linux host. It follows the repository build interface, but a fresh Linux build result and byte identity with the pinned Windows reference build have not been established.
+
+### Run the Windows reference path from Linux
+
+One option is a Windows x64 virtual machine with PowerShell 7, Git and Python 3.13.7 x64. Clone the intended source revision in the VM and run the pinned Windows command above. Keep the revision and the resulting ELF, Nonsecure binary and tool versions with your report.
+
+Alternatively, enable GitHub Actions in your own fork and run the [firmware verification workflow](../.github/workflows/firmware-verification.yml) in `rebuild` mode. The workflow must be enabled and present on the fork's default branch for manual dispatch, and present in the selected branch or tag. From Linux, with [GitHub CLI](https://cli.github.com/manual/gh_workflow_run) signed into your fork:
+
+```sh
+gh workflow run firmware-verification.yml --repo YOUR_OWNER/BitNeryvo --ref YOUR_BRANCH_OR_TAG -f mode=rebuild
+```
+
+Choose a branch or tag that contains the exact source and workflow you intend to check; record its full commit SHA from the run. For an arbitrary commit, first create a branch or tag pointing to it. `rebuild` runs the pinned Windows builds and compares their outputs, then uploads `firmware-evidence` with `firmware-verification.json`. It does not retrieve a signed draft, compare against a signed UF2, create an attestation or publish a release. The historical RC5 tag predates this workflow, so selecting that tag directly cannot run this new job. A successful fork rebuild applies to the selected fork commit and cannot retroactively qualify the historical signed RC5 release.
 
 ## What the build covers
 
@@ -39,18 +75,30 @@ The repository preserves the public-source adaptations already used for RC4: exp
 
 The historical `firmware/SOURCE-MANIFEST.json` describes the earlier RC4 portable-test archive; it is not a manifest of this RC5 tree. The [RC4 source release](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4-diy-source) remains available for that version.
 
-## Check one public build's components offline
+## Compare the complete signed image offline
+
+The strict verifier authenticates the published RC5 UF2 with the pinned production key and image digest, reconstructs the supported picotool 2.3.1 metadata, and compares every load byte from the local raw ELF with the signed image. Run it from the project root with the build directory produced above and `C-PRODUCTION.signed.uf2` extracted from the [RC5 firmware ZIP](RELEASES.md):
+
+```powershell
+python -m venv ../bn-check-env
+../bn-check-env/Scripts/python.exe -m pip install cryptography==50.0.0
+../bn-check-env/Scripts/python.exe tools/verify_rc5_signed_build.py C:/bn1 --release-uf2 ../C-PRODUCTION.signed.uf2 --output ../rc5-proof.json
+```
+
+On Linux, install `cryptography==50.0.0` into the build virtual environment and run the same checker with `../bn-build-env/bin/python`. A successful result establishes a match for the authenticated load content and metadata of this pinned release. It does not by itself establish the origin of the source tree, byte identity of the complete debug ELF, a device test or the rollback state. Preserve the JSON report and the exact source commit, tool versions and input hashes with your result. If the checker reports a difference or cannot verify an input, do not call the build equivalent to the signed release.
+
+## Historical component comparison (5 December 2026)
 
 Run these commands from the checkout containing this guide. The argument is the output directory from the build above. To check the exact RC5 sources, build [release commit `ef7ef52`](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/tree/ef7ef520264bb83610248c48216cc40173db89a5) in a separate checkout and point the same checker at its output.
 
 ```powershell
-python tools/compare_rc5_builds.py ../bn-rc5-build
+python tools/compare_rc5_builds.py C:/bn1
 ```
 
 For a comparison with the shipped firmware, extract `C-PRODUCTION.signed.uf2` from the official [RC5 firmware ZIP](RELEASES.md). Pass its path as the second option:
 
 ```powershell
-python tools/compare_rc5_builds.py ../bn-rc5-build --release-uf2 ../C-PRODUCTION.signed.uf2
+python tools/compare_rc5_builds.py C:/bn1 --release-uf2 ../C-PRODUCTION.signed.uf2
 ```
 
 | Comparison | Result from our fresh build on 5 December 2026 |
@@ -59,6 +107,8 @@ python tools/compare_rc5_builds.py ../bn-rc5-build --release-uf2 ../C-PRODUCTION
 | Entire debug ELF versus earlier public ELF | The hashes differed. The new SHA-256 was `9128033abed08d0380a35671485e713b143e141d0c3e41b1d44a53e79a38c11a`. The two files contain different build paths outside the loadable segments. |
 | Rebuilt USB service versus signed RC5 download | All 9,056 code bytes and all 17 initialized data bytes matched at flash addresses `0x1002e7f4` and `0x1002e7e0`, respectively. The [firmware embedder](../firmware/source/src/ns_usb/embed_ram_candidate.py) omits a run of zeros between them. Restoring those zeros reproduces the 69,649-byte USB binary with SHA-256 `6e7d0d178e6f9ac596babde893e15eeee36d8760eaa80e1b353288aec51f3b8f`. |
 | Entire public build versus production release | The public build differs from the original signing reference. Reproducing the entire signed payload from published inputs remains open. |
+
+In a later strict comparison of this historical public build with the published RC5 UF2, 153,505 load bytes differed and the signed image had 208 additional load bytes. This is a failed full-content match even though the narrower USB ranges above matched. A separate control using the original raw signing input matched 219,572 load bytes, 272 metadata bytes and 316 zero-padding bytes. Those controls test the checker's distinction between a matching and a different image; they do not turn the public build into an equivalent signed release.
 
 The checker reads local files. It checks the reference hashes against the [original public build record](../firmware/RC5-SOURCE-EVIDENCE.json), then compares the entry point, load layout and contents against our [component reference](../tools/rc5_public_components.json). It reports the complete ELF hash separately. Exit code 0 means the selected component checks passed, 1 means a component differed, and 2 means the check could not run with the supplied inputs.
 

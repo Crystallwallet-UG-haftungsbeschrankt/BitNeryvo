@@ -8,7 +8,7 @@ German law limits advance exclusions of liability, including under [section 276(
 
 ## Downloads and safety information
 
-Our RC4 firmware is an update for a compatible, provisioned Waveshare module. Our Windows tools run on the host computer. We identify the provider, firmware version, hardware profile and installation risks in the download information. For Germany, our firmware package includes instructions and safety information in German as well as English. The European Commission's [product safety guidelines, section 2.1](https://eur-lex.europa.eu/eli/C/2025/6233/oj/eng) cover apps and software. Where the General Product Safety Regulation applies, [section 6 ProdSG](https://www.gesetze-im-internet.de/prodsg_2021/__6.html) sets German-language requirements.
+Our RC5 firmware is an update for a compatible, provisioned Waveshare module. Our Windows tools run on the host computer. We identify the provider, firmware version, hardware profile and installation risks in the download information. For Germany, our firmware package includes instructions and safety information in German as well as English. The European Commission's [product safety guidelines, section 2.1](https://eur-lex.europa.eu/eli/C/2025/6233/oj/eng) cover apps and software. Where the General Product Safety Regulation applies, [section 6 ProdSG](https://www.gesetze-im-internet.de/prodsg_2021/__6.html) sets German-language requirements.
 
 ## Optional Windows version checks
 
@@ -18,7 +18,7 @@ Enabling version notices lets the desktop helper request our public version list
 
 [Directive (EU) 2024/2853 on liability for defective products](https://eur-lex.europa.eu/eli/dir/2024/2853/oj) includes software and certain digital manufacturing files within its scope. Its rules and exceptions depend on the product, its supply and the parties' roles; free availability alone does not determine the result.
 
-Germany's implementing [Act published as BGBl. 2026 I No. 321](https://www.recht.bund.de/bgbl/1/2026/321/VO.html) brings the new product-liability regime into effect on **9 December 2026**. Section 23 of the new Product Liability Act preserves the previous law for products placed on the market or put into service up to and including **8 December 2026**. These dates and transition rules do not provide a general exemption for later versions, modified products or other legal claims.
+Germany's implementing act, published as **BGBl. 2026 I No. 321**, brings the new product-liability regime into effect on **9 December 2026**. The [official federal statute database](https://www.gesetze-im-internet.de/prodhaftg/BJNR021980989.html) records the amendment and its effective date. Section 23 of the new Product Liability Act preserves the previous law for products placed on the market or put into service up to and including **8 December 2026**. These dates and transition rules do not provide a general exemption for later versions, modified products or other legal claims.
 
 Our case package contains four CC BY 4.0 case geometries, and we physically fit-tested all four revisions. That licence and fit testing do not certify product safety or establish compliance of a finished assembly. See [case documentation](../hardware/case/README.md).
 

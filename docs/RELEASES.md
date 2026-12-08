@@ -14,6 +14,8 @@ The `DEV` filename is the established profile name; `C-PRODUCTION.signed.uf2` in
 
 Read [installation and rollback instructions](INSTALLATION.md) before use. The [RC5 sources and tests](../firmware/README.md) are in this checkout. The first installer is separate and is **not offered as a download**. RC5 targets E11; RC4 targets E10. Never use an RC4 updater or checksum to qualify RC5.
 
+The 2026 RC5 and RC4 downloads predate the release-verification workflow described below. We measured the assets and checked the ZIPs against the checksum files published with their releases, but found no public GitHub artifact attestation for the ten historical ZIPs or the two signed UF2 files at the checked endpoint. Do not treat this later workflow as evidence for those earlier downloads. The [RC5 source comparison](BUILD.md#historical-component-comparison-5-december-2026) is a component comparison, not a complete signed-image match.
+
 ## Existing RC4 downloads (historical version)
 
 **[Signed BitNeryvo 1.2.3-RC4 DIY (E10)](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4)** updates compatible, provisioned Waveshare modules over USB. Extract the firmware ZIP. Open the Windows updater and select `C-PRODUCTION.signed.uf2`. A first normal start can permanently raise the minimum rollback level to E10.
@@ -30,6 +32,30 @@ Publish the app ZIP and its checksum on our GitHub release before changing `rele
 
 Use the [official project repository](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo) and its listed releases. Check the firmware version, profile, hardware revision and rollback target before installation. Verify its signature with the release's trusted public verification information, then compare the supplied manifest and SHA-256 checksums.
 
+## Evidence for a future firmware release
+
+For a future release, we prepare a draft GitHub release for the exact tag and run the [firmware verification workflow](../.github/workflows/firmware-verification.yml) on that tag in `qualify` mode. The operator supplies the exact firmware ZIP filename and a separately confirmed SHA-256 of that ZIP, using the `firmware_zip` and `firmware_sha256` inputs. The workflow requires the official repository, a tagged commit on `main`, and a draft with exactly one asset of that name. It compares independent public builds, authenticates the signed UF2 inside the supplied ZIP and requires a complete signed-image content match before it can create an attestation. A failed or unverified comparison produces no qualified firmware release evidence. The workflow does not publish the draft release.
+
+With GitHub CLI, the operator can start that run using the actual tag, filename and externally confirmed ZIP digest:
+
+```text
+gh workflow run firmware-verification.yml --repo Crystallwallet-UG-haftungsbeschrankt/BitNeryvo --ref TAG -f mode=qualify -f firmware_zip=FIRMWARE_ZIP_FILENAME -f firmware_sha256=ZIP_SHA256
+```
+
+The separate `rebuild` mode checks public-source build consistency without a signed release, draft or attestation. [Linux and fork instructions](BUILD.md#run-the-windows-reference-path-from-linux) explain that path. The historical RC5 tag does not contain this newer workflow; these instructions do not retroactively qualify it.
+
+After a successful run, the Actions artifact `firmware-evidence` contains `firmware-verification.json` and `firmware-SHA256SUMS.txt`. The checksum file lists the firmware ZIP, its contained `C-PRODUCTION.signed.uf2` and the JSON report by exact filename and SHA-256. We review the report, ZIP, UF2, tag and source commit together, then offer the two evidence files with the firmware release. They are separate from an older release's `SHA256SUMS.txt`. A JSON report or checksum file alone is not a signed attestation.
+
+To check a future release, download its ZIP, extract the signed UF2, and place the ZIP, UF2, `firmware-verification.json` and `firmware-SHA256SUMS.txt` in one directory. On Linux, run `sha256sum -c firmware-SHA256SUMS.txt` there. On Windows, run `Get-FileHash -Algorithm SHA256` on each of the three named files and compare each result with the matching line in `firmware-SHA256SUMS.txt`. Also use the [offline signed-image checker](BUILD.md#compare-the-complete-signed-image-offline) with a fresh local build. Its JSON result states precisely whether the authenticated load content matched; it does not establish hardware acceptance.
+
+If the release includes GitHub attestations, verify **each** of the ZIP, extracted UF2 and JSON report against the expected repository, workflow, full tagged source commit and custom predicate type. The command is the same in PowerShell and a Linux shell; substitute each actual filename and the full commit hash:
+
+```text
+gh attestation verify "FILE" --repo Crystallwallet-UG-haftungsbeschrankt/BitNeryvo --signer-workflow Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/.github/workflows/firmware-verification.yml --source-digest "FULL_TAGGED_COMMIT_SHA" --predicate-type https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/attestations/firmware-verification/v1
+```
+
+Use the [GitHub CLI attestation verifier](https://cli.github.com/manual/gh_attestation_verify) with network access for this lookup. Check the returned subject digest and predicate contents as well as command success. The attestation is signed by GitHub's Actions attestation service for its recorded workflow run; it does not mean that GitHub signed the firmware or that an offline signing key was available to the workflow. Do not infer the result for a different file, tag, workflow or release from one successful verification.
+
 ## What verification evidence means
 
 | Evidence | What it establishes | What it does not establish |
@@ -38,6 +64,7 @@ Use the [official project repository](https://github.com/Crystallwallet-UG-haftu
 | Git commit or tag signature | A Git object was signed by a particular key | Firmware-image authenticity or binary equivalence |
 | SHA-256 checksum | A file matches the published digest | Publisher identity when the digest source is untrusted |
 | Build provenance | Information about a build's source and inputs | A clean or reproducible build unless that result has been demonstrated |
+| GitHub artifact attestation | A verified statement by the named Actions workflow about the exact file digest and recorded source commit | Firmware signing-key custody, device behavior or a result for another artifact |
 | Windows code signature | The signed Windows artifact and its signing identity | Firmware authenticity or trust in the complete product |
 
 Our [build guide](BUILD.md) records the scope of the source-build check. The [device tests](TESTING.md) identify the signed firmware used on hardware. See [installation requirements](INSTALLATION.md) for factory-new and provisioned devices.

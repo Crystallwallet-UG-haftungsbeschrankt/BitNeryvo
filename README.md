@@ -57,7 +57,7 @@ We encrypt stored wallet secrets and designed the device for use while you contr
 
 [RC5 security test report, 7 December 2026](docs/RC5_SECURITY_REPORT.md)
 
-Our [threat model](docs/THREAT_MODEL.md) describes what happens when the computer, removable media or the device itself is outside your control. To check a build on your own machine, use our [build and comparison guide](docs/BUILD.md). We publish the [results for each tested revision](docs/TESTING.md). An independent whole-device audit is still open. [Independent review and reporting](SECURITY.md#independent-review) · [Community Q&A](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/discussions/categories/q-a)
+Our [threat model](docs/THREAT_MODEL.md) describes what happens when the computer, removable media or the device itself is outside your control. Our [build and comparison guide](docs/BUILD.md) covers a pinned Windows build, a Linux build and an offline comparison with the signed RC5 image. A comparison result applies to the exact inputs tested; it does not replace a device test. We publish the [results for each tested revision](docs/TESTING.md). An independent whole-device audit is still open. [Independent review and reporting](SECURITY.md#independent-review) · [Community Q&A](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/discussions/categories/q-a)
 
 ## Deutsch
 
@@ -106,7 +106,7 @@ Wir verschlüsseln die gespeicherten Wallet-Geheimnisse und setzen voraus, dass 
 
 [RC5-Sicherheitsbericht vom 7. Dezember 2026](docs/RC5_SECURITY_REPORT.de.md)
 
-Unser [Bedrohungsmodell](docs/THREAT_MODEL.md) beschreibt die Risiken eines manipulierten Computers oder Datenträgers und des physischen Zugriffs auf das Gerät. Mit der [Bau- und Vergleichsanleitung](docs/BUILD.md) kannst du die Firmware auf deinem eigenen Rechner prüfen. Wir dokumentieren die [Testergebnisse je Version](docs/TESTING.md). Ein unabhängiges Audit des gesamten Geräts steht noch aus. [Unabhängige Prüfung und Meldestelle](SECURITY.md#independent-review) · [Fragen aus der Community](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/discussions/categories/q-a)
+Unser [Bedrohungsmodell](docs/THREAT_MODEL.md) beschreibt die Risiken eines manipulierten Computers oder Datenträgers und des physischen Zugriffs auf das Gerät. Unsere [Bau- und Vergleichsanleitung](docs/BUILD.md) beschreibt einen festgelegten Windows-Bau, einen Linux-Bau und den Offline-Vergleich mit dem signierten RC5-Abbild. Das Ergebnis gilt für die jeweils geprüften Eingaben und ersetzt keinen Gerätetest. Wir dokumentieren die [Testergebnisse je Version](docs/TESTING.md). Ein unabhängiges Audit des gesamten Geräts steht noch aus. [Unabhängige Prüfung und Meldestelle](SECURITY.md#independent-review) · [Fragen aus der Community](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/discussions/categories/q-a)
 
 ## Project links / Projektlinks
 

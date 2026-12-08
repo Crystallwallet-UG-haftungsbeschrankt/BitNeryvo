@@ -16,7 +16,7 @@ The portable suite checks the real SFDP collector/parser and fixed 5A adapter us
 
 The public source build and its differences from the reviewed reference are recorded in [RC5 source evidence](../firmware/RC5-SOURCE-EVIDENCE.json). Full installation on a factory-new board, including irreversible provisioning and protected cold boot, remains a separate pending gate. Historical signed-device results below do not qualify that workflow.
 
-On 5 December 2026 we built the public RC5 source again in a separate directory. The USB-service binary, entry point and all seven ELF load-segment layouts matched our earlier public build. Both segments containing file data matched byte for byte. The complete debug ELF had a different hash. This was our own software comparison. The [build guide](BUILD.md#check-one-public-builds-components-offline) includes the command and reference hashes for an independent reviewer.
+On 5 December 2026 we built the public RC5 source again in a separate directory. The USB-service binary, entry point and all seven ELF load-segment layouts matched our earlier public build. Both segments containing file data matched byte for byte. The complete debug ELF had a different hash. This was our own software comparison. A later strict comparison against the signed RC5 image rejected the historical public build: 153,505 load bytes differed and the signed image contained 208 additional load bytes. The [build guide](BUILD.md#historical-component-comparison-5-december-2026) records both scopes and the matching original-raw control.
 
 ## 1.2.3-RC4 DIY (historical)
 

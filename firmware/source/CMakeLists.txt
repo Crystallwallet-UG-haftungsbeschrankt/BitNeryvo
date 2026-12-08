@@ -144,11 +144,21 @@ if(BWT_BUILD_WALLET_HD_DEV OR BWT_RAM_BOOT_CANDIDATE)
     set_property(SOURCE vendor/nayuki-qrcodegen/qrcodegen.c src/wallet_address_qr.c
         APPEND PROPERTY COMPILE_OPTIONS "-Os" "-flto")
     # Keep source paths embedded by assertions independent of the extraction directory.
+    get_filename_component(BWT_SD_EXPORT_ROOT "${CMAKE_CURRENT_LIST_DIR}/../sd-export" ABSOLUTE)
+    file(TO_NATIVE_PATH "${CMAKE_CURRENT_BINARY_DIR}" BWT_NATIVE_BINARY_DIR)
     target_compile_options(${BWT_HD_TARGET} PRIVATE
         "-ffile-prefix-map=${CMAKE_CURRENT_LIST_DIR}=wallet"
         "-ffile-prefix-map=${PICO_SDK_PATH}=pico-sdk"
         "-ffile-prefix-map=${CMAKE_CURRENT_BINARY_DIR}=build"
+        "-ffile-prefix-map=${BWT_NATIVE_BINARY_DIR}=build"
+        "-ffile-prefix-map=${BWT_NS_IMAGE_DIR}=ns-build"
+        "-ffile-prefix-map=${BWT_SD_EXPORT_ROOT}=sd-export"
         -Wall -Wextra -Werror -Wshadow -fstack-usage)
+    if(PICO_TOOLCHAIN_PATH)
+        file(TO_CMAKE_PATH "${PICO_TOOLCHAIN_PATH}" BWT_CANONICAL_TOOLCHAIN_PATH)
+        target_compile_options(${BWT_HD_TARGET} PRIVATE
+            "-ffile-prefix-map=${BWT_CANONICAL_TOOLCHAIN_PATH}=arm-toolchain")
+    endif()
     target_compile_definitions(${BWT_HD_TARGET} PRIVATE
         BWT_TEST_ONLY=1 BWT_HD_DEMO=1 BWT_UI_FRAMEBUFFER=1 BWT_NS_USB=1
         USE_BIP39_CACHE=0 USE_BIP32_CACHE=0 USE_PRECOMPUTED_CP=0
