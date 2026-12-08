@@ -14,7 +14,7 @@ We have no published independent whole-device audit for RC5. Our [test record](d
 
 | Review area | Starting point | Question |
 | --- | --- | --- |
-| Source and release | [Build guide](docs/BUILD.md) and [RC5 evidence](firmware/RC5-SOURCE-EVIDENCE.json) | Which outputs from a clean build match the recorded public build? Which match the reference used for signing? |
+| Source and release | [Build guide](docs/BUILD.md) and [revision-specific results](docs/TESTING.md#123-rc5-source-checks) | Can you independently reproduce the current PR revision's full-content match to the signed RC5 image? Which results apply only to the historical RC5 tag? |
 | Device and host | [Security architecture](docs/SECURITY_ARCHITECTURE.md) and [threat model](docs/THREAT_MODEL.md) | Which decisions belong to the device when a computer requests an export or signature? |
 | Initial setup and updates | [Installation guide](docs/INSTALLATION.md) and [first-installer source](tools/first-install-rc5/README.md) | Which checks establish trust on a new module, and which depend on a previously configured device? |
 
