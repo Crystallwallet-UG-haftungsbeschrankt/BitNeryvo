@@ -70,24 +70,6 @@ jobs:
         run: |
           $env:PYTHONPATH = Join-Path $PWD 'helpers/windows'
           python -m unittest discover -s tests -v
-      - name: Test first-install probe source (two material-bound tests explicitly skipped)
-        working-directory: tools/first-install-rc5
-        shell: python
-        run: |
-          import sys, unittest
-          from pathlib import Path
-          sys.path.insert(0, str(Path('helpers/windows').resolve()))
-          from first_install_probe import test_probe
-          # A source checkout does not contain the reconstructed probe or native
-          # reader. These two tests remain mandatory for installer qualification.
-          for name in ('test_bundled_probe_pin_and_sram_layout',
-                       'test_native_launch_exact_command_never_executes'):
-              test = getattr(test_probe.ProbeTests, name)
-              setattr(test_probe.ProbeTests, name, unittest.skip(
-                  'Requires separately reconstructed probe/native-reader materials')(test))
-          result = unittest.TextTestRunner(verbosity=2).run(
-              unittest.defaultTestLoader.loadTestsFromModule(test_probe))
-          sys.exit(0 if result.wasSuccessful() else 1)
       - name: Test first-install flash profile with AddressSanitizer offline
         working-directory: tools/first-install-rc5
         run: python sram-probe/profile/run_host_checks.py

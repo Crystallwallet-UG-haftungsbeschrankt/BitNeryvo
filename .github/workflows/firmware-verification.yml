@@ -57,6 +57,9 @@ jobs:
           gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json isDraft,tagName,assets |
             jq -e --arg tag "$GITHUB_REF_NAME" --arg zip "$PACKAGE" '.isDraft and .tagName == $tag and ([.assets[] | select(.name == $zip)] | length == 1)'
 
+  linux:
+    needs: source
+    uses: ./.github/workflows/linux-firmware.yml
   build:
     needs: source
     name: Clean firmware build ${{ matrix.replica }}
@@ -91,11 +94,33 @@ jobs:
           name: record-${{ matrix.replica }}
           path: record.json
           if-no-files-found: error
-      - if: matrix.replica == 'b' && github.event_name == 'workflow_dispatch' && inputs.mode == 'qualify'
+      - if: matrix.replica == 'b'
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14.10'
           architecture: x64
+      - name: Rebuild the first-install diagnostic and test the pinned reader offline
+        if: matrix.replica == 'b'
+        working-directory: tools/first-install-rc5
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tools = "$env:OUT.tools"
+          $arm = (Get-ChildItem (Join-Path $tools arm) -Directory -ErrorAction Stop).FullName
+          $env:ARM_TOOLCHAIN_BIN = Join-Path $arm bin
+          ./sram-probe/build.ps1 -SdkPath "$tools/pico-sdk" -ToolchainBin $arm -PicotoolCmakeDir "$tools/pico-tools/picotool" -CMake "$tools/venv-cp313/Scripts/cmake.exe" -Ninja "$tools/venv-cp313/Scripts/ninja.exe"
+          python sram-probe/verify_artifacts.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          gh release download v1.2.3-rc4 --repo Crystallwallet-UG-haftungsbeschrankt/BitNeryvo --pattern BitNeryvo-Firmware-Update-Windows-x64.zip --dir $env:RUNNER_TEMP
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $zip = Join-Path $env:RUNNER_TEMP BitNeryvo-Firmware-Update-Windows-x64.zip
+          if ((Get-FileHash $zip).Hash -ne '31890d75069eeb4f7cd6ab0fc5916bb3d3535aa92097ca45aa7875bf05972f59') { throw 'Unexpected reader archive' }
+          python prepare_materials.py --rc4-updater-zip $zip --rebuilt-probe sram-probe/build/identity_probe.uf2
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m pip install --only-binary=:all: --require-hashes -r helpers/windows/requirements-update-runtime.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $env:PYTHONPATH = Join-Path $PWD helpers/windows
+          python -m unittest first_install_probe.test_probe -v
       - name: Verify the exact offline-signed draft archive
         if: matrix.replica == 'b' && github.event_name == 'workflow_dispatch' && inputs.mode == 'qualify'
         env:
@@ -103,8 +128,6 @@ jobs:
           PACKAGE: ${{ inputs.firmware_zip }}
           DIGEST: ${{ inputs.firmware_sha256 }}
         run: |
-          python -m pip install --only-binary=:all: --require-hashes -r helpers/windows/requirements-update-runtime.txt
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           gh release download $env:GITHUB_REF_NAME --repo $env:GITHUB_REPOSITORY --pattern $env:PACKAGE --dir draft
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           gh release view $env:GITHUB_REF_NAME --repo $env:GITHUB_REPOSITORY --json assets --jq '.assets' | Out-File -Encoding utf8NoBOM inventory.json
@@ -153,7 +176,7 @@ jobs:
   attest:
     name: Attest the verified release files
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'qualify' && github.ref_type == 'tag' && github.repository == 'Crystallwallet-UG-haftungsbeschrankt/BitNeryvo'
-    needs: [collect, release-tests]
+    needs: [collect, linux, release-tests]
     runs-on: ubuntu-24.04
     permissions:
       contents: read

@@ -5,5 +5,6 @@
 /hardware/case/**/*.stl -text !eol
 /firmware/build_windows_pinned.ps1 text eol=lf
 /firmware/build-lock.json text eol=lf
+/tools/first-install-rc5/sram-probe/build.ps1 text eol=lf
 /helpers/windows/update_helper/backend_core.py text eol=lf
 /tools/first-install-rc5/helpers/windows/update_helper/backend_core.py whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

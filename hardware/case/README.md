@@ -22,9 +22,9 @@ Keep the `extracted/` and `candidate/` directories together when opening the SCA
 
 We used **four M2 × 6 mm metric machine screws** to secure the rear cover to the module. Insert one screw from the outside of the cover into each of the module's four M2 threaded mounts. The 6 mm length is measured from the underside of the head.
 
-Both rear covers have a flat-bottomed recess for each screw head, nominally 4.3 mm in diameter and 1.2 mm deep. The following order options are matched to those dimensions.
+Both rear covers have a flat-bottomed recess for each screw head, nominally 4.3 mm in diameter and 1.2 mm deep. The following examples are matched to those dimensions. The Accu page identifies the correct NBK SSHS-M2-6 screw but marked it discontinued on 8 December 2026; check current availability before ordering.
 
-| Where to order | Screw head | Fit in the recess (nominal) |
+| Example source | Screw head | Fit in the recess (nominal) |
 | --- | --- | --- |
 | [Accu · NBK SSHS-M2-6](https://accu-components.com/de/zylinderkopfschrauben-mit-extrem-niedriger-buchse/1007112-NBK-SSHS-M2-6) | Ultra-low head, 4.0 mm diameter, 1.1 mm high | Sits 0.1 mm below the cover surface. |
 | [NormReich · M2 × 6 mm, sold individually](https://www.normreich.de/1x-Linsenkopfschraube-M2x6-ISO-7380-1-ISK-A2) | Button head, 3.4 mm diameter, 1.3 mm high | Projects 0.1 mm above the cover surface. |

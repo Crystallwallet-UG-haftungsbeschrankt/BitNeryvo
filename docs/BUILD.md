@@ -6,7 +6,7 @@ Use the [RC5 sources in this repository](../firmware/README.md). Historical RC4 
 
 | Requirement | Version or source |
 | --- | --- |
-| Python and libraries | Linux/manual build: Python 3.11 or later with [Pillow 13.0.0](https://pypi.org/project/pillow/13.0.0/). The offline signed-image checker also requires `cryptography==50.0.0`. The pinned Windows build entry requires 64-bit Python 3.13.7. |
+| Python and libraries | Both pinned build entries require CPython 3.13.7 x64. A manual build accepts Python 3.11 or later with [Pillow 13.0.0](https://pypi.org/project/pillow/13.0.0/). The offline signed-image checker also requires `cryptography==50.0.0`. |
 | Build programs | CMake 3.25 or newer and Ninja, both on your PATH |
 | ARM compiler | [Arm GNU Toolchain 13.2.Rel1](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads/13-2-rel1), **arm-none-eabi** |
 | Pico SDK and TinyUSB | [Pico SDK 2.3.1](https://github.com/raspberrypi/pico-sdk/tree/079c6f39023649b154152db30f1d781e884879bc) with its pinned `lib/tinyusb` submodule |
@@ -41,6 +41,16 @@ Choose a new, empty output directory. The script generates the display headers t
 
 ## Build on Linux
 
+On Linux x86_64, install Git and CPython 3.13.7. From the project root, choose a new empty directory and run:
+
+```sh
+python3.13 firmware/build_linux_pinned.py --out-dir ../bn-rc5-linux
+```
+
+The script checks the exact Python patch version, downloads hash-pinned Linux host tools, ARM compiler, Pillow wheel and Sparrow icon, and checks out pinned Pico SDK and TinyUSB commits from [the shared build lock](../firmware/build-lock.json) and [Linux lock](../firmware/build-linux-lock.json). It creates a sibling `.tools` directory, compiles an unsigned ARM ELF and Nonsecure binary, and writes `linux-build-report.json` with measured hashes and Windows public-baseline component checks. `--cache-dir` selects another verified download cache. It does not sign, install, provision or publish firmware. The Linux build result is a separate measurement; full ELF identity with Windows or equivalence to the signed release must be demonstrated by the reported checks, not assumed.
+
+### Manual Linux build
+
 Install Python 3.11 or newer, CMake 3.25 or newer, Ninja, a host C/C++ compiler and the Arm GNU Toolchain 13.2.Rel1 (`arm-none-eabi`). Use Pico SDK 2.3.1 with its pinned TinyUSB submodule. The build script accepts host-native picotool and pioasm CMake package directories when the SDK cannot find or build those tools itself. Run from the project root and adjust the paths to your installed tools:
 
 ```sh
@@ -51,7 +61,7 @@ python3 -m venv ../bn-build-env
 ../bn-build-env/bin/python firmware/build_diy.py --sdk ../pico-sdk --toolchain-dir ../arm-gnu-toolchain --sparrow-png ../sparrow-icon.png --out-dir ../bn-rc5-build
 ```
 
-Save the separately obtained Sparrow PNG at `../sparrow-icon.png` first. The generator verifies its pinned hash. If CMake cannot locate host-native tools, supply `--picotool-dir` and `--pioasm-dir` pointing to directories containing `picotoolConfig.cmake` and `pioasmConfig.cmake`. The paths and executables must be Linux builds; the Windows ZIPs listed above cannot run here. This cross-compiles the ARM firmware on a Linux host. It follows the repository build interface, but a fresh Linux build result and byte identity with the pinned Windows reference build have not been established.
+Save the separately obtained Sparrow PNG at `../sparrow-icon.png` first. The generator verifies its pinned hash. If CMake cannot locate host-native tools, supply `--picotool-dir` and `--pioasm-dir` pointing to directories containing `picotoolConfig.cmake` and `pioasmConfig.cmake`. The paths and executables must be Linux builds; the Windows ZIPs listed above cannot run here. This also cross-compiles the ARM firmware on a Linux host. Results from this manual route and byte identity with the pinned Windows reference build are not established by these instructions.
 
 ### Run the Windows reference path from Linux
 
@@ -85,7 +95,15 @@ python -m venv ../bn-check-env
 ../bn-check-env/Scripts/python.exe tools/verify_rc5_signed_build.py C:/bn1 --release-uf2 ../C-PRODUCTION.signed.uf2 --output ../rc5-proof.json
 ```
 
-On Linux, install `cryptography==50.0.0` into the build virtual environment and run the same checker with `../bn-build-env/bin/python`. A successful result establishes a match for the authenticated load content and metadata of this pinned release. It does not by itself establish the origin of the source tree, byte identity of the complete debug ELF, a device test or the rollback state. Preserve the JSON report and the exact source commit, tool versions and input hashes with your result. If the checker reports a difference or cannot verify an input, do not call the build equivalent to the signed release.
+On Linux, use a separate check environment and point the checker at the pinned Linux output (or at your manual output directory):
+
+```sh
+python3.13 -m venv ../bn-check-env
+../bn-check-env/bin/python -m pip install cryptography==50.0.0
+../bn-check-env/bin/python tools/verify_rc5_signed_build.py ../bn-rc5-linux --release-uf2 ../C-PRODUCTION.signed.uf2 --output ../rc5-proof.json
+```
+
+A successful result establishes a match for the authenticated load content and metadata of this pinned release. It does not by itself establish the origin of the source tree, byte identity of the complete debug ELF, a device test or the rollback state. Preserve the JSON report and the exact source commit, tool versions and input hashes with your result. If the checker reports a difference or cannot verify an input, do not call the build equivalent to the signed release.
 
 ## Historical component comparison (5 December 2026)
 
