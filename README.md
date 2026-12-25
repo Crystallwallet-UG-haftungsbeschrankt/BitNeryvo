@@ -61,7 +61,9 @@ We encrypt stored wallet secrets. Our design assumes that I control physical acc
 
 [RC5 security test report, 7 December 2026](docs/RC5_SECURITY_REPORT.md)
 
-Our [threat model](docs/THREAT_MODEL.md) describes what happens when the computer, removable media or the device itself is outside my control. Our [build and comparison guide](docs/BUILD.md) explains how to select the reviewed source revision or merge commit by its full SHA. A local rebuild at the corrected PR revision matched the unchanged signed RC5 image's complete load content, signing metadata and padding. The historical RC5 tag is a different source tree. This software result does not replace a device test or create a release attestation. We publish the [results for each tested revision](docs/TESTING.md). An independent whole-device audit is still open. [Independent review and reporting](SECURITY.md#independent-review) · [Community Q&A](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/discussions/categories/q-a)
+I rebuild the [reviewed source revision `eeefdc5e6da8bfbc2fc559783e67f92917e54906`](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/tree/eeefdc5e6da8bfbc2fc559783e67f92917e54906) following our [build guide](docs/BUILD.md#select-the-source-revision). Our local rebuild matched the loaded bytes, signing metadata and padding of the signed RC5 image. The historical tag `v1.2.3-rc5` (`ef7ef520264bb83610248c48216cc40173db89a5`) points to different sources and failed the full comparison. We found no evidence of GitHub attestations for the original RC5 or RC4 downloads. A file comparison cannot replace a device test.
+
+Our [threat model](docs/THREAT_MODEL.md) covers risks from a compromised computer, removable media or physical access. We publish the [results for each tested revision](docs/TESTING.md). An independent whole-device audit is still open. [Independent review and reporting](SECURITY.md#independent-review) · [Community Q&A](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/discussions/categories/q-a)
 
 ## Deutsch
 

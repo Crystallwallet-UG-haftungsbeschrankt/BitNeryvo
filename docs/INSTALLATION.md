@@ -28,7 +28,7 @@ We provide a USB updater for **configured, compatible BitNeryvo wallets** with t
 
 Erst nach vollständigem, erfolgreichem Rücklesen und Vergleichen entscheide ich über den Kaltstart. **Der erste normale Start kann E11 dauerhaft setzen. Ältere Firmware unter E11 startet danach nicht mehr.** Wenn ich fortfahre, trenne ich USB kurz und verbinde das Wallet ohne Tastendruck wieder. Nach dem Entsperren prüfe ich die RC5-Version und meine bekannte erste Empfangsadresse am Gerät.
 
-**English** · If I see **Check blocked** before writing, I resolve the cause and check the file and device again. If I see **Write status unknown**, if writing may have been interrupted or if the comparison fails, I leave the device connected. I avoid rebooting or retrying and seek expert recovery help.
+**English** · If I see **Check blocked** before writing, I resolve the cause and check the file and device again. **Write status unknown**, an interrupted write or a failed comparison means I leave the device connected. I neither reboot nor retry. I seek expert help with recovery.
 
 Only after **Transfer and full readback verified** do I decide whether to restart. **The first normal boot can permanently set the minimum level to E11. Firmware below E11 will then stop booting.** If I proceed, I unplug and reconnect USB without pressing a button. After unlocking I check the RC5 version and my known first receive address on the device.
 

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="402" viewBox="0 0 960 402" role="img" aria-labelledby="title description">
   <title id="title">RC5 · Firmware Update</title>
-  <desc id="description">Prüfung gesperrt, Schreibstatus unklar oder vollständiger Vergleich erfolgreich. Each status has a different next step.</desc>
+  <desc id="description">Bei gesperrter Vorprüfung behebe ich die Ursache. Bei unklarem Schreibstatus hole ich fachliche Hilfe, ohne Neustart oder Wiederholung. Nach dem vollständigen Vergleich entscheide ich über den Kaltstart, der E11 dauerhaft setzen kann. If the check is blocked, I resolve the cause. If the write status is unknown, I seek expert recovery without a reboot or retry. After full verification I decide whether to restart. The first boot may permanently set E11.</desc>
   <rect width="960" height="402" rx="20" fill="#101b2c"/>
   <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
     <path d="M146 201H194M194 201V99Q194 80 213 80H240M194 201H240M194 201V303Q194 322 213 322H240" stroke="#748eab" stroke-width="3" fill="none"/>
