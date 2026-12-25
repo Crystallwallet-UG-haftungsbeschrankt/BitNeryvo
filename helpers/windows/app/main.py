@@ -113,7 +113,7 @@ def run_gui(mode: str, output_root: Path, *, watch: bool = False, standalone: bo
     ttk.Label(folder_row, textvariable=folder_var).pack(side="left", padx=8)
 
     def choose_output():
-        nonlocal export_folder, sign_folder
+        nonlocal sign_folder
         if controller.exporting or controller.signing:
             messagebox.showinfo("BitNeryvo", "Bitte den laufenden Vorgang zuerst beenden.")
             return
@@ -124,7 +124,8 @@ def run_gui(mode: str, output_root: Path, *, watch: bool = False, standalone: bo
                 save_output_root(Path(chosen).resolve())
                 controller.output_root = Path(chosen).resolve()
                 folder_var.set(str(controller.output_root))
-                export_folder = sign_folder = None
+                clear_export()
+                sign_folder = None
             except OSError:
                 messagebox.showerror("BitNeryvo", "Der Ausgabeort konnte nicht gespeichert werden.")
 
@@ -147,13 +148,15 @@ def run_gui(mode: str, output_root: Path, *, watch: bool = False, standalone: bo
               justify="left", wraplength=wrap_width).pack(anchor="w", pady=(0, 15))
     export_status = tk.StringVar(value="Empfang aus. Keine Geräteverbindung aktiv.")
     ttk.Label(export_tab, textvariable=export_status, wraplength=wrap_width).pack(anchor="w", pady=8)
-    last_export_var = tk.StringVar(value="Letzter Export: noch keiner angezeigt.")
+    last_export_var = tk.StringVar()
     ttk.Label(export_tab, textvariable=last_export_var).pack(anchor="w", pady=3)
     export_buttons = ttk.Frame(export_tab)
     export_buttons.pack(anchor="w", pady=8)
 
     def start_export():
-        if not controller.start_export():
+        if controller.start_export():
+            clear_export()
+        else:
             export_status.set("Ein anderer Vorgang läuft bereits in diesem Fenster.")
 
     ttk.Button(export_buttons, text="XPub-Empfang starten", command=start_export).pack(side="left")
@@ -161,12 +164,21 @@ def run_gui(mode: str, output_root: Path, *, watch: bool = False, standalone: bo
         side="left", padx=8)
 
     def open_export():
-        _open_folder(Path(export_folder) if export_folder else controller.export_dir)
+        if export_folder:
+            _open_folder(Path(export_folder))
 
-    ttk.Button(export_tab, text="Exportordner öffnen", command=open_export).pack(anchor="w", pady=10)
+    open_export_button = ttk.Button(export_tab, text="Exportordner öffnen",
+                                    command=open_export, state="disabled")
+    open_export_button.pack(anchor="w", pady=10)
+
+    def clear_export():
+        nonlocal export_folder
+        export_folder = None
+        last_export_var.set("")
+        open_export_button.state(["disabled"])
 
     ttk.Label(sign_tab, text="1. In Sparrow eine unsignierte PSBT-Datei speichern und hier auswählen.\n"
-              "2. Hier Signierung starten; danach am Gerät SIGNIEREN öffnen (PSBT EMPFANGEN).\n"
+              "2. „Signierung starten“ wählen, dann am Gerät „Signieren“ öffnen (TRANSAKTION LADEN).\n"
               "3. Am Gerät jeden Betrag, jede Adresse und die Gebühr prüfen. "
               "Nur am Gerät kann SIGNIEREN freigegeben werden.\n"
               "4. Auf das Ergebnis warten. Die Datei wird erst nach unabhängiger "
@@ -217,10 +229,13 @@ def run_gui(mode: str, output_root: Path, *, watch: bool = False, standalone: bo
         for kind, value in controller.poll():
             if kind == "export":
                 export_status.set(value)
+            elif kind == "clear_export":
+                clear_export()
             elif kind == "export_folder":
                 export_folder = value
+                open_export_button.state(["!disabled"])
             elif kind == "last_export":
-                last_export_var.set("Letzter Export: " + value)
+                last_export_var.set("Letzter erfolgreicher Export: " + value + " UTC")
             elif kind == "sign":
                 sign_status.set(value)
             elif kind == "sign_folder":

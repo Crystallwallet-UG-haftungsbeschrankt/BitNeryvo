@@ -166,6 +166,48 @@ class AppTests(unittest.TestCase):
             status.write_text("{" + "x" * 16385)
             self.assertEqual(controller.poll(), [])
 
+    def test_failed_export_cannot_reopen_previous_result_even_after_unplug(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            controller = Controller(Path(temporary))
+            status = controller.export_dir / ".bitneryvo-watch-status.json"
+
+            def descriptor(name):
+                path = controller.export_dir / name / "sparrow-descriptor.txt"
+                path.parent.mkdir(parents=True)
+                path.write_text("public")
+                return path
+
+            def poll(state, path, error=None):
+                status.write_text(json.dumps({"state": state, "error_class": error,
+                                              "last_success": "2026-11-10T00:00:00Z",
+                                              "import_path": str(path)}))
+                return controller.poll()
+
+            previous = descriptor("export-1")
+            self.assertIn(("export_folder", str(previous.parent)),
+                          poll("waiting_for_unplug", previous))
+            # A quick failure can skip the receiving state between GUI polls.
+            failed = poll("waiting_for_unplug", previous, "private-error-detail")
+            self.assertIn("Kein neuer Export", dict(failed)["export"])
+            self.assertNotIn("private-error-detail", str(failed))
+            for events in (failed, poll("waiting", previous), poll("receiving", previous),
+                           poll("stopped", previous)):
+                self.assertIn(("clear_export", ""), events)
+                self.assertNotIn("export_folder", dict(events))
+                self.assertNotIn("last_export", dict(events))
+            # Two exports can share a displayed timestamp, but not a folder.
+            current = descriptor("export-2")
+            for state in ("waiting_for_unplug", "waiting", "stopped"):
+                self.assertIn(("export_folder", str(current.parent)), poll(state, current))
+            # A new window reading the saved idle status has no current result.
+            reopened = Controller(Path(temporary))
+            self.assertIn(("clear_export", ""), reopened.poll())
+            # A busy GUI may miss the intermediate waiting_for_unplug status.
+            for state in ("waiting", "stopped"):
+                self.assertIn(("clear_export", ""), poll("receiving", current))
+                current = descriptor("export-" + state)
+                self.assertIn(("export_folder", str(current.parent)), poll(state, current))
+
     def test_single_instance_and_settings_are_independent_of_output_root(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

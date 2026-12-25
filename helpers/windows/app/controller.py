@@ -52,6 +52,7 @@ class Controller:
         self._export_thread: threading.Thread | None = None
         self._sign_thread: threading.Thread | None = None
         self._last_status = None
+        self._previous_export: str | None = None
         self._closing = False
 
     @property
@@ -74,6 +75,8 @@ class Controller:
         if self._closing or self.exporting or self.signing:
             return False
         self._export_stop = threading.Event()
+        if self._last_status is not None:
+            self._previous_export = self._last_status[1]
         self._last_status = None
         self.events.put(("export", "Empfang wird gestartet …"))
 
@@ -112,7 +115,7 @@ class Controller:
             "waiting": "Warte auf lokale XPub-Freigabe am Gerät.",
             "waiting_for_port": "Gerät erkannt; COM-Port wird bereitgestellt.",
             "receiving": "Öffentliche Kontodaten werden empfangen.",
-            "waiting_for_unplug": "Sitzung beendet; Gerät vor erneutem Export abziehen.",
+            "waiting_for_unplug": "Export gespeichert. Vor dem nächsten Export das Gerät neu verbinden.",
             "multiple_matching_devices": "Mehrere passende Geräte: Empfang pausiert.",
             "stopped": "Empfang gestoppt.",
         }.get(state)
@@ -130,18 +133,35 @@ class Controller:
         if isinstance(import_path, str):
             try:
                 candidate = Path(import_path).resolve()
-                if candidate.is_relative_to(self.export_dir.resolve()) and candidate.is_file():
+                if (candidate.name == "sparrow-descriptor.txt"
+                        and candidate.is_relative_to(self.export_dir.resolve())
+                        and candidate.is_file()):
                     safe_path = str(candidate.parent)
             except (OSError, ValueError):
                 pass
-        marker = (safe_state, safe_path, last_success)
+        # The watcher retains the previous successful path even after a failure
+        # and clears error_class on unplug. Each new export has its own folder.
+        pending = state in ("waiting_for_port", "receiving", "multiple_matching_devices")
+        # A saved idle status may predate this watcher or output folder. During
+        # a session a new result may already be idle by the next GUI poll.
+        source = (path, status.get("instance_id"))
+        idle = state in ("waiting", "stopped")
+        first_observation = self._last_status is None or self._last_status[-1] != source
+        if safe_path and (status.get("error_class") is not None or pending
+                          or (idle and first_observation)):
+            self._previous_export = safe_path
+        available = bool(safe_path and last_success and safe_path != self._previous_export)
+        if state == "waiting_for_unplug" and not available:
+            safe_state = "Kein neuer Export verfügbar. Gerät abziehen und erneut verbinden."
+        marker = (safe_state, safe_path, last_success, available, source)
         if marker != self._last_status:
             self._last_status = marker
             self.events.put(("export", safe_state))
-            if safe_path:
+            if available:
                 self.events.put(("export_folder", safe_path))
-                if last_success:
-                    self.events.put(("last_export", last_success))
+                self.events.put(("last_export", last_success))
+            else:
+                self.events.put(("clear_export", ""))
 
     def poll(self) -> list[tuple[str, str]]:
         self._watch_status()
