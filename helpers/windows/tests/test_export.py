@@ -13,6 +13,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from app.transport.watch_bitneryvo_exports import _paste_file
 from app.transport.receive_sparrow_export import (
     descriptor_checksum_ok, descriptor_with_checksum, write_export,
 )
@@ -65,6 +66,21 @@ class PublicExportTests(unittest.TestCase):
             self.assertEqual((out_dir / "descriptors.txt").read_text(encoding="ascii").count("\n\n"), 1)
             self.assertEqual(json.loads((out_dir / "manifest.json").read_text(encoding="utf-8"))["format"],
                              "BWT-PUB-2")
+
+    def test_sparrow_instructions_share_one_set_of_fields_in_both_languages(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            _paste_file(folder, {"FPR": "demo-fingerprint", "XPUB": "demo-account-key"})
+            text = (folder / "Sparrow-Einfuegen.txt").read_text(encoding="utf-8")
+            german, english = text.split("\nEnglish\n")
+            for part in (german, english):
+                for term in ("Native Segwit", "sparrow-descriptor.txt", "packet_sha256",
+                             "manifest.json", "xpub"):
+                    self.assertIn(term, part)
+            self.assertIn("privaten Schlüssel", german)
+            self.assertIn("private keys", english)
+            for value in ("demo-fingerprint", "demo-account-key", "m/84'/0'/0'"):
+                self.assertEqual(text.count(value), 1)
 
     def test_bad_checksum_creates_no_export_directory(self):
         with tempfile.TemporaryDirectory() as temporary:
