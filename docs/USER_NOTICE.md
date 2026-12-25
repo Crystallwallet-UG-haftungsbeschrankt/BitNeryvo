@@ -18,7 +18,7 @@
 
 **Deutsch** · Vor dem Entpacken vergleiche ich die SHA-256-Prüfsumme jeder ZIP mit der Zeile für genau diesen Dateinamen. Bei einer Abweichung breche ich ab. Die EXE hat keine Authenticode-Signatur. Windows kann einen unbekannten Herausgeber anzeigen. Ich lasse die EXE, `_internal` und `licenses` zusammen und schließe den Helfer vor dem Wechsel zur nächsten App.
 
-**English** · Before extracting each ZIP I compare its SHA-256 with the entry for that exact filename. I stop on a mismatch. The EXE has no Authenticode signature, so Windows may show an unknown publisher. I keep the EXE, `_internal` and `licenses` together and close one helper before starting the next.
+**English** · Before extracting each ZIP I compare its SHA-256 with the entry for that exact filename. I stop on a mismatch. The EXE has no Authenticode signature, so Windows may show an unknown publisher. The German button names in parentheses are the labels in the published Sparrow helpers. I keep the EXE, `_internal` and `licenses` together and close one helper before starting the next.
 
 ```powershell
 Get-FileHash .\BitNeryvo-Sparrow-Export-Windows-x64.zip -Algorithm SHA256
@@ -39,10 +39,10 @@ Get-FileHash .\BitNeryvo-Sparrow-Export-Windows-x64.zip -Algorithm SHA256
 
 **English**
 
-1. I select **XPub-Empfang starten** on the PC and approve USB transfer under **Sparrow Export** on the wallet.
-2. I select **Exportordner öffnen** and use only the new folder. I compare `packet_sha256` in `manifest.json` with the package hash on the wallet. If the folder is missing or the values differ, I stop. I reconnect the wallet before another attempt.
+1. I select **Start XPub reception** (*XPub-Empfang starten*) on the PC and approve USB transfer under **Sparrow Export** on the wallet.
+2. I select **Open export folder** (*Exportordner öffnen*) and use only the new folder. I compare `packet_sha256` in `manifest.json` with the package hash on the wallet. If the folder is missing or the values differ, I stop. I reconnect the wallet before another attempt.
 3. I use Sparrow’s **descriptor import** for `sparrow-descriptor.txt`. The xpub field expects a single account key. I keep the file private because it reveals the account’s addresses and transaction history.
-4. Under **Addresses** on the wallet I compare the full receive address with Sparrow’s at the same index. The first is **0**. I use the address only if both screens agree.
+4. Under **Addresses** on the wallet I compare the full receive address with Sparrow’s at the same index. The first receive address has index **0**. I use the address only if both screens agree.
 
 ## PSBT Signer
 
@@ -58,13 +58,13 @@ Get-FileHash .\BitNeryvo-Sparrow-Export-Windows-x64.zip -Algorithm SHA256
 **English**
 
 1. I save an unsigned **binary PSBTv0** of up to **16 KiB** in Sparrow and choose a local NTFS output folder for the helper.
-2. In the helper I choose **PSBT-Datei auswählen** and **Signierung starten**. On the wallet I open **Sign** and look for **LOAD TRANSACTION**.
+2. In the helper I choose **Select PSBT file** (*PSBT-Datei auswählen*) and **Start signing** (*Signierung starten*). On the wallet I open **Sign** and look for **LOAD TRANSACTION**.
 3. I check every full recipient address, each amount and the network fee on the wallet before approving there. If I cancel on the PC after transfer, I also cancel any pending approval on the wallet.
-4. Once the helper verifies the signatures, I choose **Ergebnisordner öffnen** and open the new `SIGNED-VERIFIED.psbt` in Sparrow. I decide separately whether to broadcast there.
+4. Once the helper verifies the signatures, I choose **Open result folder** (*Ergebnisordner öffnen*) and open the new `SIGNED-VERIFIED.psbt` in Sparrow. I decide separately whether to broadcast there.
 
 ## Update a Windows app
 
-**Deutsch** · Wenn ich die optionale Versionsprüfung einschalte, erhält GitHub beim App-Start die IP-Adresse und die Helferversion. Bei einer Meldung führt **Offizielle GitHub-Veröffentlichung öffnen** zum passenden Release. Ich prüfe die ZIP, entpacke sie in einen neuen Ordner und schließe die bisherige App. Die Prüfung kann ich im selben Fenster abschalten.
+**Deutsch** · Wenn ich die optionale Versionsprüfung einschalte, erhält GitHub beim App-Start die IP-Adresse und die Helferversion. Erforderliche Sicherheitsupdates sind gekennzeichnet. Bei einer Meldung führt **Offizielle GitHub-Veröffentlichung öffnen** zum passenden Release. Ich prüfe die ZIP, entpacke sie in einen neuen Ordner und schließe die bisherige App. Die Prüfung kann ich im selben Fenster abschalten.
 
 **English** · If I enable the optional startup check, GitHub receives the IP address and app version. Update notices flag required security updates. **Open official GitHub release** takes me to the matching release. I verify the ZIP, extract it to a new folder and close the previous app. I can disable checks in the same window. [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 

@@ -26,10 +26,10 @@
     <text x="480" y="104" font-size="19" fill="#b4c6da" font-weight="bold">USB</text>
     <path d="M298 126h364m-12 -9l12 9l-12 9" stroke="#ffac62" stroke-width="3" fill="none"/>
     <text x="480" y="169" font-size="24" fill="#f5f8fc" font-weight="bold" font-family="Consolas, monospace">sparrow-descriptor.txt</text>
-    <text x="480" y="199" font-size="19" fill="#b4c6da">Descriptor import</text>
+    <text x="480" y="199" font-size="19" fill="#b4c6da">Deskriptor-Import / Descriptor import</text>
     <path d="M147 239v32q0 12 12 12h114M813 239v32q0 12 -12 12h-114" stroke="#67e3be" stroke-width="3" fill="none"/>
     <circle cx="147" cy="239" r="5" fill="#67e3be"/><circle cx="813" cy="239" r="5" fill="#67e3be"/>
-    <text x="480" y="276" font-size="22" fill="#67e3be" font-weight="bold">Gleiche Empfangsadresse?</text>
+    <text x="480" y="276" font-size="22" fill="#67e3be" font-weight="bold">Gleiche Adresse bei Index 0?</text>
     <text x="480" y="305" font-size="19" fill="#b4c6da">Same receive address at index 0?</text>
   </g>
 </svg>
