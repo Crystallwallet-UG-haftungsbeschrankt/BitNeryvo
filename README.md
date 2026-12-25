@@ -1,6 +1,6 @@
 # BitNeryvo · DIY Bitcoin signing device
 
-[English](#english) · [Deutsch](#deutsch)
+[English](#english) · [Deutsch](#deutsch) · [Diagramme / Diagrams](#windows)
 
 **1.2.3-RC5 · `FW1.2.3-RC5-FlashCompat-E11`**
 
@@ -25,7 +25,7 @@ We develop BitNeryvo at **Crystallwallet UG (haftungsbeschränkt) · TEDDYSOLUTI
 | Sparrow watch-only account | I export over USB or microSD and compare the same receive address on both screens. [USB export and address check](docs/USER_NOTICE.md#sparrow-export) |
 | Transaction ready in Sparrow | I send the unsigned PSBT to the device for review. I decide separately whether to broadcast in Sparrow. [PSBT Signer workflow](docs/USER_NOTICE.md#psbt-signer) |
 
-[Windows x64 apps and checksums](docs/USER_NOTICE.md#downloads)
+[Windows x64 apps and checksums](docs/USER_NOTICE.md#downloads) · [Three illustrated workflows](#windows)
 
 ### Optional AI setup guide
 
@@ -76,7 +76,7 @@ Wir entwickeln BitNeryvo bei der **Crystallwallet UG (haftungsbeschränkt) · TE
 | Konto in Sparrow beobachten | Ich exportiere die Kontodaten per USB oder microSD und vergleiche die Empfangsadresse auf beiden Bildschirmen. [USB-Export und Adressvergleich](docs/USER_NOTICE.md#sparrow-export) |
 | Transaktion in Sparrow vorbereitet | Ich übertrage die unsignierte PSBT zur Prüfung ans Wallet. Über das Senden entscheide ich separat in Sparrow. [Ablauf mit PSBT Signer](docs/USER_NOTICE.md#psbt-signer) |
 
-[Helfer für Windows x64 und Prüfsummen](docs/USER_NOTICE.md#downloads)
+[Helfer für Windows x64 und Prüfsummen](docs/USER_NOTICE.md#downloads) · [Alle drei Abläufe im Bild](#windows)
 
 ### Optionale KI-Anleitung
 
@@ -115,6 +115,26 @@ Wir verschlüsseln die gespeicherten Wallet-Geheimnisse. Unser Konzept setzt vor
 Für den Nachbau verwende ich den festen öffentlichen [Prüfcommit `eeefdc5e6da8bfbc2fc559783e67f92917e54906`](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/tree/eeefdc5e6da8bfbc2fc559783e67f92917e54906). Er enthält die korrigierten Firmware-Quellen und die aktuellen Prüfwerkzeuge. Die [Bauanleitung](docs/BUILD.md#select-the-source-revision) zeigt die eindeutige Auswahl. Ein lokaler Nachbau der korrigierten Quellen stimmt mit allen geladenen Bytes, Signaturmetadaten und Füllbytes der unveränderten signierten RC5-Datei überein. Der historische Tag `v1.2.3-rc5` (`ef7ef520264bb83610248c48216cc40173db89a5`) enthält einen abweichenden Quellstand und ergab beim vollständigen Vergleich keine Übereinstimmung. Für die damaligen RC5/RC4-Downloads ist keine GitHub-Attestierung nachgewiesen. Ein erfolgreicher Dateivergleich ersetzt keinen Gerätetest.
 
 Unser [Bedrohungsmodell](docs/THREAT_MODEL.md) beschreibt die Risiken eines manipulierten Computers oder Datenträgers und des physischen Zugriffs auf das Gerät. Wir dokumentieren die [Testergebnisse je Version](docs/TESTING.md). Ein unabhängiges Audit des gesamten Geräts steht noch aus. [Unabhängige Prüfung und Meldestelle](SECURITY.md#independent-review) · [Fragen aus der Community](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/discussions/categories/q-a)
+
+## Windows
+
+### Sparrow Export
+
+[![Ich vergleiche die vollständige Empfangsadresse am selben Index. I compare the full receive address at the same index on both screens.](docs/diagrams/export.svg)](docs/USER_NOTICE.md#sparrow-export)
+
+[Kontodaten importieren und Adresse prüfen / Import the account and check the address](docs/USER_NOTICE.md#sparrow-export)
+
+### PSBT Signer
+
+[![Ich prüfe und signiere am Wallet. Über das Senden entscheide ich in Sparrow. I review and sign on the wallet, then decide separately whether to broadcast in Sparrow.](docs/diagrams/sign.svg)](docs/USER_NOTICE.md#psbt-signer)
+
+[Transaktion prüfen und signierte Datei öffnen / Review the transaction and open the signed file](docs/USER_NOTICE.md#psbt-signer)
+
+### Firmware Update
+
+[![Bei unklarem Schreibstatus starte ich weder das Gerät noch die Übertragung neu. If the write status is unknown I neither reboot nor retry.](docs/diagrams/update.svg)](docs/INSTALLATION.md#first-boot-and-recovery)
+
+[RC5-Update und Wiederherstellung / RC5 update and recovery](docs/INSTALLATION.md#first-boot-and-recovery)
 
 ## Project links / Projektlinks
 
