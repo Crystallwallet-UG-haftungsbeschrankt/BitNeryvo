@@ -1,0 +1,35 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="346" viewBox="0 0 960 346" role="img" aria-labelledby="title description">
+  <title id="title">BitNeryvo · Sparrow Export</title>
+  <desc id="description">Ich vergleiche die vollständige Empfangsadresse am selben Index. I compare the full receive address at the same index on both screens.</desc>
+  <rect width="960" height="346" rx="20" fill="#101b2c"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <text x="147" y="50" font-size="22" fill="#ffac62" font-weight="bold">BitNeryvo</text>
+    <text x="480" y="50" font-size="22" fill="#f5f8fc" font-weight="bold">Sparrow Export</text>
+    <text x="813" y="50" font-size="22" fill="#89c6ff" font-weight="bold">Sparrow Wallet</text>
+  <g transform="translate(147 151)">
+    <rect x="-94" y="-61" width="188" height="132" rx="17" fill="#9e471d"/>
+    <rect x="-94" y="-66" width="188" height="132" rx="17" fill="#fc9045" stroke="#ffac62" stroke-width="2"/>
+    <rect x="-83" y="-55" width="166" height="110" rx="10" fill="#0b1321"/>
+    <g fill="#733115"><circle cx="-84" cy="-56" r="3"/><circle cx="84" cy="-56" r="3"/><circle cx="-84" cy="56" r="3"/><circle cx="84" cy="56" r="3"/></g>
+    <text x="0" y="-12" font-size="22" fill="#f5f8fc" font-weight="bold">Sparrow</text>
+    <text x="0" y="17" font-size="22" fill="#ffac62" font-weight="bold">Export</text>
+    <path d="M-28 35h56m-7 -6l7 6l-7 6" stroke="#ffac62" stroke-width="3" fill="none"/>
+  </g>
+  <g transform="translate(813 146)">
+    <rect x="-84" y="-56" width="168" height="106" rx="9" fill="#192d47" stroke="#89c6ff" stroke-width="3"/>
+    <path d="M-83 -34h166M-13 51l-4 15h34l-4 -15M-36 66h72" stroke="#89c6ff" stroke-width="3" fill="none"/>
+    <g fill="#89c6ff"><circle cx="-69" cy="-45" r="3"/><circle cx="-58" cy="-45" r="3"/><circle cx="-47" cy="-45" r="3"/></g>
+    <text x="0" y="0" font-size="22" fill="#f5f8fc" font-weight="bold">Sparrow</text>
+    <text x="0" y="29" font-size="19" fill="#89c6ff">Watch-only</text>
+  </g>
+    <text x="480" y="104" font-size="19" fill="#b4c6da" font-weight="bold">USB</text>
+    <path d="M298 126h364m-12 -9l12 9l-12 9" stroke="#ffac62" stroke-width="3" fill="none"/>
+    <text x="480" y="169" font-size="24" fill="#f5f8fc" font-weight="bold" font-family="Consolas, monospace">sparrow-descriptor.txt</text>
+    <text x="480" y="199" font-size="19" fill="#b4c6da">Descriptor import</text>
+    <path d="M147 239v32q0 12 12 12h114M813 239v32q0 12 -12 12h-114" stroke="#67e3be" stroke-width="3" fill="none"/>
+    <circle cx="147" cy="239" r="5" fill="#67e3be"/><circle cx="813" cy="239" r="5" fill="#67e3be"/>
+    <text x="480" y="276" font-size="22" fill="#67e3be" font-weight="bold">Gleiche Empfangsadresse?</text>
+    <text x="480" y="305" font-size="19" fill="#b4c6da">Same receive address at index 0?</text>
+  </g>
+</svg>

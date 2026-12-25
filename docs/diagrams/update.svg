@@ -1,0 +1,42 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="402" viewBox="0 0 960 402" role="img" aria-labelledby="title description">
+  <title id="title">RC5 · Firmware Update</title>
+  <desc id="description">Prüfung gesperrt, Schreibstatus unklar oder vollständiger Vergleich erfolgreich. Each status has a different next step.</desc>
+  <rect width="960" height="402" rx="20" fill="#101b2c"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M146 201H194M194 201V99Q194 80 213 80H240M194 201H240M194 201V303Q194 322 213 322H240" stroke="#748eab" stroke-width="3" fill="none"/>
+    <rect x="22" y="146" width="137" height="110" rx="12" fill="#1e334e" stroke="#54759d" stroke-width="2"/>
+    <text x="91" y="194" font-size="22" fill="#f5f8fc" font-weight="bold">RC5</text>
+    <text x="91" y="223" font-size="21" fill="#89c6ff">Updater</text>
+    <g transform="translate(0 80)">
+      <rect x="238" y="-50" width="698" height="100" rx="14" fill="#192a41"/>
+      <circle cx="269" cy="0" r="20" fill="#101b2c" stroke="#ffac62" stroke-width="2"/>
+      <path d="M-10 -5A11 11 0 1 1 -10 5M-10 -13v9h9" transform="translate(269 0)" fill="none" stroke="#ffac62" stroke-width="3"/>
+    <text x="305" y="-6" font-size="21" fill="#ffac62" font-weight="bold" text-anchor="start">Prüfung gesperrt</text>
+    <text x="305" y="23" font-size="18" fill="#b4c6da" text-anchor="start">Check blocked</text>
+    <path d="M540 0h26m-8 -7l8 7l-8 7" stroke="#ffac62" stroke-width="2.5" fill="none"/>
+    <text x="585" y="-6" font-size="20" fill="#f5f8fc" font-weight="bold" text-anchor="start">Ursache beheben, erneut prüfen</text>
+    <text x="585" y="23" font-size="18" fill="#b4c6da" text-anchor="start">Resolve the cause, then check again</text>
+    </g>
+    <g transform="translate(0 201)">
+      <rect x="238" y="-50" width="698" height="100" rx="14" fill="#192a41"/>
+      <circle cx="269" cy="0" r="20" fill="#101b2c" stroke="#ff9393" stroke-width="2"/>
+      <path d="M0 -10v12M0 10v1" transform="translate(269 0)" fill="none" stroke="#ff9393" stroke-width="3"/>
+    <text x="305" y="-6" font-size="21" fill="#ff9393" font-weight="bold" text-anchor="start">Schreibstatus unklar</text>
+    <text x="305" y="23" font-size="18" fill="#b4c6da" text-anchor="start">Write status unknown</text>
+    <path d="M540 0h26m-8 -7l8 7l-8 7" stroke="#ff9393" stroke-width="2.5" fill="none"/>
+    <text x="585" y="-6" font-size="20" fill="#f5f8fc" font-weight="bold" text-anchor="start">Kein Neustart, keine Wiederholung</text>
+    <text x="585" y="23" font-size="18" fill="#b4c6da" text-anchor="start">No reboot or retry · Expert recovery</text>
+    </g>
+    <g transform="translate(0 322)">
+      <rect x="238" y="-50" width="698" height="100" rx="14" fill="#192a41"/>
+      <circle cx="269" cy="0" r="20" fill="#101b2c" stroke="#67e3be" stroke-width="2"/>
+      <path d="M-11 0l7 7l15 -16" transform="translate(269 0)" fill="none" stroke="#67e3be" stroke-width="3"/>
+    <text x="305" y="-6" font-size="21" fill="#67e3be" font-weight="bold" text-anchor="start">Vergleich erfolgreich</text>
+    <text x="305" y="23" font-size="18" fill="#b4c6da" text-anchor="start">Full readback verified</text>
+    <path d="M540 0h26m-8 -7l8 7l-8 7" stroke="#67e3be" stroke-width="2.5" fill="none"/>
+    <text x="585" y="-6" font-size="20" fill="#f5f8fc" font-weight="bold" text-anchor="start">Kaltstart kann E11 festsetzen</text>
+    <text x="585" y="23" font-size="18" fill="#b4c6da" text-anchor="start">First boot may lock in E11</text>
+    </g>
+  </g>
+</svg>

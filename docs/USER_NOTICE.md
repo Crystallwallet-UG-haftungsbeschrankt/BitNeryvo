@@ -1,28 +1,87 @@
-# Windows apps for BitNeryvo
+# BitNeryvo · Windows x64
 
-The [RC5/E11 firmware updater](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc5/BitNeryvo-Firmware-Update-RC5-E11-Windows-x64.zip) includes German and English instructions. Download the matching [signed RC5 firmware](RELEASES.md), compare the checksums, extract both ZIPs separately and select the extracted file `C-PRODUCTION.signed.uf2`. The app checks the firmware and connected device before asking for transfer confirmation. Follow the [RC5 update and rollback guide](INSTALLATION.md#rc5-update-on-an-already-provisioned-wallet).
+[Downloads](#downloads) · [Sparrow Export](#sparrow-export) · [PSBT Signer](#psbt-signer) · [Firmware Update](INSTALLATION.md#rc5-update-on-an-already-provisioned-wallet)
 
-The Sparrow Export and PSBT Signer helpers are unchanged; download their portable ZIPs for 64-bit Windows from the [existing RC4 Windows apps release](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc4).
+<a name="deutsch"></a>
 
-| App | Open after extracting the entire ZIP | What it does |
+## Downloads
+
+**Deutsch** · Für ein eingerichtetes Wallet mit RC5 nutze ich die beiden unveränderten Sparrow-Helfer aus dem RC4-Release. Für ein Firmware-Update auf RC5 brauche ich beide ZIPs aus der letzten Zeile. Für ein [neues Modul](INSTALLATION.md#ersteinrichtung-eines-neuen-moduls) haben wir noch keinen Erstinstaller freigegeben.
+
+**English** · On a configured RC5 wallet I use the two unchanged Sparrow apps from the RC4 release. For a firmware update to RC5 I need both ZIPs in the last row. We have yet to release a first installer for a [new module](INSTALLATION.md#factory-new-reference-module).
+
+| Windows x64 · ZIP | EXE | SHA-256 |
 | --- | --- | --- |
-| Firmware Update | `BitNeryvo-Firmware-Update.exe` | Installs the signed RC5/E11 image after you check the device and confirm the transfer. |
-| Sparrow Export | `BitNeryvo-Sparrow-Export.exe` | Receives a watch-only account over USB after you approve the export on your wallet. |
-| PSBT Signer | `BitNeryvo-PSBT-Signer.exe` | Sends an unsigned Bitcoin transaction to the wallet for review and checks the signatures it returns. |
+| [Sparrow Export](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc4/BitNeryvo-Sparrow-Export-Windows-x64.zip) | `BitNeryvo-Sparrow-Export.exe` | [RC4](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc4/SHA256SUMS.txt) |
+| [PSBT Signer](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc4/BitNeryvo-PSBT-Signer-Windows-x64.zip) | `BitNeryvo-PSBT-Signer.exe` | [RC4](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc4/SHA256SUMS.txt) |
+| [Firmware Update](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc5/BitNeryvo-Firmware-Update-RC5-E11-Windows-x64.zip) + [Firmware RC5/E11](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc5/BitNeryvo-FW1.2.3-RC5-FlashCompat-E11-DEV-download.zip) | `BitNeryvo-Firmware-Update.exe` | [RC5](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/download/v1.2.3-rc5/SHA256SUMS.txt) |
 
-Keep the EXE, `_internal` and `licenses` together. Double-click the EXE in File Explorer to open the graphical interface. You can also create a desktop shortcut to the EXE. Close one app before opening the other. We include the Python runtime, so you can run each app as a regular Windows user.
+**Deutsch** · Vor dem Entpacken vergleiche ich die SHA-256-Prüfsumme jeder ZIP mit der Zeile für genau diesen Dateinamen. Bei einer Abweichung breche ich ab. Die EXE hat keine Authenticode-Signatur. Windows kann einen unbekannten Herausgeber anzeigen. Ich lasse die EXE, `_internal` und `licenses` zusammen und schließe den Helfer vor dem Wechsel zur nächsten App.
 
-The ZIP files have SHA-256 checksums on the release page. In PowerShell, run `Get-FileHash .\BitNeryvo-Sparrow-Export-Windows-x64.zip` or `Get-FileHash .\BitNeryvo-PSBT-Signer-Windows-x64.zip` and compare the result for that filename. The executables in this preview have no Authenticode publisher signature. Windows may show an unknown-publisher warning.
+**English** · Before extracting each ZIP I compare its SHA-256 with the entry for that exact filename. I stop on a mismatch. The EXE has no Authenticode signature, so Windows may show an unknown publisher. I keep the EXE, `_internal` and `licenses` together and close one helper before starting the next.
+
+```powershell
+Get-FileHash .\BitNeryvo-Sparrow-Export-Windows-x64.zip -Algorithm SHA256
+```
+
+<a name="export-and-signing"></a>
+
+## Sparrow Export
+
+![Ich vergleiche die vollständige Empfangsadresse am selben Index in Sparrow und auf dem Wallet. I compare the full receive address at the same index on both screens.](diagrams/export.svg)
+
+**Deutsch**
+
+1. Ich wähle **XPub-Empfang starten** am PC und gebe auf dem Wallet unter **Sparrow Export** die Übertragung per USB frei.
+2. Ich wähle **Exportordner öffnen** und verwende nur den neu angelegten Ordner. Ich vergleiche `packet_sha256` in `manifest.json` mit der Paket-Prüfsumme am Gerät. Wenn der Ordner fehlt oder die Werte abweichen, breche ich ab. Für einen neuen Versuch verbinde ich das Wallet erneut.
+3. Ich importiere `sparrow-descriptor.txt` über den **Deskriptor-Import** von Sparrow. Das xpub-Feld erwartet einen einzelnen Kontoschlüssel. Die Datei halte ich privat, weil sie Einblick in Adressen und Kontoverlauf gibt.
+4. Unter **Adressen** vergleiche ich die komplette Empfangsadresse mit der in Sparrow am selben Index. Die erste Adresse hat Index **0**. Bei einer Abweichung verwende ich diese Adresse nicht.
+
+**English**
+
+1. I select **XPub-Empfang starten** on the PC and approve USB transfer under **Sparrow Export** on the wallet.
+2. I select **Exportordner öffnen** and use only the new folder. I compare `packet_sha256` in `manifest.json` with the package hash on the wallet. If the folder is missing or the values differ, I stop. I reconnect the wallet before another attempt.
+3. I use Sparrow’s **descriptor import** for `sparrow-descriptor.txt`. The xpub field expects a single account key. I keep the file private because it reveals the account’s addresses and transaction history.
+4. Under **Addresses** on the wallet I compare the full receive address with Sparrow’s at the same index. The first is **0**. I use the address only if both screens agree.
+
+## PSBT Signer
+
+![Ich prüfe die Transaktion am Wallet und entscheide in Sparrow separat über das Senden. I review the transaction on the wallet and decide separately whether to broadcast in Sparrow.](diagrams/sign.svg)
+
+**Deutsch**
+
+1. In Sparrow speichere ich eine unsignierte **binäre PSBTv0** mit höchstens **16 KiB**. Als Ausgabeordner nutze ich ein lokales NTFS-Laufwerk.
+2. Im Helfer wähle ich **PSBT-Datei auswählen** und **Signierung starten**. Auf dem Wallet öffne ich **Signieren**. Dort erscheint **TRANSAKTION LADEN**.
+3. Ich prüfe jede Empfängeradresse vollständig, jeden Betrag und die Netzwerkgebühr am Wallet. Nur wenn alles stimmt, gebe ich die Signatur dort frei. Breche ich nach der Übertragung am PC ab, breche ich auch eine offene Freigabe am Gerät ab.
+4. Nach erfolgreicher Signaturprüfung wähle ich **Ergebnisordner öffnen** und öffne die neue `SIGNED-VERIFIED.psbt` in Sparrow. Dort entscheide ich separat über das Senden.
+
+**English**
+
+1. I save an unsigned **binary PSBTv0** of up to **16 KiB** in Sparrow and choose a local NTFS output folder for the helper.
+2. In the helper I choose **PSBT-Datei auswählen** and **Signierung starten**. On the wallet I open **Sign** and look for **LOAD TRANSACTION**.
+3. I check every full recipient address, each amount and the network fee on the wallet before approving there. If I cancel on the PC after transfer, I also cancel any pending approval on the wallet.
+4. Once the helper verifies the signatures, I choose **Ergebnisordner öffnen** and open the new `SIGNED-VERIFIED.psbt` in Sparrow. I decide separately whether to broadcast there.
 
 ## Update a Windows app
 
-Online version checks are optional. Once enabled, the app checks our public version list at startup and marks required security updates. GitHub receives the connection IP address and the helper version in the request header. You can turn the checks off in the same window. [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
+**Deutsch** · Wenn ich die optionale Versionsprüfung einschalte, erhält GitHub beim App-Start die IP-Adresse und die Helferversion. Bei einer Meldung führt **Offizielle GitHub-Veröffentlichung öffnen** zum passenden Release. Ich prüfe die ZIP, entpacke sie in einen neuen Ordner und schließe die bisherige App. Die Prüfung kann ich im selben Fenster abschalten.
 
-When an update appears, select **Open official GitHub release**. Under **Assets**, download the ZIP with your app’s name. Compare its SHA-256 with `SHA256SUMS.txt`, extract it into a new folder, close the previous app and open the new EXE. The three ZIPs are distributed through [our official GitHub releases](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases).
+**English** · If I enable the optional startup check, GitHub receives the IP address and app version. Update notices flag required security updates. **Open official GitHub release** takes me to the matching release. I verify the ZIP, extract it to a new folder and close the previous app. I can disable checks in the same window. [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
+
+## Files on the PC
+
+| Standardpfad oder Datei / Default path or file | Inhalt / Contents |
+| --- | --- |
+| `Downloads/BitNeryvo/Exporte` | Kontodaten / Account exports |
+| `Downloads/BitNeryvo/Signaturen` | Signierte Transaktionen / Signed transactions |
+| `settings.json` | Ausgabeordner / Output folder |
+| `.bitneryvo-watch-status.json` | Empfangsstatus / Local reception status |
+
+PIN und Wallet-Passphrase gebe ich nur am Gerät ein. / I enter my PIN and wallet passphrase only on the device. [Risiken / Risks](../DISCLAIMER.md) · [Kompatibilität / Compatibility](INSTALLATION.md)
 
 ## Run from source
 
-Our [source implementation](../helpers/windows) also provides both workflows in one window. Use 64-bit Windows with Python 3.14 and Tcl/Tk installed. We tested on Python 3.14.10. From the repository root, run these commands in PowerShell. The installation downloads the pinned build tool and two runtime packages.
+Our [source implementation](../helpers/windows) combines export and signing in one window. We tested on Windows x64 with Python 3.14.10 and Tcl/Tk. From the repository root I run the following in PowerShell.
 
 ```powershell
 cd helpers/windows
@@ -33,37 +92,4 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m app.main
 ```
 
-The self-test checks a known signature and rejects a modified one. It runs without a connected device. On each interactive launch, read the German or English risk notice, tick the box and choose **Weiter / Continue**. You can close the window to exit. The same confirmation applies when starting with `--watch`.
-
-## Export and signing
-
-**Receive a Sparrow account.** Choose an output folder and select **XPub-Empfang starten**. On the wallet, open **Sparrow Export** and grant local approval. Import the resulting `sparrow-descriptor.txt` into Sparrow. Anyone with this file can follow the account's addresses and transaction history.
-
-**Check a receiving address.** On a configured wallet, open **Addresses**. In Sparrow, select the receiving address at the same index (index 0 for the first one). Compare the entire address on both screens. The QR code on the wallet encodes the address printed beside it. If the addresses differ, stop before sharing the address or sending funds. For a new module, see [first installation](INSTALLATION.md#factory-new-reference-module).
-
-**Sign a transaction.** Save an unsigned binary PSBTv0 from Sparrow. In **PSBT signieren**, select the file and choose **Signierung starten**. Open **Signieren** on the wallet. Verify the destination address, recipient amount and network fee before approving on its touchscreen. The helper checks the returned signatures and saves `SIGNED-VERIFIED.psbt` for opening in Sparrow. If you cancel on the PC after transfer, also cancel any pending approval on the wallet. Use a local output folder on an NTFS volume for signing.
-
-## Deutsch
-
-**Firmware-Update RC5/E11.** Lade das passende Firmware-ZIP und den RC5-Updater aus dem [RC5-Release](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases/tag/v1.2.3-rc5). Prüfe die Prüfsummen, entpacke beide Archive und wähle im entpackten Firmwareordner die Datei **`C-PRODUCTION.signed.uf2`**. Der Kaltstart ist separat und kann E11 dauerhaft setzen. [Updateanleitung](INSTALLATION.md#rc5-update-on-an-already-provisioned-wallet). Sparrow Export und PSBT Signer bleiben die unveränderten Helfer aus dem RC4-Release.
-
-Entpacke das vollständige ZIP für Windows x64, vergleiche seine SHA-256-Prüfsumme mit der Angabe im Release und öffne die EXE im entpackten Ordner. Lass den Ordner `_internal` neben der EXE. Die Windows-Apps zeigen beim Start einen Risikohinweis. Windows kann beim Öffnen dieser Ausgabe einen unbekannten Herausgeber anzeigen.
-
-**Neue Helferversion herunterladen.** Aktiviere die Online-Prüfung im Helfer, wenn du beim Start Versions- und Sicherheitsmeldungen sehen möchtest. Wähle bei einer Meldung „Offizielle GitHub-Veröffentlichung öffnen“. Unter „Assets“ findest du die ZIP mit dem Namen deines Helfers. Vergleiche die Prüfsumme, entpacke die ZIP in einen neuen Ordner, schließe die bisherige App und öffne die neue EXE. Bei der Abfrage erhält GitHub die IP-Adresse und die Helferversion. Du kannst die Prüfung im selben Fenster abschalten. [Offizielle Downloads](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/releases)
-
-**Sparrow Export.** Öffne am PC „XPub-Empfang starten“ und am Gerät „Sparrow Export“. Gib den Export am Wallet frei. Importiere die Datei `sparrow-descriptor.txt` in Sparrow. Wer diese Datei erhält, kann die Adressen und die Transaktionshistorie des Kontos einsehen.
-
-**Empfangsadresse prüfen.** Öffne am eingerichteten Wallet **Adressen**. Wähle in Sparrow die Empfangsadresse mit demselben Index (bei der ersten Adresse 0). Vergleiche die vollständige Adresse auf beiden Bildschirmen. Der QR-Code am Wallet enthält die daneben angezeigte Adresse. Bei einer Abweichung verwende die Adresse weder zum Teilen noch zum Überweisen. Für ein neues Modul gilt die [Anleitung zur Ersteinrichtung](INSTALLATION.md#ersteinrichtung-eines-neuen-moduls).
-
-**PSBT Signer.** Wähle eine unsignierte PSBTv0-Datei aus Sparrow aus. Prüfe am Wallet die vollständige Empfängeradresse, den Betrag und die Netzwerkgebühr, bevor du die Transaktion bestätigst. Öffne anschließend die geprüfte `SIGNED-VERIFIED.psbt` in Sparrow. Wenn du am PC abbrichst, brich auch eine noch offene Freigabe am Wallet ab. PIN und Wallet-Passphrasen gibst du direkt am Gerät ein.
-
-## Files on the PC
-
-| Location | Contents |
-| --- | --- |
-| `Downloads/BitNeryvo/Exporte` | Public wallet exports, under the default output folder |
-| `Downloads/BitNeryvo/Signaturen` | Signed transaction files, under the default output folder |
-| `settings.json` | Selected output folder |
-| `.bitneryvo-watch-status.json` | Local reception status |
-
-Enter your PIN and wallet passphrases on the device. See [device risks](../DISCLAIMER.md) and [firmware compatibility](INSTALLATION.md).
+The self-test checks a known signature and rejects a modified one without connecting a device. On each interactive launch, including `--watch`, I read the risk notice before selecting **Weiter / Continue**.

@@ -1,7 +1,11 @@
 name: Feature request
 description: Suggest an improvement
 title: "[Suggestion] "
+labels: ["enhancement"]
 body:
+  - type: markdown
+    attributes:
+      value: "I check [existing proposals](https://github.com/Crystallwallet-UG-haftungsbeschrankt/BitNeryvo/issues?q=is%3Aissue+label%3Aenhancement) before opening a new request. I leave out personal and wallet data."
   - type: textarea
     id: problem
     attributes:

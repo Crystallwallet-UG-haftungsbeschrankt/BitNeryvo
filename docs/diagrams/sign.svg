@@ -1,0 +1,39 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="346" viewBox="0 0 960 346" role="img" aria-labelledby="title description">
+  <title id="title">BitNeryvo · PSBT Signer</title>
+  <desc id="description">Ich prüfe Adresse, Betrag und Gebühr am Gerät. I review each address, amount and fee on the wallet. The verified file returns to Sparrow.</desc>
+  <rect width="960" height="346" rx="20" fill="#101b2c"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <text x="147" y="50" font-size="22" fill="#89c6ff" font-weight="bold">Sparrow Wallet</text>
+    <text x="480" y="50" font-size="22" fill="#f5f8fc" font-weight="bold">PSBT Signer</text>
+    <text x="813" y="50" font-size="22" fill="#ffac62" font-weight="bold">BitNeryvo</text>
+  <g transform="translate(147 156)">
+    <rect x="-84" y="-56" width="168" height="106" rx="9" fill="#192d47" stroke="#89c6ff" stroke-width="3"/>
+    <path d="M-83 -34h166M-13 51l-4 15h34l-4 -15M-36 66h72" stroke="#89c6ff" stroke-width="3" fill="none"/>
+    <g fill="#89c6ff"><circle cx="-69" cy="-45" r="3"/><circle cx="-58" cy="-45" r="3"/><circle cx="-47" cy="-45" r="3"/></g>
+    <text x="0" y="0" font-size="22" fill="#f5f8fc" font-weight="bold">Sparrow</text>
+    <text x="0" y="29" font-size="19" fill="#89c6ff">PSBTv0</text>
+  </g>
+  <g transform="translate(813 161)">
+    <rect x="-94" y="-61" width="188" height="132" rx="17" fill="#9e471d"/>
+    <rect x="-94" y="-66" width="188" height="132" rx="17" fill="#fc9045" stroke="#ffac62" stroke-width="2"/>
+    <rect x="-83" y="-55" width="166" height="110" rx="10" fill="#0b1321"/>
+    <g fill="#733115"><circle cx="-84" cy="-56" r="3"/><circle cx="84" cy="-56" r="3"/><circle cx="-84" cy="56" r="3"/><circle cx="84" cy="56" r="3"/></g>
+    <path d="M-57 -29l5 5l8 -10M-57 0l5 5l8 -10M-57 29l5 5l8 -10" stroke="#67e3be" stroke-width="3" fill="none"/>
+    <text x="-33" y="-21" font-size="18" fill="#f5f8fc" text-anchor="start">Adresse</text>
+    <text x="-33" y="8" font-size="18" fill="#f5f8fc" text-anchor="start">Betrag</text>
+    <text x="-33" y="37" font-size="18" fill="#f5f8fc" text-anchor="start">Gebühr</text>
+  </g>
+    <text x="480" y="106" font-size="22" fill="#89c6ff" font-weight="bold">PSBTv0  ·  ≤ 16 KiB</text>
+    <path d="M298 129h364m-12 -9l12 9l-12 9" stroke="#89c6ff" stroke-width="3" fill="none"/>
+    <path d="M662 191h-364m12 -9l-12 9l12 9" stroke="#67e3be" stroke-width="3" fill="none"/>
+    <text x="480" y="230" font-size="23" fill="#67e3be" font-weight="bold" font-family="Consolas, monospace">SIGNED-VERIFIED.psbt</text>
+    <path d="M46 257h868" stroke="#354b65" stroke-width="1.5" fill="none"/>
+    <text x="147" y="291" font-size="21" fill="#89c6ff" font-weight="bold">Separat senden</text>
+    <text x="147" y="317" font-size="18" fill="#b4c6da">Optional broadcast</text>
+    <text x="480" y="291" font-size="21" fill="#67e3be" font-weight="bold">Signaturen prüfen</text>
+    <text x="480" y="317" font-size="18" fill="#b4c6da">Verify signatures</text>
+    <text x="813" y="291" font-size="21" fill="#ffac62" font-weight="bold">Freigabe</text>
+    <text x="813" y="317" font-size="18" fill="#b4c6da">Approve on device</text>
+  </g>
+</svg>
